@@ -3,9 +3,333 @@
   "name": "在下a彬彬a喜欢的音乐",
   "url": "https://music.163.com/#/playlist?id=8410450907",
   "defaultTrackId": 2613484729,
-  "updatedAt": "2026-11-16T10:03:16.808Z",
-  "total": 290,
+  "updatedAt": "2026-12-01T19:46:11.290Z",
+  "total": 325,
   "tracks": [
+    {
+      "id": 2752825971,
+      "title": "纵使是星未坠落的那夜——厄夏原创",
+      "artist": "江予Yuuu / 璟棠",
+      "album": "纵使是星未坠落的那夜",
+      "cover": "https://p1.music.126.net/v32mLatJmeSAZPHJ1OooVA==/109951172112002569.jpg",
+      "duration": 223,
+      "vip": false
+    },
+    {
+      "id": 2089208097,
+      "title": "《原神》-那维莱特印象曲「听雨音」",
+      "artist": "提糯Tino",
+      "album": "《原神》-那维莱特印象曲「听雨音」",
+      "cover": "https://p1.music.126.net/hl4OsxoI1f_7HelH56hUOA==/109951168972240612.jpg",
+      "duration": 193,
+      "vip": false
+    },
+    {
+      "id": 2635205600,
+      "title": "Lifeline",
+      "artist": "Reinaeiry / HoYoFair",
+      "album": "Lifeline",
+      "cover": "https://p1.music.126.net/vzjP-iGqtBCNRC2bjyNQ-g==/109951170032043005.jpg",
+      "duration": 216,
+      "vip": false
+    },
+    {
+      "id": 2051950143,
+      "title": "传说",
+      "artist": "王朝1982 / 朱旭BooBoo / Seer",
+      "album": "传说",
+      "cover": "https://p1.music.126.net/7mR5rvWWAiW7esScWiwAJQ==/109951168649989339.jpg",
+      "duration": 198,
+      "vip": false
+    },
+    {
+      "id": 441612737,
+      "title": "Jackpot",
+      "artist": "TheFatRat",
+      "album": "Jackpot",
+      "cover": "https://p1.music.126.net/6mmoxID_rOAuGal0OoQi0g==/109951172949161096.jpg",
+      "duration": 196,
+      "vip": false
+    },
+    {
+      "id": 3434426671,
+      "title": "空月之歌（原神周年原创曲）",
+      "artist": "青尘.弥柯 / Kin梦汐 / 顾柠兮 / 伊月",
+      "album": "空月之歌（原神周年原创曲）",
+      "cover": "https://p1.music.126.net/GdA-lR29HXrLmJnfgLxhxQ==/109951173915770149.jpg",
+      "duration": 186,
+      "vip": false
+    },
+    {
+      "id": 31090820,
+      "title": "Stitches",
+      "artist": "Shawn Mendes",
+      "album": "Handwritten (Deluxe)",
+      "cover": "https://p1.music.126.net/ZjBl3qjf2FV1sZAi-MT4WA==/109951168434753081.jpg",
+      "duration": 207,
+      "vip": false
+    },
+    {
+      "id": 5197160,
+      "title": "Proud Of You",
+      "artist": "冯曦妤",
+      "album": "TV Magic I",
+      "cover": "https://p1.music.126.net/vBjikhTDqYOx3Zs6vCUYUw==/109951163077658936.jpg",
+      "duration": 190,
+      "vip": false
+    },
+    {
+      "id": 3452798756,
+      "title": "只对你有感觉（DJ）",
+      "artist": "DJ小猴子",
+      "album": "抖音热门音乐",
+      "cover": "https://p1.music.126.net/q5qiCyK5617eG1yr9CESDg==/109951174318157430.jpg",
+      "duration": 170,
+      "vip": false
+    },
+    {
+      "id": 1487688964,
+      "title": "Hide and Seek",
+      "artist": "Lizz Robinett",
+      "album": "Hide and Seek",
+      "cover": "https://p1.music.126.net/_BTQq3MGGr-Dyz_OFHjQ3A==/109951165394998308.jpg",
+      "duration": 139,
+      "vip": false
+    },
+    {
+      "id": 3324655358,
+      "title": "SiLVERL!NE",
+      "artist": "Δxolotl",
+      "album": "SiLVERL!NE",
+      "cover": "https://p1.music.126.net/PhJ-gzNhC-_8Nhv5Q3-Cvg==/109951172381396735.jpg",
+      "duration": 180,
+      "vip": false
+    },
+    {
+      "id": 1899989577,
+      "title": "坏人是不是你",
+      "artist": "Hanser / 梅可露Macaron",
+      "album": "坏人是不是你",
+      "cover": "https://p1.music.126.net/1a7_yg9idzzEsGr2wv-xrg==/109951166681286101.jpg",
+      "duration": 232,
+      "vip": false
+    },
+    {
+      "id": 3348475361,
+      "title": "孤狼",
+      "artist": "张恩恩",
+      "album": "孤狼（《崩坏：星穹铁道》乐子大会斯科特同人曲）",
+      "cover": "https://p1.music.126.net/ehO0Sf-od4EdbcBCDxNnJA==/109951172725130650.jpg",
+      "duration": 157,
+      "vip": false
+    },
+    {
+      "id": 1949975346,
+      "title": "Summer Starlight (闪耀于夏夜)",
+      "artist": "喵☆酱",
+      "album": "来自时光的幻想(Fantasy about the hours)",
+      "cover": "https://p1.music.126.net/RP9cW2hT6NkKLEuP47aKng==/109951167466259419.jpg",
+      "duration": 236,
+      "vip": false
+    },
+    {
+      "id": 1442387317,
+      "title": "达拉崩吧",
+      "artist": "Hanser / 电鸟个灯泡 / 尤超白 / 西瓜Kune",
+      "album": "达拉崩吧",
+      "cover": "https://p1.music.126.net/CQ4WbLHmI-VBeEHz3FjkmA==/109951164926807213.jpg",
+      "duration": 214,
+      "vip": false
+    },
+    {
+      "id": 2105445528,
+      "title": "WUWAHAHAHA (English Version)",
+      "artist": "PeachyFranny",
+      "album": "WUWAHAHAHA (English Version)",
+      "cover": "https://p1.music.126.net/-hoZRzaB6DpcLMmIY_t_4A==/109951170503885513.jpg",
+      "duration": 209,
+      "vip": false
+    },
+    {
+      "id": 2085771298,
+      "title": "Light in Abyss (Full ver)",
+      "artist": "苏逸_Suyi / 喵☆酱",
+      "album": "Light in Abyss",
+      "cover": "https://p1.music.126.net/uWqYS682LRfrAM3gPQBSNw==/109951168944551624.jpg",
+      "duration": 285,
+      "vip": false
+    },
+    {
+      "id": 2703512174,
+      "title": "行雨时（《原神》2024行秋生贺曲）",
+      "artist": "狱子",
+      "album": "行雨时（《原神》2024行秋生贺曲）",
+      "cover": "https://p1.music.126.net/txriSXfAeOCu_WZk0ZjdTg==/109951170968795495.jpg",
+      "duration": 220,
+      "vip": false
+    },
+    {
+      "id": 1945588898,
+      "title": "原之奇旅 2",
+      "artist": "变色喵IAN / 兔籽鲸 / 诗宴 / 真是怪怪的 / 府尹大人 / 鹿可 / 阿花HaNya / 霏若若 / 七咔拉CHikalar / 文兮_ / 飙尘 / Nino学长 / 用户已注销97967844977 / 枕星烛 / 南山秋木 / 十三酱吖 / 鱼眠",
+      "album": "原之奇旅",
+      "cover": "https://p1.music.126.net/qOQfM_1fjXy1Bho678Fg_Q==/109951167388646155.jpg",
+      "duration": 286,
+      "vip": false
+    },
+    {
+      "id": 2015286058,
+      "title": "稻妻侦探故事",
+      "artist": "街憬 / 阿扣叩叩 / king金鑫",
+      "album": "原神同人歌曲",
+      "cover": "https://p1.music.126.net/9DJPJUPUG2RwZBnAaA9YDA==/109951168264949359.jpg",
+      "duration": 217,
+      "vip": false
+    },
+    {
+      "id": 442495638,
+      "title": "Monody (Radio Edit)",
+      "artist": "TheFatRat / Laura Brehm",
+      "album": "Monody (Radio Edit)",
+      "cover": "https://p1.music.126.net/Iz5lIcZdI3wCFsXbFMow0w==/109951172949131465.jpg",
+      "duration": 252,
+      "vip": false
+    },
+    {
+      "id": 28009540,
+      "title": "逆态度",
+      "artist": "张杰",
+      "album": "逆战",
+      "cover": "https://p1.music.126.net/2IRQok06RyjTQOvPev3JtA==/18497084115905211.jpg",
+      "duration": 232,
+      "vip": false
+    },
+    {
+      "id": 493646305,
+      "title": "Something Just Like This (No Riddim Remix)",
+      "artist": "No Riddim / The Chainsmokers / Coldplay",
+      "album": "Something Just Like This (No Riddim Remix)",
+      "cover": "https://p1.music.126.net/GUhGpKIUlQhOqkI3ynux2Q==/18690598162553434.jpg",
+      "duration": 191,
+      "vip": false
+    },
+    {
+      "id": 2002167252,
+      "title": "A Just Punishment",
+      "artist": "Project Mons",
+      "album": "赛诺原创同人曲 - A Just Punishment",
+      "cover": "https://p1.music.126.net/5rt77EagOO3qTJmL0s5m3Q==/109951167946835200.jpg",
+      "duration": 168,
+      "vip": false
+    },
+    {
+      "id": 2750884370,
+      "title": "尘埃的礼物 The Gift of Dust",
+      "artist": "佑可猫 / 黑铱BlackIris",
+      "album": "尘埃的礼物 The Gift of Dust——2025原神生日会阿贝多原创曲",
+      "cover": "https://p1.music.126.net/Boh2C8YQgIuMWOVXvV5IJw==/109951172080607804.jpg",
+      "duration": 132,
+      "vip": false
+    },
+    {
+      "id": 3408442709,
+      "title": "下一站 Beyond This Station",
+      "artist": "音融三喜",
+      "album": "崩坏星穹铁道-神说要有笑（中篇） Let There Be Laughter (Part 2)",
+      "cover": "https://p1.music.126.net/wfl_I2h31cIMyWwcK5gEQQ==/109951173589813766.jpg",
+      "duration": 229,
+      "vip": false
+    },
+    {
+      "id": 3452040831,
+      "title": "Cry For Me",
+      "artist": "Echo艾歌",
+      "album": "Cry For Me (feat. Ami) (为我哭泣)（Michita (ミチタ)）",
+      "cover": "https://p1.music.126.net/zsqAHiuzQbPwnx17D4Kwdw==/109951174145675636.jpg",
+      "duration": 302,
+      "vip": false
+    },
+    {
+      "id": 2015867247,
+      "title": "Calling our names-原神动画《暗潮》片尾曲",
+      "artist": "阿扣叩叩 / 黑铱BlackIris / 文韵章 / 苏刘 / 沐虮 / 御A桑 / 南柯nanklo / 柳风袂 / 季年Season",
+      "album": "原神动画《暗潮》OST",
+      "cover": "https://p1.music.126.net/H4-KkaCoMNKGXnB7ui_oRA==/109951168247103024.jpg",
+      "duration": 332,
+      "vip": false
+    },
+    {
+      "id": 1920256651,
+      "title": "Stay Alive",
+      "artist": "子酱酱酱酱 / 世宥 / 河Johzilla / Sleazybxxch",
+      "album": "Stay Alive",
+      "cover": "https://p1.music.126.net/iI_RgHKeP5MsXdKUWtC7og==/109951167048325996.jpg",
+      "duration": 211,
+      "vip": false
+    },
+    {
+      "id": 2093298635,
+      "title": "狂潮 Riptide",
+      "artist": "Aruvn / HoYoFair",
+      "album": "HoYoFair2023 原神同人特别节目",
+      "cover": "https://p1.music.126.net/buIxG_syZSn4fmr0DRg9qQ==/109951169003774335.jpg",
+      "duration": 193,
+      "vip": false
+    },
+    {
+      "id": 2100544072,
+      "title": "风起之誓",
+      "artist": "陈乐一",
+      "album": "风起之誓",
+      "cover": "https://p1.music.126.net/LGsZerHdNGUxEQOC5YQklQ==/109951169060640686.jpg",
+      "duration": 238,
+      "vip": false
+    },
+    {
+      "id": 2160560179,
+      "title": "Игра",
+      "artist": "ItAllCanWait",
+      "album": "Игра",
+      "cover": "https://p1.music.126.net/GCfpyM3dBfXhhu6PxsEp4Q==/109951169631169598.jpg",
+      "duration": 180,
+      "vip": true
+    },
+    {
+      "id": 2073418737,
+      "title": "让风告诉你",
+      "artist": "康熙 / 等一下就回家",
+      "album": "让风告诉你",
+      "cover": "https://p1.music.126.net/hQo6EapT7oO03ZRqBxjrtQ==/109951168844161263.jpg",
+      "duration": 163,
+      "vip": false
+    },
+    {
+      "id": 2093175495,
+      "title": "愿风带走思念",
+      "artist": "尘小星w / 星尘infinity",
+      "album": "愿风带走思念（原神同人曲）",
+      "cover": "https://p1.music.126.net/h5EImLN9bxVtFv6VtP8aMQ==/109951169002806078.jpg",
+      "duration": 233,
+      "vip": false
+    },
+    {
+      "id": 2065037026,
+      "title": "荣光间章（《原神》达达利亚同人曲）",
+      "artist": "克丽斯 / 维之 / 不是黑籽儿 / 明宗越Artemis",
+      "album": "荣光间章（《原神》达达利亚同人曲）",
+      "cover": "https://p1.music.126.net/KcdvzTjTSzPgUaQ59BxT5w==/109951168747175506.jpg",
+      "duration": 239,
+      "vip": false
+    },
+    {
+      "id": 2099880655,
+      "title": "无限炸",
+      "artist": "俞天时",
+      "album": "2023「夏日回响」原神二创音乐会",
+      "cover": "https://p1.music.126.net/vyzSR8UqNw0u9wD3f-JkAQ==/109951169189600320.jpg",
+      "duration": 222,
+      "vip": true
+    },
     {
       "id": 2099876603,
       "title": "森林会记住一切",
@@ -65,7 +389,7 @@
       "title": "家的方向",
       "artist": "渊渊的奇妙冒险 / 小虾鱼 / Lazybird懒鸟 / 套马的汉子你威武雄壮",
       "album": "原神旅行日记",
-      "cover": "https://p1.music.126.net/f7Ga96ShpDkm0SbiDDvvcQ==/109951166460245086.jpg",
+      "cover": "https://p2.music.126.net/f7Ga96ShpDkm0SbiDDvvcQ==/109951166460245086.jpg",
       "duration": 192,
       "vip": false
     },
@@ -220,7 +544,7 @@
       "album": "森林狂想曲",
       "cover": "https://p2.music.126.net/pOaDEHXZk9vWmDoyl0W3zQ==/109951173769942023.jpg",
       "duration": 229,
-      "vip": false
+      "vip": true
     },
     {
       "id": 471565537,
@@ -236,7 +560,7 @@
       "title": "Star Unkind (Lanfranchi & Farina Remix)",
       "artist": "2Someone / Lanfranchi / Farina",
       "album": "Star Unkind",
-      "cover": "https://p1.music.126.net/KC-HciuS8_CrSPGgxpj7eA==/109951166919244012.jpg",
+      "cover": "https://p2.music.126.net/KC-HciuS8_CrSPGgxpj7eA==/109951166919244012.jpg",
       "duration": 372,
       "vip": false
     },
@@ -245,7 +569,7 @@
       "title": "Unity",
       "artist": "TheFatRat",
       "album": "Sounds of Syndication, Vol .1 (Presented by Syndicate)",
-      "cover": "https://p1.music.126.net/hZC31QTFu7K7vTsuXdqQEQ==/109951163322971462.jpg",
+      "cover": "https://p2.music.126.net/hZC31QTFu7K7vTsuXdqQEQ==/109951163322971462.jpg",
       "duration": 249,
       "vip": false
     },
@@ -254,7 +578,7 @@
       "title": "Remember Our Summer (Acoustic)",
       "artist": "FrogMonster 蛙蛙",
       "album": "Remember Our Summer (Acoustic)",
-      "cover": "https://p1.music.126.net/TxNCBTj6HxIKF5GIqPp5sg==/109951173645399192.jpg",
+      "cover": "https://p2.music.126.net/TxNCBTj6HxIKF5GIqPp5sg==/109951173645399192.jpg",
       "duration": 169,
       "vip": false
     },
@@ -263,7 +587,7 @@
       "title": "Take Me Hand",
       "artist": "刘兆宇 / 是二智呀",
       "album": "Take Me Hand",
-      "cover": "https://p1.music.126.net/FAeyobARLNf8vwOWTob0Nw==/109951169788347557.jpg",
+      "cover": "https://p2.music.126.net/FAeyobARLNf8vwOWTob0Nw==/109951169788347557.jpg",
       "duration": 168,
       "vip": false
     },
@@ -272,7 +596,7 @@
       "title": "寻那一声雷",
       "artist": "墨老板 / 洛天依Official",
       "album": "寻那一声雷",
-      "cover": "https://p1.music.126.net/EocdQZdWdcBIZvREE1mqRg==/109951173285543275.jpg",
+      "cover": "https://p2.music.126.net/EocdQZdWdcBIZvREE1mqRg==/109951173285543275.jpg",
       "duration": 186,
       "vip": false
     },
@@ -281,7 +605,7 @@
       "title": "TruE (Ed Ver.)",
       "artist": "黄龄 / HOYO-MiX",
       "album": "TruE",
-      "cover": "https://p1.music.126.net/cu9T_JCh5mt3aipWJoy03w==/109951167767293721.jpg",
+      "cover": "https://p2.music.126.net/cu9T_JCh5mt3aipWJoy03w==/109951167767293721.jpg",
       "duration": 107,
       "vip": false
     },
@@ -290,7 +614,7 @@
       "title": "Call Of Silence (Verest Remix)",
       "artist": "Verest",
       "album": "Call Of Silence (Verest Remix)",
-      "cover": "https://p1.music.126.net/ZCrQ0sS-28MRV8m1wv5L_w==/109951164215527341.jpg",
+      "cover": "https://p2.music.126.net/ZCrQ0sS-28MRV8m1wv5L_w==/109951164215527341.jpg",
       "duration": 282,
       "vip": false
     },
@@ -299,7 +623,7 @@
       "title": "WAKE UP!",
       "artist": "Lata Mangeeshkar",
       "album": "Sandese Aate",
-      "cover": "https://p1.music.126.net/h3iC16pJFd_QVtCFnW9HGQ==/109951169872368265.jpg",
+      "cover": "https://p2.music.126.net/h3iC16pJFd_QVtCFnW9HGQ==/109951169872368265.jpg",
       "duration": 138,
       "vip": false
     },
@@ -308,7 +632,7 @@
       "title": "左道的胜义尊·智域寂灭之回响",
       "artist": "千音雅集 / YCE丶奇迹",
       "album": "空之神殿 OST",
-      "cover": "https://p1.music.126.net/LHSBpkTkXAr1jT4ItzKeKg==/109951173277435311.jpg",
+      "cover": "https://p2.music.126.net/LHSBpkTkXAr1jT4ItzKeKg==/109951173277435311.jpg",
       "duration": 181,
       "vip": false
     },
@@ -317,7 +641,7 @@
       "title": "LAST STARDUST (Soundtrack Edit)",
       "artist": "Aimer",
       "album": "Fate/stay night [Unlimited Blade Works] オリジナルサウンドトラック II",
-      "cover": "https://p1.music.126.net/8HsFKEYA9S9r21T81MBFiA==/7982454420397218.jpg",
+      "cover": "https://p2.music.126.net/8HsFKEYA9S9r21T81MBFiA==/7982454420397218.jpg",
       "duration": 259,
       "vip": false
     },
@@ -326,7 +650,7 @@
       "title": "呜哇哈哈哈",
       "artist": "iKz / 折原露露",
       "album": "呜哇哈哈哈【芙宁娜原创曲】",
-      "cover": "https://p1.music.126.net/3Zt_pR1AAvXbbCGLNuxQNQ==/109951169035376371.jpg",
+      "cover": "https://p2.music.126.net/3Zt_pR1AAvXbbCGLNuxQNQ==/109951169035376371.jpg",
       "duration": 209,
       "vip": false
     },
@@ -335,7 +659,7 @@
       "title": "高飞",
       "artist": "张杰",
       "album": "最接近天堂的地方",
-      "cover": "https://p1.music.126.net/D8LIQFYqAiA5eeLzs6uLSg==/109951163077012991.jpg",
+      "cover": "https://p2.music.126.net/D8LIQFYqAiA5eeLzs6uLSg==/109951163077012991.jpg",
       "duration": 277,
       "vip": false
     },
@@ -344,7 +668,7 @@
       "title": "我的天空",
       "artist": "南征北战NZBZ",
       "album": "我的天空",
-      "cover": "https://p1.music.126.net/jEOXDzJWRoAEvRkv44Dtvw==/109951173514186188.jpg",
+      "cover": "https://p2.music.126.net/jEOXDzJWRoAEvRkv44Dtvw==/109951173514186188.jpg",
       "duration": 192,
       "vip": false
     },
@@ -353,7 +677,7 @@
       "title": "在出发之前",
       "artist": "陶典 / Hanser / 爆裂菊是也 / HOYO-MiX",
       "album": "崩坏3「旅途危机！圣芙蕾雅号特别事件」Original Soundtrack",
-      "cover": "https://p1.music.126.net/MnkRf9yo3GUUP2Gy-umBSw==/109951169318103151.jpg",
+      "cover": "https://p2.music.126.net/MnkRf9yo3GUUP2Gy-umBSw==/109951169318103151.jpg",
       "duration": 288,
       "vip": false
     },
@@ -362,7 +686,7 @@
       "title": "未完结旅程",
       "artist": "苏逸_Suyi / 喵☆酱",
       "album": "未完结旅程",
-      "cover": "https://p1.music.126.net/5ddABvulPZ6n-KW4H4yWMQ==/109951169212784372.jpg",
+      "cover": "https://p2.music.126.net/5ddABvulPZ6n-KW4H4yWMQ==/109951169212784372.jpg",
       "duration": 193,
       "vip": false
     },
@@ -371,7 +695,7 @@
       "title": "Nightglow",
       "artist": "蔡健雅",
       "album": "崩坏3-Onwards-Original Soundtrack",
-      "cover": "https://p1.music.126.net/TAiliOjM10DlKiL56fPIMw==/109951163737497396.jpg",
+      "cover": "https://p2.music.126.net/TAiliOjM10DlKiL56fPIMw==/109951163737497396.jpg",
       "duration": 184,
       "vip": false
     },
@@ -380,7 +704,7 @@
       "title": "下一站 Beyond This Station",
       "artist": "小林未郁 / HOYO-MiX",
       "album": "崩坏星穹铁道-神说要有笑（中篇） Let There Be Laughter (Part 2)",
-      "cover": "https://p1.music.126.net/CwBbGB4De9i9KTs07uw0hg==/109951173602206401.jpg",
+      "cover": "https://p2.music.126.net/CwBbGB4De9i9KTs07uw0hg==/109951173602206401.jpg",
       "duration": 229,
       "vip": false
     },
@@ -389,7 +713,7 @@
       "title": "至冬 Snezhnaya",
       "artist": "HOYO-MiX",
       "album": "原神-悯宥慈怜之垠 Where Mercy Endures",
-      "cover": "https://p1.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
+      "cover": "https://p2.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
       "duration": 299,
       "vip": false
     },
@@ -524,7 +848,7 @@
       "title": "Tell Your World/唯有追赶风的方向/夏空组曲(feat. 初音ミク)",
       "artist": "初音ミク / SL4SH",
       "album": "星穹铁道x初音未来",
-      "cover": "https://p2.music.126.net/y5HPkrMfbtiLXrqFOjCgrQ==/109951174064270025.jpg",
+      "cover": "https://p1.music.126.net/y5HPkrMfbtiLXrqFOjCgrQ==/109951174064270025.jpg",
       "duration": 175,
       "vip": false
     },
@@ -533,7 +857,7 @@
       "title": "Brave Shine",
       "artist": "Aimer",
       "album": "Fate song material",
-      "cover": "https://p2.music.126.net/1YZCAkIOAiv3JpV77u7xkw==/109951166045411898.jpg",
+      "cover": "https://p1.music.126.net/1YZCAkIOAiv3JpV77u7xkw==/109951166045411898.jpg",
       "duration": 233,
       "vip": false
     },
@@ -542,7 +866,7 @@
       "title": "aLIEz (澤野弘之 LIVE）",
       "artist": "瑞葵(mizuki)",
       "album": "澤野弘之 LIVE[nZk]004 (2016/11/03@TOKYO DOME CITY HALL)",
-      "cover": "https://p2.music.126.net/FiejrU-sqEMr9ykTrJU6uw==/109951163571735335.jpg",
+      "cover": "https://p1.music.126.net/FiejrU-sqEMr9ykTrJU6uw==/109951163571735335.jpg",
       "duration": 270,
       "vip": false
     },
@@ -551,7 +875,7 @@
       "title": "Miku",
       "artist": "初音ミク / Anamanaguchi",
       "album": "HATSUNE MIKU EXPO 2016 E.P.",
-      "cover": "https://p2.music.126.net/KaNzuttDHxaJI8qp0fpqUw==/1424967072318092.jpg",
+      "cover": "https://p1.music.126.net/KaNzuttDHxaJI8qp0fpqUw==/1424967072318092.jpg",
       "duration": 220,
       "vip": false
     },
@@ -560,7 +884,7 @@
       "title": "Tek It",
       "artist": "Cafuné",
       "album": "Running",
-      "cover": "https://p2.music.126.net/lMZe8JPecKOC9GZ_uhSUzA==/109951173954635011.jpg",
+      "cover": "https://p1.music.126.net/lMZe8JPecKOC9GZ_uhSUzA==/109951173954635011.jpg",
       "duration": 192,
       "vip": true
     },
@@ -569,7 +893,7 @@
       "title": "自由颂 Ode to Liberty",
       "artist": "HOYO-MiX",
       "album": "原神-悯宥慈怜之垠 Where Mercy Endures",
-      "cover": "https://p2.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
+      "cover": "https://p1.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
       "duration": 187,
       "vip": false
     },
@@ -578,7 +902,7 @@
       "title": "冰湖的凯旋礼 Triumph on the Ice",
       "artist": "HOYO-MiX",
       "album": "原神-悯宥慈怜之垠 Where Mercy Endures",
-      "cover": "https://p2.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
+      "cover": "https://p1.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
       "duration": 232,
       "vip": false
     },
@@ -587,7 +911,7 @@
       "title": "白鸽之诗 Columbina's Poem",
       "artist": "HOYO-MiX",
       "album": "原神-朔望凝待之庭 Where Roads Are Pledged to Cross",
-      "cover": "https://p2.music.126.net/zo1ByOOow-4C4YUed1lh9A==/109951172878131334.jpg",
+      "cover": "https://p1.music.126.net/zo1ByOOow-4C4YUed1lh9A==/109951172878131334.jpg",
       "duration": 269,
       "vip": false
     },
@@ -596,7 +920,7 @@
       "title": "琴弦呀，琴弦 O Strings, My Strings",
       "artist": "HOYO-MiX",
       "album": "原神-悯宥慈怜之垠 Where Mercy Endures",
-      "cover": "https://p2.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
+      "cover": "https://p1.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
       "duration": 180,
       "vip": false
     },
@@ -605,7 +929,7 @@
       "title": "奥黛塔，快陪我去堆个雪人吧 Dear Odette, Come and Build a Snowman With Me",
       "artist": "HOYO-MiX",
       "album": "原神-悯宥慈怜之垠 Where Mercy Endures",
-      "cover": "https://p2.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
+      "cover": "https://p1.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
       "duration": 82,
       "vip": false
     },
@@ -614,7 +938,7 @@
       "title": "我曾经爱过你 I Loved You",
       "artist": "HOYO-MiX",
       "album": "原神-悯宥慈怜之垠 Where Mercy Endures",
-      "cover": "https://p2.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
+      "cover": "https://p1.music.126.net/330QHr0gdVzDm41ecd0RJw==/109951173956314131.jpg",
       "duration": 82,
       "vip": false
     },
@@ -623,7 +947,7 @@
       "title": "The King（Music）",
       "artist": "Paperman",
       "album": "The King",
-      "cover": "https://p2.music.126.net/hybzydRxERbBp5Vw_jgUzg==/109951171981684469.jpg",
+      "cover": "https://p1.music.126.net/hybzydRxERbBp5Vw_jgUzg==/109951171981684469.jpg",
       "duration": 167,
       "vip": false
     },
@@ -632,7 +956,7 @@
       "title": "Whistle",
       "artist": "Flo Rida",
       "album": "Whistle",
-      "cover": "https://p2.music.126.net/hZZYMj3r8IQOFM4HAChKRg==/109951173145184379.jpg",
+      "cover": "https://p1.music.126.net/hZZYMj3r8IQOFM4HAChKRg==/109951173145184379.jpg",
       "duration": 225,
       "vip": true
     },
@@ -641,7 +965,7 @@
       "title": "别让我担心",
       "artist": "多多poi",
       "album": "别让我担心",
-      "cover": "https://p2.music.126.net/-uQYqIiw-FL7sHBr6mH-EA==/109951168946560719.jpg",
+      "cover": "https://p1.music.126.net/-uQYqIiw-FL7sHBr6mH-EA==/109951168946560719.jpg",
       "duration": 249,
       "vip": false
     },
@@ -650,7 +974,7 @@
       "title": "我的未来式",
       "artist": "郭采洁",
       "album": "隐形超人",
-      "cover": "https://p2.music.126.net/5zxo5pqDqB1I7-Svcp1Msg==/109951167196136079.jpg",
+      "cover": "https://p1.music.126.net/5zxo5pqDqB1I7-Svcp1Msg==/109951167196136079.jpg",
       "duration": 196,
       "vip": true
     },
@@ -659,7 +983,7 @@
       "title": "回家的路 The Long Way Home",
       "artist": "HOYO-MiX",
       "album": "原神-回家的路 The Long Way Home",
-      "cover": "https://p2.music.126.net/242LjmgdazIdZoi1_odNvw==/109951172080551184.jpg",
+      "cover": "https://p1.music.126.net/242LjmgdazIdZoi1_odNvw==/109951172080551184.jpg",
       "duration": 172,
       "vip": false
     },
@@ -668,7 +992,7 @@
       "title": "飞鼠进行曲 The Parade of Flying Squirrels",
       "artist": "HOYO-MiX",
       "album": "原神-珍珠之歌4 The Shimmering Voyage Vol. 4",
-      "cover": "https://p2.music.126.net/dH0bfwKCPFdT65ZIe2OUjA==/109951169835593264.jpg",
+      "cover": "https://p1.music.126.net/dH0bfwKCPFdT65ZIe2OUjA==/109951169835593264.jpg",
       "duration": 96,
       "vip": false
     },
@@ -677,7 +1001,7 @@
       "title": "反乌托邦×拼接遗憾×Sinos De Natal",
       "artist": "Vince丷 / 见过夏天P / Ciyo",
       "album": "红石音乐",
-      "cover": "https://p2.music.126.net/Kk5YxGO0qB_KQx8-uEOL6g==/109951173459347365.jpg",
+      "cover": "https://p1.music.126.net/Kk5YxGO0qB_KQx8-uEOL6g==/109951173459347365.jpg",
       "duration": 114,
       "vip": false
     },
@@ -686,7 +1010,7 @@
       "title": "The Spectre",
       "artist": "Alan Walker",
       "album": "The Spectre",
-      "cover": "https://p2.music.126.net/P6XMbCPENqlMsvPDEGIQxg==/109951165982513700.jpg",
+      "cover": "https://p1.music.126.net/P6XMbCPENqlMsvPDEGIQxg==/109951165982513700.jpg",
       "duration": 194,
       "vip": true
     },
@@ -695,7 +1019,7 @@
       "title": "超市里的马",
       "artist": "普洛扎克Prozac",
       "album": "因特耐游记",
-      "cover": "https://p2.music.126.net/6AcZ7t9u0AYs5E3u6rPSVg==/109951168580189370.jpg",
+      "cover": "https://p1.music.126.net/6AcZ7t9u0AYs5E3u6rPSVg==/109951168580189370.jpg",
       "duration": 156,
       "vip": false
     },
@@ -704,7 +1028,7 @@
       "title": "提瓦特民谣",
       "artist": "宴宁 / XY大甘蔗 / 柳知萧 / 闫夜桥 / 陶典 / 孙晔",
       "album": "提瓦特民谣",
-      "cover": "https://p2.music.126.net/tY3kQom9zTUwux6PUZ6r0Q==/109951172068985822.jpg",
+      "cover": "https://p1.music.126.net/tY3kQom9zTUwux6PUZ6r0Q==/109951172068985822.jpg",
       "duration": 217,
       "vip": false
     },
@@ -911,7 +1235,7 @@
       "title": "Temple",
       "artist": "Zerky / Liu",
       "album": "Temple",
-      "cover": "https://p2.music.126.net/C5PlpjJGfzoGICIp_G2nKw==/109951167038747584.jpg",
+      "cover": "https://p1.music.126.net/C5PlpjJGfzoGICIp_G2nKw==/109951167038747584.jpg",
       "duration": 295,
       "vip": false
     },
@@ -920,7 +1244,7 @@
       "title": "四神没有一摩拉",
       "artist": "沐虮 / 御A桑 / 苏轼",
       "album": "四神没有一摩拉",
-      "cover": "https://p2.music.126.net/YbXFxps-XYaX0qAtFKQarg==/109951168103091868.jpg",
+      "cover": "https://p1.music.126.net/YbXFxps-XYaX0qAtFKQarg==/109951168103091868.jpg",
       "duration": 194,
       "vip": false
     },
@@ -929,7 +1253,7 @@
       "title": "那一天",
       "artist": "三班王强",
       "album": "茶啊二中第五季 动画原声带",
-      "cover": "https://p2.music.126.net/FTLZw8Eur0QGa18h17STjg==/109951169812455413.jpg",
+      "cover": "https://p1.music.126.net/FTLZw8Eur0QGa18h17STjg==/109951169812455413.jpg",
       "duration": 217,
       "vip": false
     },
@@ -938,7 +1262,7 @@
       "title": "The Best Of Me",
       "artist": "Dion Timmer / The Arcturians",
       "album": "Very Extra",
-      "cover": "https://p2.music.126.net/MQ3gmAG-bv135HSC7BqeOw==/109951163705416566.jpg",
+      "cover": "https://p1.music.126.net/MQ3gmAG-bv135HSC7BqeOw==/109951163705416566.jpg",
       "duration": 273,
       "vip": false
     },
@@ -947,7 +1271,7 @@
       "title": "有你的旅行-原神2周年生日庆典",
       "artist": "绯绝 / 萧清明",
       "album": "有你的旅行-原神2周年生日庆典",
-      "cover": "https://p2.music.126.net/OnYLmTsPSlu7hUCwRUWfPg==/109951167922269145.jpg",
+      "cover": "https://p1.music.126.net/OnYLmTsPSlu7hUCwRUWfPg==/109951167922269145.jpg",
       "duration": 274,
       "vip": false
     },
@@ -956,7 +1280,7 @@
       "title": "Love is gone Remix",
       "artist": "Dr.Jing",
       "album": "love is gone...",
-      "cover": "https://p2.music.126.net/CjNVKfnIer0mMeFv01CKDA==/109951165682610266.jpg",
+      "cover": "https://p1.music.126.net/CjNVKfnIer0mMeFv01CKDA==/109951165682610266.jpg",
       "duration": 239,
       "vip": false
     },
@@ -965,7 +1289,7 @@
       "title": "Passing Memories",
       "artist": "Faouzia / HOYO-MiX",
       "album": "原神-「经过 Passing memories」四周年主题曲EP专辑",
-      "cover": "https://p2.music.126.net/V_Y-j8aYFL5yXehfyG4WSw==/109951169995238104.jpg",
+      "cover": "https://p1.music.126.net/V_Y-j8aYFL5yXehfyG4WSw==/109951169995238104.jpg",
       "duration": 220,
       "vip": false
     },
@@ -974,7 +1298,7 @@
       "title": "The Way I Still Love You",
       "artist": "Reynard Silva",
       "album": "Reynard Silva",
-      "cover": "https://p2.music.126.net/JyPsd_g00M-4mqXLLtHncw==/5984641790343690.jpg",
+      "cover": "https://p1.music.126.net/JyPsd_g00M-4mqXLLtHncw==/5984641790343690.jpg",
       "duration": 228,
       "vip": true
     },
@@ -983,7 +1307,7 @@
       "title": "Life Goes On",
       "artist": "Oliver Tree",
       "album": "Ugly is Beautiful: Shorter, Thicker & Uglier (Deluxe)",
-      "cover": "https://p2.music.126.net/ZUGgXBhxwupfFppd0XDZ4A==/109951166035358540.jpg",
+      "cover": "https://p1.music.126.net/ZUGgXBhxwupfFppd0XDZ4A==/109951166035358540.jpg",
       "duration": 162,
       "vip": true
     },
@@ -1109,7 +1433,7 @@
       "title": "逆战",
       "artist": "张杰",
       "album": "听！我们的歌",
-      "cover": "https://p1.music.126.net/Y_9l-ydJzV693ev8bGo-nA==/109951165164760011.jpg",
+      "cover": "https://p2.music.126.net/Y_9l-ydJzV693ev8bGo-nA==/109951165164760011.jpg",
       "duration": 230,
       "vip": true
     },
@@ -1118,7 +1442,7 @@
       "title": "Be What You Wanna Be",
       "artist": "Darin",
       "album": "Darin",
-      "cover": "https://p1.music.126.net/TymAhk2vlsAW10T054d2Qw==/109951165994365993.jpg",
+      "cover": "https://p2.music.126.net/TymAhk2vlsAW10T054d2Qw==/109951165994365993.jpg",
       "duration": 211,
       "vip": true
     },
@@ -1127,7 +1451,7 @@
       "title": "海屿你",
       "artist": "马也_Crabbit",
       "album": "海屿你",
-      "cover": "https://p1.music.126.net/Enhy6dPn4gpyqrKhVEQvgA==/109951170483249998.jpg",
+      "cover": "https://p2.music.126.net/Enhy6dPn4gpyqrKhVEQvgA==/109951170483249998.jpg",
       "duration": 296,
       "vip": false
     },
@@ -1136,7 +1460,7 @@
       "title": "Payphone",
       "artist": "Maroon 5",
       "album": "Sing Along Bangers",
-      "cover": "https://p1.music.126.net/ouJNPlfGyjj2CZZ2BRzAFg==/109951168146314436.jpg",
+      "cover": "https://p2.music.126.net/ouJNPlfGyjj2CZZ2BRzAFg==/109951168146314436.jpg",
       "duration": 223,
       "vip": false
     },
@@ -1145,7 +1469,7 @@
       "title": "遥不可及",
       "artist": "WiFi歪歪 / 贝卡",
       "album": "遥不可及",
-      "cover": "https://p1.music.126.net/az-LJfDCPnOs41t9Fy_C7g==/109951167889550716.jpg",
+      "cover": "https://p2.music.126.net/az-LJfDCPnOs41t9Fy_C7g==/109951167889550716.jpg",
       "duration": 184,
       "vip": false
     },
@@ -1325,7 +1649,7 @@
       "title": "篇章",
       "artist": "张韶涵 / 王赫野",
       "album": "篇章",
-      "cover": "https://p1.music.126.net/p3fCnhBOFHf1e7Ram6cmRw==/109951167430846268.jpg",
+      "cover": "https://p2.music.126.net/p3fCnhBOFHf1e7Ram6cmRw==/109951167430846268.jpg",
       "duration": 249,
       "vip": true
     },
@@ -1334,7 +1658,7 @@
       "title": "Love Is Gone (feat. Dylan Matthew) (Alok Remix)",
       "artist": "Alok / SLANDER / Dylan Matthew",
       "album": "Love Is Gone - Alok Remix (feat. Dylan Matthew)",
-      "cover": "https://p1.music.126.net/EgHMqA4X0gZ52vLyJw09FA==/109951166349944653.jpg",
+      "cover": "https://p2.music.126.net/EgHMqA4X0gZ52vLyJw09FA==/109951166349944653.jpg",
       "duration": 137,
       "vip": false
     },
@@ -1343,7 +1667,7 @@
       "title": "三万年之前",
       "artist": "张韶涵",
       "album": "三万年之前",
-      "cover": "https://p1.music.126.net/vvHoP8e754uPbTQDUxQ_Pg==/109951163788088498.jpg",
+      "cover": "https://p2.music.126.net/vvHoP8e754uPbTQDUxQ_Pg==/109951163788088498.jpg",
       "duration": 243,
       "vip": false
     },
@@ -1352,7 +1676,7 @@
       "title": "《原神》娜维娅原创曲 -「方糖」",
       "artist": "Project Mons",
       "album": "《原神》娜维娅原创曲 -「方糖」",
-      "cover": "https://p1.music.126.net/bsDStn5fCE0q0lDctaMWVQ==/109951169210151915.jpg",
+      "cover": "https://p2.music.126.net/bsDStn5fCE0q0lDctaMWVQ==/109951169210151915.jpg",
       "duration": 151,
       "vip": false
     },
@@ -1361,7 +1685,7 @@
       "title": "Stronger",
       "artist": "Kelly Clarkson",
       "album": "Kids Top 20 - De Grootste Hits Van 2013 - Summer Edition 2013",
-      "cover": "https://p1.music.126.net/NyN6he8m4t4F_yjOR_Tlww==/2495891395114271.jpg",
+      "cover": "https://p2.music.126.net/NyN6he8m4t4F_yjOR_Tlww==/2495891395114271.jpg",
       "duration": 221,
       "vip": false
     },
@@ -1370,7 +1694,7 @@
       "title": "Breath and Life",
       "artist": "Audiomachine",
       "album": "The Platinum Series III: Eterna",
-      "cover": "https://p1.music.126.net/dRBpkU9RDUtEu513XtG7Fw==/109951163818565831.jpg",
+      "cover": "https://p2.music.126.net/dRBpkU9RDUtEu513XtG7Fw==/109951163818565831.jpg",
       "duration": 108,
       "vip": false
     },
@@ -1379,7 +1703,7 @@
       "title": "Play",
       "artist": "K-391 / Alan Walker / Tungevaag / Mangoo",
       "album": "Play",
-      "cover": "https://p1.music.126.net/T-xrP2Es4i3W094IFol-5A==/109951173628286541.jpg",
+      "cover": "https://p2.music.126.net/T-xrP2Es4i3W094IFol-5A==/109951173628286541.jpg",
       "duration": 168,
       "vip": false
     },
@@ -1388,7 +1712,7 @@
       "title": "Call of Silence",
       "artist": "抹茶茶子cha",
       "album": "Call of Silence",
-      "cover": "https://p1.music.126.net/PeXCPecWeCbniL2Jz1Eh4Q==/109951169061790192.jpg",
+      "cover": "https://p2.music.126.net/PeXCPecWeCbniL2Jz1Eh4Q==/109951169061790192.jpg",
       "duration": 136,
       "vip": false
     },
@@ -1397,7 +1721,7 @@
       "title": "Oracle",
       "artist": "黄霄雲 / HOYO-MiX",
       "album": "Oracle",
-      "cover": "https://p1.music.126.net/kXbv0KSaLcoaCvtMqxezGA==/109951166468775827.jpg",
+      "cover": "https://p2.music.126.net/kXbv0KSaLcoaCvtMqxezGA==/109951166468775827.jpg",
       "duration": 196,
       "vip": false
     },
@@ -1478,7 +1802,7 @@
       "title": "Faded",
       "artist": "Alan Walker",
       "album": "KISS Kesähitti",
-      "cover": "https://p2.music.126.net/E6Icysq0c8GDLxwPxxYthw==/18008900951503689.jpg",
+      "cover": "https://p1.music.126.net/E6Icysq0c8GDLxwPxxYthw==/18008900951503689.jpg",
       "duration": 213,
       "vip": false
     },
@@ -1487,7 +1811,7 @@
       "title": "Whistle",
       "artist": "Whistle Baby",
       "album": "Dance Charts 2012 - Feel So Close",
-      "cover": "https://p2.music.126.net/ezzT3lSrwM4dLfV1Goix8A==/109951163106883270.jpg",
+      "cover": "https://p1.music.126.net/ezzT3lSrwM4dLfV1Goix8A==/109951163106883270.jpg",
       "duration": 225,
       "vip": false
     },
@@ -1496,7 +1820,7 @@
       "title": "Try Everything",
       "artist": "Shakira",
       "album": "Zootopia (Original Motion Picture Soundtrack)",
-      "cover": "https://p2.music.126.net/sT2yoyQEfoNml9TOyLSGMw==/109951172277057447.jpg",
+      "cover": "https://p1.music.126.net/sT2yoyQEfoNml9TOyLSGMw==/109951172277057447.jpg",
       "duration": 197,
       "vip": true
     },
@@ -1505,7 +1829,7 @@
       "title": "Star Sky",
       "artist": "Two Steps From Hell / Thomas Bergersen",
       "album": "Battlecry",
-      "cover": "https://p2.music.126.net/M4dIigd024UmAUbOnDXJ4A==/109951170179380497.jpg",
+      "cover": "https://p1.music.126.net/M4dIigd024UmAUbOnDXJ4A==/109951170179380497.jpg",
       "duration": 331,
       "vip": true
     },
@@ -1514,7 +1838,7 @@
       "title": "看看世界有多大",
       "artist": "张汝柯 / 赵肖宇",
       "album": "熊出没之熊心归来 动画电影原声带",
-      "cover": "https://p2.music.126.net/pkFtdn6o_90Kv8wFhL7SJw==/109951169248946107.jpg",
+      "cover": "https://p1.music.126.net/pkFtdn6o_90Kv8wFhL7SJw==/109951169248946107.jpg",
       "duration": 87,
       "vip": false
     },
@@ -1523,7 +1847,7 @@
       "title": "See You Again",
       "artist": "2015 Love Songs / Wiz Khalifa / Charlie Puth",
       "album": "Summer Break Love Songs",
-      "cover": "https://p2.music.126.net/-_6UvFwnaFg7SB8AV7Wj0Q==/109951165779110021.jpg",
+      "cover": "https://p1.music.126.net/-_6UvFwnaFg7SB8AV7Wj0Q==/109951165779110021.jpg",
       "duration": 228,
       "vip": false
     },
@@ -1532,7 +1856,7 @@
       "title": "LOSER",
       "artist": "米津玄師",
       "album": "BOOTLEG",
-      "cover": "https://p2.music.126.net/IeyCexR3Hg9NnVY9TDCD3w==/109951166530781958.jpg",
+      "cover": "https://p1.music.126.net/IeyCexR3Hg9NnVY9TDCD3w==/109951166530781958.jpg",
       "duration": 244,
       "vip": true
     },
@@ -1541,7 +1865,7 @@
       "title": "念张师（英文版）",
       "artist": "风和天音",
       "album": "丢那星",
-      "cover": "https://p2.music.126.net/tNyCtVachttZZpG4Min6mg==/109951173029405324.jpg",
+      "cover": "https://p1.music.126.net/tNyCtVachttZZpG4Min6mg==/109951173029405324.jpg",
       "duration": 275,
       "vip": false
     },
@@ -1550,7 +1874,7 @@
       "title": "念张师",
       "artist": "雷米克斯",
       "album": "念张师",
-      "cover": "https://p2.music.126.net/KjzIfYSjqTc6d96IgGgdpQ==/109951173294807665.jpg",
+      "cover": "https://p1.music.126.net/KjzIfYSjqTc6d96IgGgdpQ==/109951173294807665.jpg",
       "duration": 268,
       "vip": false
     },
@@ -1559,7 +1883,7 @@
       "title": "离别开出花",
       "artist": "就是南方凯",
       "album": "离别开出花",
-      "cover": "https://p2.music.126.net/MgrERz_auwIi5Km64TxwjQ==/109951169154658797.jpg",
+      "cover": "https://p1.music.126.net/MgrERz_auwIi5Km64TxwjQ==/109951169154658797.jpg",
       "duration": 231,
       "vip": true
     },
@@ -1568,7 +1892,7 @@
       "title": "Balenciaga",
       "artist": "T3NZU",
       "album": "Balenciaga",
-      "cover": "https://p2.music.126.net/XT7QHBr33mdzfU6_C0ID-g==/109951173960086729.jpg",
+      "cover": "https://p1.music.126.net/XT7QHBr33mdzfU6_C0ID-g==/109951173960086729.jpg",
       "duration": 168,
       "vip": false
     },
@@ -1577,7 +1901,7 @@
       "title": "凄美地",
       "artist": "郭顶",
       "album": "飞行器的执行周期",
-      "cover": "https://p2.music.126.net/wSMfGvFzOAYRU_yVIfquAA==/2946691248081599.jpg",
+      "cover": "https://p1.music.126.net/wSMfGvFzOAYRU_yVIfquAA==/2946691248081599.jpg",
       "duration": 251,
       "vip": true
     },
@@ -1586,7 +1910,7 @@
       "title": "Cotton Eye Joe",
       "artist": "Rednex",
       "album": "*** & Violins",
-      "cover": "https://p2.music.126.net/56urV8LgfVawdPdfCrexwg==/109951163640085212.jpg",
+      "cover": "https://p1.music.126.net/56urV8LgfVawdPdfCrexwg==/109951163640085212.jpg",
       "duration": 193,
       "vip": false
     },
@@ -1595,7 +1919,7 @@
       "title": "level ！",
       "artist": "niqizhuo / Dapper Husky",
       "album": "level ！",
-      "cover": "https://p2.music.126.net/cviEb97S6pELGQF46Dwgtg==/109951168034333933.jpg",
+      "cover": "https://p1.music.126.net/cviEb97S6pELGQF46Dwgtg==/109951168034333933.jpg",
       "duration": 119,
       "vip": false
     },
@@ -1604,7 +1928,7 @@
       "title": "悬溺",
       "artist": "葛东琪",
       "album": "第二街区",
-      "cover": "https://p2.music.126.net/CDhYcShQKH2VAMENuCxWWQ==/109951164166513349.jpg",
+      "cover": "https://p1.music.126.net/CDhYcShQKH2VAMENuCxWWQ==/109951164166513349.jpg",
       "duration": 197,
       "vip": true
     },
@@ -1613,7 +1937,7 @@
       "title": "红色高跟鞋",
       "artist": "蔡健雅",
       "album": "若你碰到他",
-      "cover": "https://p2.music.126.net/jJOaqlez9x5VofjgB7B_Bw==/109951166195459631.jpg",
+      "cover": "https://p1.music.126.net/jJOaqlez9x5VofjgB7B_Bw==/109951166195459631.jpg",
       "duration": 207,
       "vip": true
     },
@@ -1622,7 +1946,7 @@
       "title": "Go Time",
       "artist": "Mark Petrie",
       "album": "Go Time",
-      "cover": "https://p2.music.126.net/TJe468hZr_0ndQRfTAKdqA==/3233663697760186.jpg",
+      "cover": "https://p1.music.126.net/TJe468hZr_0ndQRfTAKdqA==/3233663697760186.jpg",
       "duration": 136,
       "vip": false
     },
@@ -1631,7 +1955,7 @@
       "title": "Light in Abyss (Single ver)",
       "artist": "苏逸_Suyi / 喵☆酱",
       "album": "Light in Abyss",
-      "cover": "https://p2.music.126.net/uWqYS682LRfrAM3gPQBSNw==/109951168944551624.jpg",
+      "cover": "https://p1.music.126.net/uWqYS682LRfrAM3gPQBSNw==/109951168944551624.jpg",
       "duration": 239,
       "vip": false
     },
@@ -1640,7 +1964,7 @@
       "title": "错位时空",
       "artist": "艾辰",
       "album": "错位时空",
-      "cover": "https://p2.music.126.net/X8v-Q7_EhMu3flR-6yL2nA==/109951169061629544.jpg",
+      "cover": "https://p1.music.126.net/X8v-Q7_EhMu3flR-6yL2nA==/109951169061629544.jpg",
       "duration": 214,
       "vip": false
     },
@@ -1649,7 +1973,7 @@
       "title": "心似烟火",
       "artist": "陈壹千",
       "album": "心似烟火",
-      "cover": "https://p2.music.126.net/pE_xbRjFKTza8i7CKfmDuQ==/109951164447654929.jpg",
+      "cover": "https://p1.music.126.net/pE_xbRjFKTza8i7CKfmDuQ==/109951164447654929.jpg",
       "duration": 272,
       "vip": false
     },
@@ -1658,16 +1982,16 @@
       "title": "晴天的乐章（芙宁娜原创曲）",
       "artist": "依舟舟舟嗷_",
       "album": "晴天的乐章",
-      "cover": "https://p2.music.126.net/ZKSLTDR04pFeFMRxS3UhIg==/109951169677083772.jpg",
+      "cover": "https://p1.music.126.net/ZKSLTDR04pFeFMRxS3UhIg==/109951169677083772.jpg",
       "duration": 207,
       "vip": false
     },
     {
       "id": 3341486374,
       "title": "NO BATIDÃO",
-      "artist": "PROPHECY / 棍圣",
+      "artist": "PRØPHECY / 棍圣",
       "album": "NO BATIDÃO",
-      "cover": "https://p2.music.126.net/tOWIvJf7e_J_PhTLDQwtQQ==/109951172698186277.jpg",
+      "cover": "https://p1.music.126.net/tOWIvJf7e_J_PhTLDQwtQQ==/109951172698186277.jpg",
       "duration": 91,
       "vip": false
     },
@@ -1676,7 +2000,7 @@
       "title": "Way Back",
       "artist": "Cozi Zuehlsdorff / Vicetone",
       "album": "Way Back",
-      "cover": "https://p2.music.126.net/ZyBOihTn6Tz--ZSruGXuRw==/109951169786136391.jpg",
+      "cover": "https://p1.music.126.net/ZyBOihTn6Tz--ZSruGXuRw==/109951169786136391.jpg",
       "duration": 209,
       "vip": false
     },
@@ -1685,7 +2009,7 @@
       "title": "Lemon",
       "artist": "米津玄師",
       "album": "Lemon",
-      "cover": "https://p2.music.126.net/jtPZRUFrSS-nRCjW_LYowQ==/109951166521931227.jpg",
+      "cover": "https://p1.music.126.net/jtPZRUFrSS-nRCjW_LYowQ==/109951166521931227.jpg",
       "duration": 256,
       "vip": true
     },
@@ -1694,7 +2018,7 @@
       "title": "Normal No More",
       "artist": "TYSM",
       "album": "Normal No More",
-      "cover": "https://p2.music.126.net/b9eakBCqpbfQgKFS_lMNMw==/109951172504354414.jpg",
+      "cover": "https://p1.music.126.net/b9eakBCqpbfQgKFS_lMNMw==/109951172504354414.jpg",
       "duration": 200,
       "vip": true
     },
@@ -1703,7 +2027,7 @@
       "title": "风与飞鸟",
       "artist": "喵☆酱",
       "album": "风与飞鸟【原神温迪同人曲】",
-      "cover": "https://p2.music.126.net/uAtHJSQxoV_R_SYzBoTCWw==/109951166496262226.jpg",
+      "cover": "https://p1.music.126.net/uAtHJSQxoV_R_SYzBoTCWw==/109951166496262226.jpg",
       "duration": 329,
       "vip": false
     },
@@ -1712,7 +2036,7 @@
       "title": "多谢你担心",
       "artist": "多多poi",
       "album": "多谢你担心",
-      "cover": "https://p2.music.126.net/CplnLhJjuE8JtHF8_p8ozA==/109951169372375884.jpg",
+      "cover": "https://p1.music.126.net/CplnLhJjuE8JtHF8_p8ozA==/109951169372375884.jpg",
       "duration": 248,
       "vip": false
     },
@@ -1721,7 +2045,7 @@
       "title": "Dream It Possible",
       "artist": "Delacey",
       "album": "Dream It Possible",
-      "cover": "https://p2.music.126.net/Gfq_eVuq7lgilBf0w1g5dg==/109951163088676710.jpg",
+      "cover": "https://p1.music.126.net/Gfq_eVuq7lgilBf0w1g5dg==/109951163088676710.jpg",
       "duration": 204,
       "vip": false
     },
@@ -1802,7 +2126,7 @@
       "title": "一梦千宵",
       "artist": "苏逸_Suyi / 洛天依Official",
       "album": "一梦千宵",
-      "cover": "https://p1.music.126.net/LjeSE86DNSr3Dy3N_pJ8ZQ==/109951166962567008.jpg",
+      "cover": "https://p2.music.126.net/LjeSE86DNSr3Dy3N_pJ8ZQ==/109951166962567008.jpg",
       "duration": 255,
       "vip": false
     },
@@ -1811,7 +2135,7 @@
       "title": "On My Way (Da Tweekaz Remix)",
       "artist": "Alan Walker / Sabrina Carpenter / Farruko / Da Tweekaz",
       "album": "Hardstyle Hits vol. 2",
-      "cover": "https://p1.music.126.net/tkbj1ynivkgNWZl6GI7dNA==/109951164455698325.jpg",
+      "cover": "https://p2.music.126.net/tkbj1ynivkgNWZl6GI7dNA==/109951164455698325.jpg",
       "duration": 204,
       "vip": false
     },
@@ -1820,7 +2144,7 @@
       "title": "Fool For You",
       "artist": "KASTRA",
       "album": "Ultra 2022",
-      "cover": "https://p1.music.126.net/4nnIFZS4M-3Fn4Z3PZeijA==/109951169168420761.jpg",
+      "cover": "https://p2.music.126.net/4nnIFZS4M-3Fn4Z3PZeijA==/109951169168420761.jpg",
       "duration": 207,
       "vip": false
     },
@@ -1829,7 +2153,7 @@
       "title": "WHITE NIGHT (不眠之夜)",
       "artist": "Jake Miller / HOYO-MiX",
       "album": "崩坏星穹铁道-不眠之夜 WHITE NIGHT",
-      "cover": "https://p1.music.126.net/sZ-rACbFrybF0x_lI6XNMw==/109951169297766755.jpg",
+      "cover": "https://p2.music.126.net/sZ-rACbFrybF0x_lI6XNMw==/109951169297766755.jpg",
       "duration": 139,
       "vip": false
     },
@@ -1838,7 +2162,7 @@
       "title": "把回忆拼好给你",
       "artist": "王贰浪",
       "album": "把回忆拼好给你",
-      "cover": "https://p1.music.126.net/CBx2K_jEN3SNWwYztagPPw==/109951164485969446.jpg",
+      "cover": "https://p2.music.126.net/CBx2K_jEN3SNWwYztagPPw==/109951164485969446.jpg",
       "duration": 381,
       "vip": false
     },
@@ -1847,7 +2171,7 @@
       "title": "风与约定",
       "artist": "多多poi / 宴宁",
       "album": "风与约定",
-      "cover": "https://p1.music.126.net/Nn1E6-ERfNwbtoH-JQA9lA==/109951165792228956.jpg",
+      "cover": "https://p2.music.126.net/Nn1E6-ERfNwbtoH-JQA9lA==/109951165792228956.jpg",
       "duration": 230,
       "vip": false
     },
@@ -1856,7 +2180,7 @@
       "title": "This Far (RudeLies Remix)",
       "artist": "Raven & Kreyn / Nino Lucarelli / RudeLies",
       "album": "Future House Music - 10 Year Anniversary",
-      "cover": "https://p1.music.126.net/skAN3kbCA4ZfDGKj4dD1Kw==/109951170010492573.jpg",
+      "cover": "https://p2.music.126.net/skAN3kbCA4ZfDGKj4dD1Kw==/109951170010492573.jpg",
       "duration": 158,
       "vip": false
     },
@@ -1865,7 +2189,7 @@
       "title": "起风了",
       "artist": "冯沁苑(买辣椒也用券)",
       "album": "起风了",
-      "cover": "https://p1.music.126.net/diGAyEmpymX8G7JcnElncQ==/109951163699673355.jpg",
+      "cover": "https://p2.music.126.net/diGAyEmpymX8G7JcnElncQ==/109951163699673355.jpg",
       "duration": 326,
       "vip": false
     },
@@ -1874,7 +2198,7 @@
       "title": "Good Time [2012]",
       "artist": "Owl City / Carly Rae Jepsen",
       "album": "100x Liefde 2013",
-      "cover": "https://p1.music.126.net/fYTLrMja112l0RmYwzDkvQ==/2543170395227621.jpg",
+      "cover": "https://p2.music.126.net/fYTLrMja112l0RmYwzDkvQ==/2543170395227621.jpg",
       "duration": 205,
       "vip": false
     },
@@ -1883,7 +2207,7 @@
       "title": "buttercup",
       "artist": "Jack Stauber",
       "album": "buttercup",
-      "cover": "https://p1.music.126.net/i5le9t-I2bAhe6ErGoUhhg==/109951166686191529.jpg",
+      "cover": "https://p2.music.126.net/i5le9t-I2bAhe6ErGoUhhg==/109951166686191529.jpg",
       "duration": 208,
       "vip": false
     },
@@ -1892,7 +2216,7 @@
       "title": "DAMIDAMI",
       "artist": "Sihan / 三Z-STUDIO / HOYO-MiX",
       "album": "绝区零-DAMIDAMI",
-      "cover": "https://p1.music.126.net/I3mbGo_JRv_dTIWK8S-mNQ==/109951172148710780.jpg",
+      "cover": "https://p2.music.126.net/I3mbGo_JRv_dTIWK8S-mNQ==/109951172148710780.jpg",
       "duration": 191,
       "vip": false
     },
@@ -1901,7 +2225,7 @@
       "title": "The King",
       "artist": "Paperman",
       "album": "The King",
-      "cover": "https://p1.music.126.net/hybzydRxERbBp5Vw_jgUzg==/109951171981684469.jpg",
+      "cover": "https://p2.music.126.net/hybzydRxERbBp5Vw_jgUzg==/109951171981684469.jpg",
       "duration": 166,
       "vip": false
     },
@@ -1910,7 +2234,7 @@
       "title": "野马尘埃 Floating Mist",
       "artist": "阿兰 / HOYO-MiX",
       "album": "原神-霄灯映明月 When Lanterns Echo the Moon",
-      "cover": "https://p1.music.126.net/EAAkk8rdz2Yk1fb5RMb-pg==/109951172718812550.jpg",
+      "cover": "https://p2.music.126.net/EAAkk8rdz2Yk1fb5RMb-pg==/109951172718812550.jpg",
       "duration": 174,
       "vip": false
     },
@@ -1919,7 +2243,7 @@
       "title": "伴你成长",
       "artist": "白挺",
       "album": "熊出没之夺宝熊兵动画 电影原声带",
-      "cover": "https://p1.music.126.net/RGeBlGLjH8zNWz8djfEXxw==/109951169248628792.jpg",
+      "cover": "https://p2.music.126.net/RGeBlGLjH8zNWz8djfEXxw==/109951169248628792.jpg",
       "duration": 190,
       "vip": false
     },
@@ -1928,7 +2252,7 @@
       "title": "如果突然想起我",
       "artist": "喵☆酱 / 花玲 / 爆裂菊是也",
       "album": "如果突然想起我",
-      "cover": "https://p1.music.126.net/TlmxUEBp68EH4CMe4ROXqQ==/109951167898737755.jpg",
+      "cover": "https://p2.music.126.net/TlmxUEBp68EH4CMe4ROXqQ==/109951167898737755.jpg",
       "duration": 231,
       "vip": false
     },
@@ -1937,7 +2261,7 @@
       "title": "バケモノの唄 (feat. 初音ミク)",
       "artist": "Shino / 初音ミク",
       "album": "CHAPTER #2",
-      "cover": "https://p1.music.126.net/mF1MEHt50V7pu9PT03RQsw==/109951170440263911.jpg",
+      "cover": "https://p2.music.126.net/mF1MEHt50V7pu9PT03RQsw==/109951170440263911.jpg",
       "duration": 255,
       "vip": false
     },
@@ -1946,7 +2270,7 @@
       "title": "下一个远方",
       "artist": "喵☆酱 / 爆裂菊是也 / 花玲 / 彭博 / 钱琛 / 苏逸_Suyi",
       "album": "下一个远方",
-      "cover": "https://p1.music.126.net/Yq6yZck4iSAqVLoISXMPYA==/109951169305472447.jpg",
+      "cover": "https://p2.music.126.net/Yq6yZck4iSAqVLoISXMPYA==/109951169305472447.jpg",
       "duration": 229,
       "vip": false
     },
@@ -1955,7 +2279,7 @@
       "title": "PASSO BEM SOLTO",
       "artist": "Atlxs",
       "album": "PASSO BEM SOLTO",
-      "cover": "https://p1.music.126.net/kBkhuI3oTx0IvdliE280tw==/109951171258080928.jpg",
+      "cover": "https://p2.music.126.net/kBkhuI3oTx0IvdliE280tw==/109951171258080928.jpg",
       "duration": 103,
       "vip": false
     },
@@ -1964,17 +2288,8 @@
       "title": "何者",
       "artist": "谭晶 / HOYO-MiX",
       "album": "崩坏星穹铁道-何者 Nameless Faces",
-      "cover": "https://p1.music.126.net/gtunmoxObQyoH01HzURNUw==/109951170292455448.jpg",
+      "cover": "https://p2.music.126.net/gtunmoxObQyoH01HzURNUw==/109951170292455448.jpg",
       "duration": 146,
-      "vip": false
-    },
-    {
-      "id": 543798303,
-      "title": "ありがとう···",
-      "artist": "KOKIA",
-      "album": "EVOLVE to LOVE -20 years Anniversary BEST-",
-      "cover": "https://p1.music.126.net/dbMimdGInV87myZFakgHeA==/109951163176668498.jpg",
-      "duration": 250,
       "vip": false
     },
     {
@@ -1982,7 +2297,7 @@
       "title": "不眠之夜",
       "artist": "张杰 / HOYO-MiX",
       "album": "崩坏星穹铁道-不眠之夜 WHITE NIGHT",
-      "cover": "https://p1.music.126.net/sZ-rACbFrybF0x_lI6XNMw==/109951169297766755.jpg",
+      "cover": "https://p2.music.126.net/sZ-rACbFrybF0x_lI6XNMw==/109951169297766755.jpg",
       "duration": 138,
       "vip": false
     },
@@ -2081,7 +2396,7 @@
       "title": "Wellerman (Sea Shanty / Karaoke Version)",
       "artist": "Nathan Evans",
       "album": "Wellerman (Sea Shanty / Karaoke Version)",
-      "cover": "https://p2.music.126.net/E8J3i88gsyGc19e8-WBnxA==/109951165697676877.jpg",
+      "cover": "https://p1.music.126.net/E8J3i88gsyGc19e8-WBnxA==/109951165697676877.jpg",
       "duration": 155,
       "vip": true
     },
@@ -2090,7 +2405,7 @@
       "title": "Rubia",
       "artist": "周深",
       "album": "Rubia",
-      "cover": "https://p2.music.126.net/499AYZ3epP1T7GJYvnJZZQ==/109951165671947083.jpg",
+      "cover": "https://p1.music.126.net/499AYZ3epP1T7GJYvnJZZQ==/109951165671947083.jpg",
       "duration": 195,
       "vip": false
     },
@@ -2099,7 +2414,7 @@
       "title": "跨越千年的约定",
       "artist": "YCE丶奇迹",
       "album": "星轨之冕的命运 Stellar Kismet",
-      "cover": "https://p2.music.126.net/Z-sGRiIj0g8KRdcTUcWtpg==/109951172226051260.jpg",
+      "cover": "https://p1.music.126.net/Z-sGRiIj0g8KRdcTUcWtpg==/109951172226051260.jpg",
       "duration": 162,
       "vip": false
     },
@@ -2108,7 +2423,7 @@
       "title": "Moon Halo",
       "artist": "茶理理 / TetraCalyx / Hanser / HOYO-MiX",
       "album": "Moon Halo",
-      "cover": "https://p2.music.126.net/ciLKATqflV2YWSV3ltE2Kw==/109951166159281275.jpg",
+      "cover": "https://p1.music.126.net/ciLKATqflV2YWSV3ltE2Kw==/109951166159281275.jpg",
       "duration": 204,
       "vip": false
     },
@@ -2117,7 +2432,7 @@
       "title": "HandClap",
       "artist": "Fitz and The Tantrums",
       "album": "100 Greatest Throwback Songs",
-      "cover": "https://p2.music.126.net/eug80C1cSOED6p1qLmADJw==/109951164708375338.jpg",
+      "cover": "https://p1.music.126.net/eug80C1cSOED6p1qLmADJw==/109951164708375338.jpg",
       "duration": 193,
       "vip": false
     },
@@ -2126,7 +2441,7 @@
       "title": "A Little Story",
       "artist": "Valentin",
       "album": "My View",
-      "cover": "https://p2.music.126.net/tAGcdvMxdaZxNGNptfMa4g==/109951170165158485.jpg",
+      "cover": "https://p1.music.126.net/tAGcdvMxdaZxNGNptfMa4g==/109951170165158485.jpg",
       "duration": 204,
       "vip": false
     },
@@ -2135,7 +2450,7 @@
       "title": "Counting Stars",
       "artist": "OneRepublic",
       "album": "Elementary School Hits For Kids 2021",
-      "cover": "https://p2.music.126.net/rOi6aEbU4tZzBouNJ0ufmg==/109951168149274358.jpg",
+      "cover": "https://p1.music.126.net/rOi6aEbU4tZzBouNJ0ufmg==/109951168149274358.jpg",
       "duration": 257,
       "vip": false
     },
@@ -2144,7 +2459,7 @@
       "title": "Ripples of Past Reverie",
       "artist": "Cassie Wei / HOYO-MiX",
       "album": "崩坏星穹铁道-昔涟 Ripples of Past Reverie",
-      "cover": "https://p2.music.126.net/BKJrPO1FlbXcy-98AYXOzg==/109951172268004943.jpg",
+      "cover": "https://p1.music.126.net/BKJrPO1FlbXcy-98AYXOzg==/109951172268004943.jpg",
       "duration": 187,
       "vip": false
     },
@@ -2153,7 +2468,7 @@
       "title": "蜘蛛糸モノポリー",
       "artist": "sasakure.UK / 初音ミク",
       "album": "トンデモ未来空奏図",
-      "cover": "https://p2.music.126.net/b6cwIaAUy5MXSm3iNC0KNg==/109951163352158677.jpg",
+      "cover": "https://p1.music.126.net/b6cwIaAUy5MXSm3iNC0KNg==/109951163352158677.jpg",
       "duration": 275,
       "vip": false
     },
@@ -2162,7 +2477,7 @@
       "title": "让风告诉你",
       "artist": "花玲 / 喵☆酱 / 宴宁 / kinsen",
       "album": "让风告诉你",
-      "cover": "https://p2.music.126.net/pYKBjkB6FoNh5Yxkb9uCbw==/109951165698369632.jpg",
+      "cover": "https://p1.music.126.net/pYKBjkB6FoNh5Yxkb9uCbw==/109951165698369632.jpg",
       "duration": 227,
       "vip": false
     },
@@ -2171,7 +2486,7 @@
       "title": "Nevada",
       "artist": "Cozi Zuehlsdorff / Vicetone",
       "album": "Nevada",
-      "cover": "https://p2.music.126.net/Y_2HzRet3y2krdDnY_P69A==/109951172768055771.jpg",
+      "cover": "https://p1.music.126.net/Y_2HzRet3y2krdDnY_P69A==/109951172768055771.jpg",
       "duration": 209,
       "vip": false
     },
@@ -2180,7 +2495,7 @@
       "title": "天気の子",
       "artist": "STRlighT",
       "album": "Stars",
-      "cover": "https://p2.music.126.net/pygytv0bJzYsBVGZmEXEYg==/109951167790983729.jpg",
+      "cover": "https://p1.music.126.net/pygytv0bJzYsBVGZmEXEYg==/109951167790983729.jpg",
       "duration": 232,
       "vip": false
     },
@@ -2189,7 +2504,7 @@
       "title": "经过",
       "artist": "张杰 / HOYO-MiX",
       "album": "原神-「经过 Passing memories」四周年主题曲EP专辑",
-      "cover": "https://p2.music.126.net/V_Y-j8aYFL5yXehfyG4WSw==/109951169995238104.jpg",
+      "cover": "https://p1.music.126.net/V_Y-j8aYFL5yXehfyG4WSw==/109951169995238104.jpg",
       "duration": 215,
       "vip": false
     },
@@ -2198,7 +2513,7 @@
       "title": "烬火 Emberfire",
       "artist": "希林娜依高 / HOYO-MiX",
       "album": "原神-「烬火 Emberfire」游戏原声EP专辑",
-      "cover": "https://p2.music.126.net/8ruouvL88OZyJcWtohLqyg==/109951169507860443.jpg",
+      "cover": "https://p1.music.126.net/8ruouvL88OZyJcWtohLqyg==/109951169507860443.jpg",
       "duration": 171,
       "vip": false
     },
@@ -2207,7 +2522,7 @@
       "title": "昔涟",
       "artist": "张韶涵 / HOYO-MiX",
       "album": "崩坏星穹铁道-昔涟 Ripples of Past Reverie",
-      "cover": "https://p2.music.126.net/BKJrPO1FlbXcy-98AYXOzg==/109951172268004943.jpg",
+      "cover": "https://p1.music.126.net/BKJrPO1FlbXcy-98AYXOzg==/109951172268004943.jpg",
       "duration": 187,
       "vip": false
     },
@@ -2369,7 +2684,7 @@
       "title": "妄想感傷代償連盟",
       "artist": "DECO*27 / 初音ミク",
       "album": "GHOST",
-      "cover": "https://p1.music.126.net/S8Fw1AOhq45Obb_YyThviw==/18495984602893574.jpg",
+      "cover": "https://p2.music.126.net/S8Fw1AOhq45Obb_YyThviw==/18495984602893574.jpg",
       "duration": 270,
       "vip": false
     },
@@ -2378,7 +2693,7 @@
       "title": "frwe",
       "artist": "Ex_IbRYM",
       "album": "Nine lie",
-      "cover": "https://p1.music.126.net/p8qvmuFvFF5tLjxg5WBQiw==/109951167727881072.jpg",
+      "cover": "https://p2.music.126.net/p8qvmuFvFF5tLjxg5WBQiw==/109951167727881072.jpg",
       "duration": 281,
       "vip": false
     },
@@ -2387,7 +2702,7 @@
       "title": "In The Shadow Of The Sun",
       "artist": "Professor Green",
       "album": "Jing Dian Liu Xing Chang Pian Hang",
-      "cover": "https://p1.music.126.net/xof2DR9jmqSAYJ9OhEF7kA==/109951173150598582.jpg",
+      "cover": "https://p2.music.126.net/xof2DR9jmqSAYJ9OhEF7kA==/109951173150598582.jpg",
       "duration": 236,
       "vip": true
     },
@@ -2396,7 +2711,7 @@
       "title": "打火机",
       "artist": "陌九",
       "album": "打火机",
-      "cover": "https://p1.music.126.net/RDI6cH5aN3wkSuebCIPHrw==/109951172065524561.jpg",
+      "cover": "https://p2.music.126.net/RDI6cH5aN3wkSuebCIPHrw==/109951172065524561.jpg",
       "duration": 154,
       "vip": false
     },
@@ -2405,7 +2720,7 @@
       "title": "Children of the Dark",
       "artist": "Mono Inc.",
       "album": "Together Till the End",
-      "cover": "https://p1.music.126.net/ExlTVIvxjhpD1mDJFRE9Yw==/18720284976234878.jpg",
+      "cover": "https://p2.music.126.net/ExlTVIvxjhpD1mDJFRE9Yw==/18720284976234878.jpg",
       "duration": 309,
       "vip": false
     },
@@ -2414,7 +2729,7 @@
       "title": "Take A Walk",
       "artist": "Passion Pit",
       "album": "Forza Horizon",
-      "cover": "https://p1.music.126.net/BOLpwZnYAbN7WVSxKKDusw==/109951164142020319.jpg",
+      "cover": "https://p2.music.126.net/BOLpwZnYAbN7WVSxKKDusw==/109951164142020319.jpg",
       "duration": 265,
       "vip": false
     },
@@ -2423,7 +2738,7 @@
       "title": "Never Gonna Give You Up",
       "artist": "Rick Astley",
       "album": "The Best of Me",
-      "cover": "https://p1.music.126.net/A2S9Bv20Dxx_uwKtpCQgGw==/109951172625933452.jpg",
+      "cover": "https://p2.music.126.net/A2S9Bv20Dxx_uwKtpCQgGw==/109951172625933452.jpg",
       "duration": 214,
       "vip": false
     },
@@ -2432,7 +2747,7 @@
       "title": "去没有风的地方",
       "artist": "槃清 / 世羽繊莫",
       "album": "【2025温迪生日会】去没有风的地方",
-      "cover": "https://p1.music.126.net/RNF8_xMb9WDYVAJRxu3oxA==/109951171316633787.jpg",
+      "cover": "https://p2.music.126.net/RNF8_xMb9WDYVAJRxu3oxA==/109951171316633787.jpg",
       "duration": 251,
       "vip": false
     },
@@ -2441,7 +2756,7 @@
       "title": "Unstoppable",
       "artist": "Sia",
       "album": "Músicas Pop para Lojas",
-      "cover": "https://p1.music.126.net/bGcYZy2HMFQv5tC1wJEQ5A==/109951167691583254.jpg",
+      "cover": "https://p2.music.126.net/bGcYZy2HMFQv5tC1wJEQ5A==/109951167691583254.jpg",
       "duration": 218,
       "vip": false
     },
@@ -2450,7 +2765,7 @@
       "title": "Stay",
       "artist": "The Kid LAROI / Justin Bieber",
       "album": "F*CK LOVE 3: OVER YOU",
-      "cover": "https://p1.music.126.net/qpKo50Kz2YRYn2oUBHWX9w==/109951166196887769.jpg",
+      "cover": "https://p2.music.126.net/qpKo50Kz2YRYn2oUBHWX9w==/109951166196887769.jpg",
       "duration": 142,
       "vip": false
     },
@@ -2459,7 +2774,7 @@
       "title": "Rather Be",
       "artist": "Clean Bandit / Jess Glynne",
       "album": "Fun Radio: Fun Club 2014",
-      "cover": "https://p1.music.126.net/ykGy1Qrrbg0MqL3NRGT5oQ==/5979144232009939.jpg",
+      "cover": "https://p2.music.126.net/ykGy1Qrrbg0MqL3NRGT5oQ==/5979144232009939.jpg",
       "duration": 228,
       "vip": false
     },
@@ -2468,7 +2783,7 @@
       "title": "I Can't Wait (feat. GUMI) (我无法等待)",
       "artist": "d0tc0mmie / GUMI",
       "album": "I Can't Wait (feat. GUMI)",
-      "cover": "https://p1.music.126.net/L-FHseLF0tNRwwc30EdCvw==/109951173946843783.jpg",
+      "cover": "https://p2.music.126.net/L-FHseLF0tNRwwc30EdCvw==/109951173946843783.jpg",
       "duration": 96,
       "vip": false
     },
@@ -2477,7 +2792,7 @@
       "title": "Timber",
       "artist": "Pitbull / Kesha",
       "album": "Club Sounds Vol.67",
-      "cover": "https://p1.music.126.net/ZExABvqAmMftX1EH6WIv3w==/1905453651067659.jpg",
+      "cover": "https://p2.music.126.net/ZExABvqAmMftX1EH6WIv3w==/1905453651067659.jpg",
       "duration": 204,
       "vip": false
     },
@@ -2486,7 +2801,7 @@
       "title": "星と僕らと (tofubeats Remix)",
       "artist": "Lyn / tofubeats",
       "album": "ペルソナ５ ダンシング・スターナイト サウンドトラック",
-      "cover": "https://p1.music.126.net/wKmvy6FgGN4yIPx5D238Bw==/109951170737844204.jpg",
+      "cover": "https://p2.music.126.net/wKmvy6FgGN4yIPx5D238Bw==/109951170737844204.jpg",
       "duration": 224,
       "vip": false
     },
@@ -2495,7 +2810,7 @@
       "title": "在银河中孤独摇摆",
       "artist": "知更鸟 / HOYO-MiX / Chevy",
       "album": "崩坏星穹铁道-空气蛹 INSIDE",
-      "cover": "https://p1.music.126.net/aR4BlDNkA84tFbg8bBpriA==/109951169585655912.jpg",
+      "cover": "https://p2.music.126.net/aR4BlDNkA84tFbg8bBpriA==/109951169585655912.jpg",
       "duration": 165,
       "vip": false
     },
@@ -2504,7 +2819,7 @@
       "title": "Love Story",
       "artist": "T-Swizzle",
       "album": "Taylor Swift Tribute Album: Greatest Hits Streamed",
-      "cover": "https://p1.music.126.net/5rdplva5X-uT12o2USQneg==/109951163318762742.jpg",
+      "cover": "https://p2.music.126.net/5rdplva5X-uT12o2USQneg==/109951163318762742.jpg",
       "duration": 234,
       "vip": false
     },
@@ -2513,7 +2828,7 @@
       "title": "The Other Side Of Paradise",
       "artist": "Glass Animals",
       "album": "Trending Tracks",
-      "cover": "https://p1.music.126.net/c_WhCrRgYhxYBhMCsfmCXA==/109951172987321194.jpg",
+      "cover": "https://p2.music.126.net/c_WhCrRgYhxYBhMCsfmCXA==/109951172987321194.jpg",
       "duration": 321,
       "vip": true
     },
@@ -2522,7 +2837,7 @@
       "title": "Night Cruising",
       "artist": "牛尾憲輔",
       "album": "Ping Pong (Original Soundtrack)",
-      "cover": "https://p1.music.126.net/pCidyw5R9wQNIwl1FZ1Xgg==/109951167950134403.jpg",
+      "cover": "https://p2.music.126.net/pCidyw5R9wQNIwl1FZ1Xgg==/109951167950134403.jpg",
       "duration": 101,
       "vip": false
     },
@@ -2531,7 +2846,7 @@
       "title": "《原神》芙宁娜原创曲 -「海的女儿」",
       "artist": "Project Mons",
       "album": "《原神》芙宁娜原创曲 -「海的女儿」",
-      "cover": "https://p1.music.126.net/8IWrr_7VFHl9tcdK3Addlw==/109951169065504769.jpg",
+      "cover": "https://p2.music.126.net/8IWrr_7VFHl9tcdK3Addlw==/109951169065504769.jpg",
       "duration": 130,
       "vip": false
     },
@@ -2540,7 +2855,7 @@
       "title": "Take Me Hand",
       "artist": "DAISHI DANCE / Cécile Corbel",
       "album": "Take Me Hand",
-      "cover": "https://p1.music.126.net/q_ZSJmVQ_NlLXq7UNAYK3g==/109951168826077552.jpg",
+      "cover": "https://p2.music.126.net/q_ZSJmVQ_NlLXq7UNAYK3g==/109951168826077552.jpg",
       "duration": 259,
       "vip": false
     },
@@ -2549,7 +2864,7 @@
       "title": "pink lemonade",
       "artist": "maxtaylor♚",
       "album": "pink lemonade",
-      "cover": "https://p1.music.126.net/ZOByVjW2dzmliV34XcKv3A==/109951165803698838.jpg",
+      "cover": "https://p2.music.126.net/ZOByVjW2dzmliV34XcKv3A==/109951165803698838.jpg",
       "duration": 144,
       "vip": false
     },
@@ -2558,7 +2873,7 @@
       "title": "群青 (Remix)",
       "artist": "DJ Agos / Ayase",
       "album": "My Soul",
-      "cover": "https://p1.music.126.net/496sMR7HJO3Wg6cjVh-gvg==/109951168153250187.jpg",
+      "cover": "https://p2.music.126.net/496sMR7HJO3Wg6cjVh-gvg==/109951168153250187.jpg",
       "duration": 245,
       "vip": false
     },
@@ -2567,7 +2882,7 @@
       "title": "新月的摇篮曲（其一）：伴月同眠 Lullaby of the New Moon (I): Somnias a Luna",
       "artist": "HOYO-MiX",
       "album": "原神-幽暮衬映之月 Outside It Is Growing Dark",
-      "cover": "https://p1.music.126.net/JSLtNdDEdVOHtmh64LOoAg==/109951172156847671.jpg",
+      "cover": "https://p2.music.126.net/JSLtNdDEdVOHtmh64LOoAg==/109951172156847671.jpg",
       "duration": 129,
       "vip": false
     },
