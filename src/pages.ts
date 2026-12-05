@@ -38,6 +38,7 @@ const staticPages = {
   go: '/games/go',
   doudizhu: '/games/doudizhu',
   junqi: '/games/junqi',
+  billiards: '/games/billiards',
   saltline: '/games/saltline',
   ...toolPages,
   rdp: '/projects/rdp-access-auth',

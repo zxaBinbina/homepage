@@ -64,7 +64,7 @@ SPTL 子页 `/projects/SPTL` 的标题、简介和分享封面由 `site.config.t
 
 ## 小游戏
 
-游戏目录 `/game` 的元信息由 `site.config.ts` 提供；十六个 `/games/*` 页面（2048、扫雷、纸牌接龙、俄罗斯方块、数独、中国象棋、五子棋、贪吃蛇、消灭星星、华容道、跳一跳、国际象棋、围棋、欢乐斗地主、军旗、Saltline 盐线）的标题和简介来自 `src/games/catalog.ts`。这些页面沿用主页 favicon 与头像分享图片，构建生成 `game.html` 和 `games/*.html`。规范地址、原始 HTML 分享标签、JSON-LD、站点地图和旧地址重定向均沿用公共构建逻辑，`scripts/check-sharing.py` 与 `scripts/check-seo.py` 覆盖这些新页面。Saltline 的 `/game-assets/saltline/runtime.html` 是嵌入资源，标为 `noindex`，不进入站点地图。
+游戏目录 `/game` 的元信息由 `site.config.ts` 提供；十七个 `/games/*` 页面（2048、扫雷、纸牌接龙、俄罗斯方块、数独、中国象棋、五子棋、贪吃蛇、消灭星星、华容道、跳一跳、国际象棋、围棋、欢乐斗地主、军旗、八球台球、Saltline 盐线）的标题和简介来自 `src/games/catalog.ts`。这些页面沿用主页 favicon 与头像分享图片，构建生成 `game.html` 和 `games/*.html`。规范地址、原始 HTML 分享标签、JSON-LD、站点地图和旧地址重定向均沿用公共构建逻辑，`scripts/check-sharing.py` 与 `scripts/check-seo.py` 覆盖这些新页面。Saltline 的 `/game-assets/saltline/runtime.html` 是嵌入资源，标为 `noindex`，不进入站点地图。
 
 ## 小说书架
 

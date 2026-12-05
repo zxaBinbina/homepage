@@ -3,6 +3,7 @@ import { chooseXiangqi } from './xiangqi'
 import { chooseChess, playChess, type ChessState, type ChessTurn } from './chess'
 import { chooseGo, playGo, type GoState } from './go'
 import { legalChessMoves } from './xiangqi'
+import { chooseBilliards, type BilliardState } from './billiards'
 
 self.onmessage = (
   event: MessageEvent<
@@ -13,6 +14,7 @@ self.onmessage = (
         }
       | { kind: 'chess'; board: ChessState }
       | { kind: 'go'; board: GoState }
+      | { kind: 'billiards'; board: BilliardState }
     ) & {
       difficulty: number
       side: number
@@ -22,6 +24,10 @@ self.onmessage = (
   >,
 ) => {
   const { difficulty, side, learnedMove } = event.data
+  if (event.data.kind === 'billiards') {
+    self.postMessage(chooseBilliards(event.data.board))
+    return
+  }
   if (event.data.kind === 'chess') {
     const move =
       learnedMove &&

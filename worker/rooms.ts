@@ -18,6 +18,7 @@ import {
   undoAllowed,
   undoOnlineGame,
   resignOnlineGame,
+  billiardPlaybackActive,
   type OnlineGame,
 } from '../src/games/multiplayer/engine'
 export const json = (body: unknown, status = 200) =>
@@ -160,6 +161,7 @@ export class GameRoom extends DurableObject<Env> {
       }
       if (changed || !stored) {
         this.room.revision++
+        this.settleBilliardPlayback()
         this.adjustClock()
         await this.save()
         await ctx.storage.delete('room')
@@ -303,6 +305,7 @@ export class GameRoom extends DurableObject<Env> {
     if (waiting) times.push(waiting)
     if (room.deadline) times.push(room.deadline)
     if (room.proposal) times.push(room.proposal.expiresAt)
+    if (room.game?.billiardPlayback) times.push(room.game.billiardPlayback.endsAt)
     if (!this.humans().some((p) => p.connected))
       times.push(Math.max(...this.humans().map((p) => p.disconnectedAt ?? Date.now())) + this.grace)
     for (const ws of this.ctx.getWebSockets()) {
@@ -311,7 +314,7 @@ export class GameRoom extends DurableObject<Env> {
     }
     if (room.game && room.phase === 'playing' && gameStatus(room.game) === 'playing' && !waiting) {
       const player = room.players.find((p) => p.seat === gameTurn(room.game!))
-      if (player?.bot || player?.auto || player?.left)
+      if ((player?.bot || player?.auto || player?.left) && !billiardPlaybackActive(room.game))
         times.push(Date.now() + (this.env.LOCAL_TEST_TIMERS === 'true' ? 30 : 650))
     }
     if (times.length) await this.ctx.storage.setAlarm(Math.max(Date.now() + 20, Math.min(...times)))
@@ -321,6 +324,7 @@ export class GameRoom extends DurableObject<Env> {
     const room = this.room!,
       pause = this.pauseUntil()
     const duration = room.settings.turnSeconds * (this.env.LOCAL_TEST_TIMERS === 'true' ? 10 : 1000)
+    const motionRemaining = Math.max(0, (room.game?.billiardPlayback?.endsAt ?? 0) - Date.now())
     if (!room.game || room.phase !== 'playing' || gameStatus(room.game) !== 'playing') {
       room.deadline = null
       room.pausedRemaining = null
@@ -334,14 +338,18 @@ export class GameRoom extends DurableObject<Env> {
       room.deadline =
         Date.now() +
         (reset
-          ? duration
+          ? duration + motionRemaining
           : (room.pausedRemaining ??
             Math.max(0, (room.deadline ?? Date.now() + duration) - Date.now())))
       room.pausedRemaining = null
     } else room.deadline = null
   }
   private finishIfNeeded() {
-    if (this.room!.game?.result && this.room!.phase === 'playing') {
+    if (
+      this.room!.game?.result &&
+      this.room!.phase === 'playing' &&
+      !billiardPlaybackActive(this.room!.game)
+    ) {
       this.room!.phase = 'finished'
       this.room!.proposal = null
       this.room!.players.forEach((p) => {
@@ -359,6 +367,16 @@ export class GameRoom extends DurableObject<Env> {
       this.transferHost()
       this.adjustClock()
     }
+  }
+  /** A shot is already adjudicated. On disconnect, retain its settled result
+   * and pause the next turn rather than retaining an obsolete visual replay. */
+  private settleBilliardPlayback() {
+    const room = this.room!
+    if (!room.game?.billiardPlayback) return
+    const remaining = Math.max(0, room.game.billiardPlayback.endsAt - Date.now())
+    if (room.deadline !== null) room.deadline = Math.max(Date.now(), room.deadline - remaining)
+    room.game.billiardPlayback = null
+    this.finishIfNeeded()
   }
   private async destroy() {
     const room = this.room
@@ -560,6 +578,8 @@ export class GameRoom extends DurableObject<Env> {
       return
     }
     if (command.revision !== room.revision) throw new Error('局面刚刚更新，请再试一次。')
+    if (room.game && billiardPlaybackActive(room.game))
+      throw new Error('球还在滚动，请等这一杆结束。')
     if (command.type === 'ready') {
       room.proposal = null
       if (room.phase === 'playing') throw new Error('本局正在进行。')
@@ -647,11 +667,12 @@ export class GameRoom extends DurableObject<Env> {
     } else {
       if (!room.game || room.phase !== 'playing') throw new Error('请先完成准备并开局。')
       if (this.pauseUntil()) throw new Error('有玩家掉线，正在等待重连。')
+      const previousPly = room.game.ply
       actOnlineGame(room.game, room.settings, player.seat, command)
       room.proposal = null
       room.notice = ''
       this.finishIfNeeded()
-      this.adjustClock(true)
+      this.adjustClock(room.kind !== 'billiards' || room.game.ply !== previousPly)
     }
     room.revision++
     await this.save()
@@ -707,6 +728,7 @@ export class GameRoom extends DurableObject<Env> {
       lost.disconnectedAt = Date.now()
       lost.ready = false
       this.room.revision++
+      this.settleBilliardPlayback()
       this.adjustClock()
       await this.save()
     })
@@ -749,6 +771,8 @@ export class GameRoom extends DurableObject<Env> {
         }
       }
       this.transferHost()
+      if (room.game?.billiardPlayback && room.game.billiardPlayback.endsAt <= now)
+        room.game.billiardPlayback = null
       this.finishIfNeeded()
       this.adjustClock()
       if (room.proposal && room.proposal.expiresAt <= now) {
@@ -759,6 +783,7 @@ export class GameRoom extends DurableObject<Env> {
         room.game &&
         room.phase === 'playing' &&
         gameStatus(room.game) === 'playing' &&
+        !billiardPlaybackActive(room.game) &&
         !this.pauseUntil()
       ) {
         const seat = gameTurn(room.game),

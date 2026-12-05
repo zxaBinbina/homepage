@@ -76,6 +76,8 @@ for file in root.rglob('*.html'):
     else:
         canonical_urls.append(expected)
 assert base in canonical_urls, 'Missing homepage'
+assert urljoin(base, 'games/billiards') in canonical_urls, 'Missing billiards canonical URL'
+assert urljoin(base, 'games/billiards') in urls, 'Missing billiards sitemap URL'
 tools = json.loads(subprocess.check_output(['node', 'scripts/list-tools.mjs']))
 books = json.loads(Path('src/books/library.json').read_text())
 assert urljoin(base, 'projects/SPTL') in canonical_urls, 'Missing SPTL canonical URL'

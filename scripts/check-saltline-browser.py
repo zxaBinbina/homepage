@@ -59,7 +59,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append(request.url))
     page.goto(base + '/game', wait_until='networkidle')
-    expect(page.locator('.game-card')).to_have_count(16)
+    expect(page.locator('.game-card')).to_have_count(17)
     page.evaluate('window.headerProbe = document.querySelector(".header")')
     page.locator('.game-card[href="/games/saltline"]').click()
     expect(page.get_by_role('heading', name='Saltline 盐线', exact=True, level=1)).to_be_visible()

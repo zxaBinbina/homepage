@@ -16,6 +16,7 @@ import SegmentedControl from '../../components/SegmentedControl.vue'
 import CollapsePanel from '../../components/CollapsePanel.vue'
 import GameFullscreenButton from '../GameFullscreenButton.vue'
 import OnlineBoard from './OnlineBoard.vue'
+import BilliardsGame from '../BilliardsGame.vue'
 import TurnstileWidget from './TurnstileWidget.vue'
 import RoomLeaveConfirm from './RoomLeaveConfirm.vue'
 import { useGameRoom } from './useGameRoom'
@@ -68,6 +69,7 @@ const turnPlayer = computed(() =>
 const turnText = computed(() => {
   if (!connected.value) return status.value === 'retrying' ? '正在重新连接…' : '正在连接房间…'
   if (room.value?.pauseUntil) return '等待玩家重连'
+  if (room.value?.game?.billiardPlayback) return '球正在滚动'
   if (room.value?.phase !== 'playing')
     return room.value?.phase === 'finished' ? '本局结束，准备再来一局' : '等朋友一起准备'
   if (room.value.game?.status === 'setup') return '双方正在布阵'
@@ -77,7 +79,7 @@ const turnText = computed(() => {
     : (turnPlayer.value?.name ?? '对手') + '的回合'
 })
 const remaining = computed(() =>
-  room.value?.deadline
+  room.value?.deadline && !room.value.game?.billiardPlayback
     ? Math.max(0, Math.ceil((room.value.deadline - now.value - serverOffset.value) / 1000))
     : null,
 )
@@ -157,12 +159,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="game-layout room-layout" :class="{ 'dd-layout': kind === 'doudizhu' }">
+  <div
+    class="game-layout room-layout"
+    :class="{ 'dd-layout': kind === 'doudizhu', 'billiard-layout': kind === 'billiards' }"
+  >
     <section
       class="game-surface room-surface"
       :class="{
         'doudizhu-surface': kind === 'doudizhu' && room?.game,
         'strategy-surface': kind !== 'doudizhu',
+        'room-billiards': kind === 'billiards',
       }"
       aria-label="联机房间"
     >
@@ -276,7 +282,9 @@ onBeforeUnmount(() => {
               <button
                 v-if="room?.phase === 'playing'"
                 class="game-button"
-                :disabled="pending || !connected || !!room.proposal"
+                :disabled="
+                  pending || !connected || !!room.proposal || !!room.game?.billiardPlayback
+                "
                 @click="send({ type: 'restart' })"
               >
                 <RotateCcw :size="16" />申请重开</button
@@ -300,7 +308,10 @@ onBeforeUnmount(() => {
             class="room-seat"
             :class="{
               'is-ready': player?.ready,
-              'is-current': room?.phase === 'playing' && room.game?.turn === index,
+              'is-current':
+                room?.phase === 'playing' &&
+                !room.game?.billiardPlayback &&
+                room.game?.turn === index,
             }"
           >
             <span class="room-avatar">{{ player?.name.slice(0, 1) ?? '?' }}</span>
@@ -430,8 +441,21 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </div>
+        <BilliardsGame
+          v-if="room?.game?.billiards && self"
+          :online="{
+            state: room.game.billiards,
+            playback: room.game.billiardPlayback,
+            seat: self.seat as 0 | 1,
+            names: [seats[0]?.name ?? '先手方', seats[1]?.name ?? '后手方'],
+            enabled: connected && !room.pauseUntil && room.phase === 'playing',
+            pending,
+            serverTime: room.serverTime,
+          }"
+          @action="send"
+        />
         <OnlineBoard
-          v-if="room?.game && self"
+          v-else-if="room?.game && self"
           :key="room.kind"
           :kind="room.kind"
           :game="room.game"

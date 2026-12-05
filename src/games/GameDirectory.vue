@@ -140,6 +140,12 @@ import ChessPiece from './ChessPiece.vue'
             <div v-else-if="id === 'junqi'" class="preview-xiangqi">
               <span>军</span><span>旗</span><span>雷</span>
             </div>
+            <div v-else-if="id === 'billiards'" class="preview-billiards">
+              <span class="preview-billiard-cue"></span><span class="preview-billiard-line"></span>
+              <span class="preview-billiard-eight">8</span
+              ><span class="preview-billiard-solid">1</span>
+              <span class="preview-billiard-stripe">9</span>
+            </div>
             <div v-else-if="id === 'saltline'" class="preview-saltline">
               <img
                 src="/images/games/saltline-cover.webp"

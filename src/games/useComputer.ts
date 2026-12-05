@@ -4,7 +4,7 @@ import { sharedLearnedMove } from './learning'
 
 /** A worker belongs to one turn; undo/restart/navigation terminate stale searches. */
 export function useComputer<T, State = number[]>(
-  kind: 'gomoku' | 'xiangqi' | 'chess' | 'go',
+  kind: 'gomoku' | 'xiangqi' | 'chess' | 'go' | 'billiards',
   accept: (move: T | null) => void,
 ) {
   const thinking = ref(false),
@@ -41,7 +41,8 @@ export function useComputer<T, State = number[]>(
       }
       watchdog = setTimeout(fail, 8000)
       // Vue state may contain proxies; send a detached, serializable turn snapshot.
-      const collectiveMove = await sharedLearnedMove(kind, board, side)
+      const collectiveMove =
+        kind === 'billiards' ? undefined : await sharedLearnedMove(kind, board, side)
       if (worker !== current) return
       current.postMessage({
         kind,

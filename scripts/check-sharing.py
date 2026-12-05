@@ -43,6 +43,7 @@ pages = {
     '消灭星星经典版 · 小游戏 · a彬彬a': 'games/popstar',
     '华容道 · 小游戏 · a彬彬a': 'games/huarongdao',
     '跳一跳 · 小游戏 · a彬彬a': 'games/jump',
+    '八球台球 · 小游戏 · a彬彬a': 'games/billiards',
     'Saltline 盐线 · 小游戏 · a彬彬a': 'games/saltline',
     '网页工具 · a彬彬a': 'tool',
     '项目目录 · a彬彬a': 'project',

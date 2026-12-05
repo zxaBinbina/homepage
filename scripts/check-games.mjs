@@ -310,5 +310,6 @@ await import('./check-games-sliding-jump.mjs')
 await import('./check-games-chess-go.mjs')
 
 await import('./check-games-junqi.mjs')
+await import('./check-games-billiards.mjs')
 
 await import('./check-saltline.mjs')

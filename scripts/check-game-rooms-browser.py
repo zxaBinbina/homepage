@@ -88,6 +88,9 @@ with sync_playwright() as p:
         assert result['valid'], ('Leave confirmation must remain beside its button, with its arrow pointing at it', result)
 
     def open_leave(page):
+        page.wait_for_function('''() => document.querySelector('.game-viewport').classList.contains('is-fullscreen')
+            === !!document.querySelector('.game-fullscreen-dialog[open]')''')
+        page.get_by_role('button', name='离开房间', exact=True).scroll_into_view_if_needed()
         page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
         before = page.locator('.room-surface').bounding_box()['height']
         page.get_by_role('button', name='离开房间', exact=True).click()
@@ -307,3 +310,6 @@ with sync_playwright() as p:
     for context in contexts: context.close()
     browser.close()
 print('Six multiplayer UIs, cross-game routing, seats, refresh, consent, chat and fullscreen: passed. Leave popover placement, arrow, focus, dismissal, motion and four themes at five widths: passed.')
+
+import runpy
+runpy.run_path('scripts/check-game-rooms-billiards.py', run_name='__main__')
