@@ -145,6 +145,8 @@ PDF 转 Word、Excel、PowerPoint 与 Markdown 位于 `src/tools/pdfconvert/`，
 | 欢乐斗地主 | `DoudizhuGame.vue`                     | `doudizhu.ts`    |
 | 军旗       | `JunqiGame.vue`                        | `junqi.ts`       |
 
+Saltline 是外来单文件游戏的接入例外：原始 HTML 与校验记录保存在 `third_party/saltline/`，不直接改写归档；Vue 外壳为 `SaltlineGame.vue`，沙盒消息桥位于 `src/games/saltline/`，本地运行资源由 `build/saltline.ts` 生成。原作及汉化许可尚未确认，不能套用内嵌 Three.js 的 MIT 或本站 Apache-2.0；来源与发布边界见 [来源说明](third_party/saltline/README.md)。校验由 `check-games.mjs` 包含的 `check-saltline.mjs` 执行，前端变更构建后另运行 `python3 scripts/check-saltline-browser.py`。全屏保持 iframe 原位，保留离页清理、输入隔离与不持久保存的边界。
+
 电脑对手统一复用 `useComputer.ts` 与内联 Worker。游戏样式集中在 `src/style.css` 的 `.game-*`、`.games-*`、`.number-*`、`.mine-*`、`.solitaire-*` 等范围。
 
 更改规则运行 `node scripts/check-games.mjs`；交互或布局修改后运行 `python3 scripts/check-games-browser.py`；动效或拖拽修改还需在开发服务器运行 `python3 scripts/check-games-motion.py`，验证输入锁、取消、手机长按与减少动态效果。游戏导航沿用共享播放器与主题；不要为方向键操作注册影响全站的监听。

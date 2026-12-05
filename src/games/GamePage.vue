@@ -39,6 +39,7 @@ const components = {
   go: defineAsyncComponent(() => import('./GoGame.vue')),
   doudizhu: defineAsyncComponent(() => import('./DoudizhuGame.vue')),
   junqi: defineAsyncComponent(() => import('./JunqiGame.vue')),
+  saltline: defineAsyncComponent(() => import('./SaltlineGame.vue')),
 }
 const fullscreen = ref(false)
 const fullscreenDialog = ref<HTMLDialogElement>()
@@ -51,6 +52,13 @@ const motion = useGameMotion()
 let previousScroll = { left: 0, top: 0 }
 let transition = 0
 let leaving = false
+function currentDialog() {
+  // Moving an iframe with Teleport reloads its browsing context. Saltline keeps
+  // its dialog and frame in place; show() / showModal() change only presentation.
+  return props.id === 'saltline'
+    ? (viewport.value as HTMLDialogElement | undefined)
+    : fullscreenDialog.value
+}
 function focusToggle() {
   viewport.value
     ?.querySelector<HTMLButtonElement>('.game-fullscreen-toggle')
@@ -64,18 +72,18 @@ async function fade(element: HTMLElement | undefined, from: number, to: number, 
 async function toggleFullscreen() {
   if (leaving) return
   const current = ++transition
-  const opacity = fullscreenDialog.value
-    ? Number(getComputedStyle(fullscreenDialog.value).opacity)
-    : 1
+  const dialog = currentDialog()
+  const opacity = dialog ? Number(getComputedStyle(dialog).opacity) : 1
   motion.cancel()
   if (fullscreen.value) {
     leaving = true
-    await fade(fullscreenDialog.value, opacity, 0, 140)
+    await fade(dialog, opacity, 0, 140)
     if (current !== transition) return
     fullscreen.value = false
     await nextTick()
     if (current !== transition) return
-    fullscreenDialog.value?.close()
+    dialog?.close()
+    if (props.id === 'saltline') dialog?.show()
     document.documentElement.classList.remove('game-fullscreen-open')
     window.scrollTo({ ...previousScroll, behavior: 'instant' })
     leaving = false
@@ -85,14 +93,15 @@ async function toggleFullscreen() {
     previousScroll = { left: window.scrollX, top: window.scrollY }
     // Keep the document canvas and footer stationary while Teleport moves the game.
     placeholderHeight.value = viewport.value?.getBoundingClientRect().height ?? 0
-    fullscreenDialog.value?.showModal()
+    if (props.id === 'saltline') dialog?.close()
+    dialog?.showModal()
     fullscreen.value = true
     document.documentElement.classList.add('game-fullscreen-open')
     await nextTick()
     if (current !== transition) return
     fit()
     focusToggle()
-    await fade(fullscreenDialog.value, 0, 1, 180)
+    await fade(dialog, 0, 1, 180)
   }
 }
 provide(gameFullscreenKey, {
@@ -108,7 +117,7 @@ function closeFullscreen() {
 onBeforeUnmount(() => {
   transition++
   fullscreen.value = false
-  fullscreenDialog.value?.close()
+  currentDialog()?.close()
   document.documentElement.classList.remove('game-fullscreen-open')
 })
 </script>
@@ -124,11 +133,17 @@ onBeforeUnmount(() => {
         </div>
       </header>
       <div :style="{ minHeight: fullscreen ? `${placeholderHeight}px` : undefined }">
-        <Teleport :to="fullscreenDialog || 'body'" :disabled="!fullscreen">
-          <section
+        <Teleport :to="fullscreenDialog || 'body'" :disabled="!fullscreen || id === 'saltline'">
+          <component
+            :is="id === 'saltline' ? 'dialog' : 'section'"
             ref="viewport"
             class="game-viewport"
-            :class="{ 'is-fullscreen': fullscreen }"
+            :open="id === 'saltline' ? true : undefined"
+            :class="{
+              'is-fullscreen': fullscreen,
+              'saltline-dialog': id === 'saltline',
+              'game-fullscreen-dialog': id === 'saltline' && fullscreen,
+            }"
             :style="{
               '--game-fit-min':
                 id === 'solitaire'
@@ -141,6 +156,7 @@ onBeforeUnmount(() => {
               '--game-fit-max': id === 'solitaire' || id === 'doudizhu' ? '1100px' : '760px',
             }"
             :aria-label="game.name"
+            @cancel.prevent="closeFullscreen"
           >
             <div ref="fitFrame" class="game-play-content">
               <div ref="fitContent" class="game-fit-content">
@@ -177,7 +193,7 @@ onBeforeUnmount(() => {
                 </Suspense>
               </div>
             </div>
-          </section>
+          </component>
         </Teleport>
       </div>
     </main>

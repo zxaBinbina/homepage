@@ -1,0 +1,16 @@
+{
+  "sourceFile": "saltline-cn.html",
+  "bytes": 3553315,
+  "sha256": "fa5daec0e591ada487747cfd72144e30d6fa1eee6624c108b6c11e5cf19f2e90",
+  "checkedAt": "2026-12-05",
+  "original": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp",
+  "originalAuthor": "Felix Rieseberg",
+  "translator": "前端嘛",
+  "gameLicense": "LicenseRef-Saltline-Unconfirmed",
+  "translationLicense": "LicenseRef-Saltline-Translation-Unconfirmed",
+  "three": {
+    "revision": "180",
+    "license": "MIT",
+    "source": "https://github.com/mrdoob/three.js/tree/r180"
+  }
+}

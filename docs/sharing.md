@@ -15,11 +15,11 @@
 
 分享图片按页面分组：
 
-| 页面范围                                 | 分享图片                                             | 格式与尺寸      |
-| ---------------------------------------- | ---------------------------------------------------- | --------------- |
-| 个人主页、项目目录、工具、游戏与万象导航 | `public/images/share-cover.png`（品牌分享封面）      | PNG，1200 × 630 |
-| RDP 官网、Wiki 与下载页                  | `public/images/rdp-access-auth.png`（软件 Logo）     | PNG，512 × 394  |
-| SPTL 官网                                | `public/images/sptl-share.png`（项目分享封面）       | PNG，1200 × 630 |
+| 页面范围                                 | 分享图片                                         | 格式与尺寸      |
+| ---------------------------------------- | ------------------------------------------------ | --------------- |
+| 个人主页、项目目录、工具、游戏与万象导航 | `public/images/share-cover.png`（品牌分享封面）  | PNG，1200 × 630 |
+| RDP 官网、Wiki 与下载页                  | `public/images/rdp-access-auth.png`（软件 Logo） | PNG，512 × 394  |
+| SPTL 官网                                | `public/images/sptl-share.png`（项目分享封面）   | PNG，1200 × 630 |
 
 分享封面主图 `share-cover.png` 由 `scripts/generate-brand-assets.py` 生成：深色底上排列头像卡片、站点标语与代码符号，符合社交平台推荐的 1200 × 630 比例；重新设计品牌时重跑该脚本即可。旧的 `share-avatar.jpg` 仍保留在仓库，但不再作为分享主图。OG 图片地址、格式、尺寸和替代文字统一由 `site.config.ts` 提供，QQ 图片与 JSON-LD 同步使用相同图片，站内切换时也同步更新。原 Minecraft `share-cover.jpg` 继续用于 README 展示。
 
@@ -64,7 +64,7 @@ SPTL 子页 `/projects/SPTL` 的标题、简介和分享封面由 `site.config.t
 
 ## 小游戏
 
-游戏目录 `/game` 的元信息由 `site.config.ts` 提供；十五个 `/games/*` 页面（2048、扫雷、纸牌接龙、俄罗斯方块、数独、中国象棋、五子棋、贪吃蛇、消灭星星、华容道、跳一跳、国际象棋、围棋、欢乐斗地主、军旗）的标题和简介来自 `src/games/catalog.ts`。这些页面沿用主页 favicon 与头像分享图片，构建生成 `game.html` 和 `games/*.html`。规范地址、原始 HTML 分享标签、JSON-LD、站点地图和旧地址重定向均沿用公共构建逻辑，`scripts/check-sharing.py` 与 `scripts/check-seo.py` 覆盖这些新页面。
+游戏目录 `/game` 的元信息由 `site.config.ts` 提供；十六个 `/games/*` 页面（2048、扫雷、纸牌接龙、俄罗斯方块、数独、中国象棋、五子棋、贪吃蛇、消灭星星、华容道、跳一跳、国际象棋、围棋、欢乐斗地主、军旗、Saltline 盐线）的标题和简介来自 `src/games/catalog.ts`。这些页面沿用主页 favicon 与头像分享图片，构建生成 `game.html` 和 `games/*.html`。规范地址、原始 HTML 分享标签、JSON-LD、站点地图和旧地址重定向均沿用公共构建逻辑，`scripts/check-sharing.py` 与 `scripts/check-seo.py` 覆盖这些新页面。Saltline 的 `/game-assets/saltline/runtime.html` 是嵌入资源，标为 `noindex`，不进入站点地图。
 
 ## 小说书架
 

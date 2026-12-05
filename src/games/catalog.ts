@@ -89,6 +89,12 @@ export const gameCatalog = {
     category: '棋艺策略',
     description: '排兵布阵，在棋盘上寻找突破口。与朋友或电脑对弈，保护军旗并一步步赢下战局。',
   },
+  saltline: {
+    name: 'Saltline 盐线',
+    label: 'THROUGH THE RAIN',
+    category: '第一人称行动',
+    description: '走进雨幕中的港区，切断三处中继，再登船撤离。也可以留在码头，挑战一波波机械敌人。',
+  },
 } as const
 
 export type GameId = keyof typeof gameCatalog

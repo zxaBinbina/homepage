@@ -8,6 +8,7 @@ import vue from '@vitejs/plugin-vue'
 import { pageTemplates } from './build/pageTemplates'
 import { toolAssets } from './build/toolAssets'
 import { xcpdfAssets } from './build/xcpdf'
+import { saltlineAssets } from './build/saltline'
 import { officeViewerAssets } from './build/officeViewer'
 import { siteContent } from './site.config'
 import { lyricsResponse } from './server/lyrics'
@@ -97,6 +98,7 @@ export default defineConfig(({ mode, command }) => {
       pageTemplates(env.SITE_URL, command === 'build'),
       toolAssets(),
       xcpdfAssets(),
+      saltlineAssets(),
       officeViewerAssets(env.SITE_URL || siteContent.url),
       vue(),
     ],

@@ -43,6 +43,7 @@ const components = {
   go: () => import('./games/GamePage.vue'),
   doudizhu: () => import('./games/GamePage.vue'),
   junqi: () => import('./games/GamePage.vue'),
+  saltline: () => import('./games/GamePage.vue'),
   rdp: () => import('./rdp/App.vue'),
   wiki: () => import('./rdp/App.vue'),
   downloads: () => import('./rdp/App.vue'),

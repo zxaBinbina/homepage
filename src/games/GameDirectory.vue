@@ -134,8 +134,30 @@ import ChessPiece from './ChessPiece.vue'
                   side="w"
               /></span>
             </div>
-            <div v-else-if="id === 'doudizhu'" class="preview-cards"><span>地主</span><span>2</span><span>王</span></div>
-            <div v-else-if="id === 'junqi'" class="preview-xiangqi"><span>军</span><span>旗</span><span>雷</span></div>
+            <div v-else-if="id === 'doudizhu'" class="preview-cards">
+              <span>地主</span><span>2</span><span>王</span>
+            </div>
+            <div v-else-if="id === 'junqi'" class="preview-xiangqi">
+              <span>军</span><span>旗</span><span>雷</span>
+            </div>
+            <div v-else-if="id === 'saltline'" class="preview-saltline">
+              <img
+                src="/images/games/saltline-cover.webp"
+                srcset="
+                  /images/games/saltline-cover-small.webp  640w,
+                  /images/games/saltline-cover.webp       1280w
+                "
+                sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1050px) calc((100vw - 88px) / 3), 370px"
+                width="1280"
+                height="720"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="preview-saltline-caption">
+                <strong>SALTLINE</strong><span>雨港 · 中继 · 撤离</span>
+              </div>
+            </div>
             <span class="game-preview-index">{{ String(index + 1).padStart(2, '0') }}</span>
           </div>
           <div class="game-card-content">

@@ -1,0 +1,47 @@
+Saltline 中文版：来源与第三方许可声明
+核对日期：2026-12-05
+
+游戏本体
+原作：Felix Rieseberg，使用 Claude Fable 5.2 制作。
+原始案例：https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp
+合集：https://claude.ai/artifact/MXxb36zKgN261ckbGhmNin
+汉化：前端嘛（提供文件的游戏内署名）。
+版本：用户提供的 saltline-cn.html，完整校验记录见仓库 third_party/saltline/upstream.json。
+
+截至核对日期，未找到可确认适用于这份游戏本体及中文翻译的明确许可证。
+此来源声明不授予原作或翻译的使用、改编、再分发许可，也不将其重新授权为本站的 Apache-2.0。
+公开案例、镜像仓库自加的 MIT / Apache / CC 声明，以及内嵌 Three.js 的 MIT 许可证，
+均不能替代原作及翻译权利人的授权。发布或再分发前需另行确认相关授权。
+
+本站接入改动：保留提供的源文件；运行时移除远程字体请求，使用系统字体回退；
+增加本地沙盒、加载与错误提示、暂停和退出清理、全屏以及本声明。
+原作署名与中文汉化署名保持原样；原文所述最高分及设置在本站不持久保存。
+
+游戏目录封面为该版本游戏的本地 WebGL 实景截图，去除 HUD / 菜单并生成 WebP 尺寸变体；
+该图像同样不适用本站 Apache-2.0，原作授权状态仍待确认。
+
+Three.js r180（内嵌渲染库）
+项目：https://github.com/mrdoob/three.js/tree/r180
+许可证原文：https://github.com/mrdoob/three.js/blob/r180/LICENSE
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

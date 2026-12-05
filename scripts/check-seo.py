@@ -49,9 +49,9 @@ for file in root.rglob('*.html'):
         # The standalone Office engine is an embedded resource, not a site page.
         assert urljoin(base, file.relative_to(root).as_posix()) not in urls, file
         continue
-    if file.relative_to(root).as_posix() == 'tool-assets/xcpdf/runtime.html':
+    if file.relative_to(root).as_posix() in {'tool-assets/xcpdf/runtime.html', 'game-assets/saltline/runtime.html'}:
         assert doc.robots == ['noindex'] and not doc.canonical, file
-        assert urljoin(base, 'tool-assets/xcpdf/runtime.html') not in urls
+        assert urljoin(base, file.relative_to(root).as_posix()) not in urls
         continue
     route = file.relative_to(root).as_posix().removesuffix('.html')
     error = file.relative_to(root).as_posix() in error_files
