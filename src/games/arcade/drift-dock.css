@@ -1,0 +1,42 @@
+.tagline {
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 360px) {
+  #screen-title {
+    justify-content: safe center;
+    padding: 66px 14px 12px;
+    overflow: auto;
+  }
+  .logo {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .logo-block {
+    width: clamp(26px, 12vw, 42px);
+    border-radius: 9px;
+  }
+  .title {
+    font-size: clamp(25px, 11vw, 39px);
+  }
+  .tagline {
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+  .title-stars {
+    margin-top: 12px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .controls .ctrl {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    flex-direction: row;
+  }
+  .controls .ctrl span {
+    display: inline;
+  }
+}

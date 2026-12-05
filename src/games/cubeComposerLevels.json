@@ -1,0 +1,246 @@
+[
+  {
+    "name": "入门",
+    "rules": ["replaceYbyR", "stackY", "replaceYbyYR", "rejectY"],
+    "levels": [
+      {
+        "id": "0.1",
+        "name": "变换",
+        "difficulty": "入门",
+        "initial": ["YYR", "YR", "R", "R", "YR", "YYR"],
+        "target": ["RRR", "RR", "R", "R", "RR", "RRR"],
+        "hint": "试试「黄 → 红」，观察每一列的变化。"
+      },
+      {
+        "id": "0.2",
+        "name": "剔除",
+        "difficulty": "入门",
+        "initial": ["YYR", "YR", "R", "R", "YR", "YYR"],
+        "target": ["R", "R", "R", "R", "R", "R"],
+        "hint": "用「移除黄色」去掉每列中所有黄块。"
+      },
+      {
+        "id": "0.3",
+        "name": "组合",
+        "difficulty": "入门",
+        "initial": ["YYR", "YR", "R", "R", "YR", "YYR"],
+        "target": ["RY", "RY", "RY", "RY", "RY", "RY"],
+        "hint": "试着交换「叠一层黄」和「移除黄色」的顺序，看看结果有什么不同。"
+      },
+      {
+        "id": "0.4",
+        "name": "西班牙国旗",
+        "difficulty": "进阶",
+        "initial": ["YYR", "YR", "R", "R", "YR", "YYR"],
+        "target": ["RYR", "RYR", "RYR", "RYR", "RYR", "RYR"],
+        "hint": "这关可以用三条指令完成。"
+      }
+    ]
+  },
+  {
+    "name": "行星",
+    "rules": [
+      "mapYtoYR",
+      "mapCtoRC",
+      "rejectY",
+      "rejectC",
+      "filterContainsR",
+      "stackR",
+      "mapReverse"
+    ],
+    "levels": [
+      {
+        "id": "1.1",
+        "name": "水星",
+        "difficulty": "入门",
+        "initial": ["RR", "RY", "CY", "CC"],
+        "target": ["RRR", "RYR", "RYR", "RRR"],
+        "hint": "各章的指令不同。也可以先选别的关卡，稍后回来。"
+      },
+      {
+        "id": "1.2",
+        "name": "金星",
+        "difficulty": "进阶",
+        "initial": ["RR", "RY", "CY", "CC"],
+        "target": ["RR", "RR"],
+        "hint": "「保留含红列」会整列移除不含红块的方块。"
+      },
+      {
+        "id": "1.3",
+        "name": "地球",
+        "difficulty": "入门",
+        "initial": ["CCY", "CR", "CR", "CCY"],
+        "target": ["RCC", "RC", "RC", "RCC"],
+        "hint": "「上下翻转」会倒转每一列的方块顺序。"
+      },
+      {
+        "id": "1.4",
+        "name": "火星",
+        "difficulty": "进阶",
+        "initial": ["RR", "RY", "CY", "CC"],
+        "target": ["RR", "RR", "RR", "RR"]
+      }
+    ]
+  },
+  {
+    "name": "叠砖",
+    "rules": [
+      "replaceYbyB",
+      "replaceYbyBY",
+      "replaceBbyOO",
+      "rejectO",
+      "stackY",
+      "stackEqualColumns"
+    ],
+    "levels": [
+      {
+        "id": "2.1",
+        "name": "砌砖工",
+        "difficulty": "入门",
+        "initial": ["B", "O", "O", "Y", "Y", "Y", "O", "O", "B"],
+        "target": ["B", "OO", "BBB", "OO", "B"],
+        "hint": "「合并相邻同列」会把紧挨着且内容完全相同的几列叠成一列。"
+      },
+      {
+        "id": "2.2",
+        "name": "吉萨",
+        "difficulty": "进阶",
+        "initial": ["B", "O", "O", "Y", "Y", "Y", "O", "O", "B"],
+        "target": ["BB", "OBOB", "BBBBBB", "OBOB", "BB"]
+      },
+      {
+        "id": "2.3",
+        "name": "波塞冬",
+        "difficulty": "挑战",
+        "initial": ["B", "O", "O", "Y", "Y", "Y", "O", "O", "B"],
+        "target": ["BB", "B", "BBBB", "B", "BB"]
+      },
+      {
+        "id": "2.4",
+        "name": "碗",
+        "difficulty": "挑战",
+        "initial": ["B", "O", "O", "B"],
+        "target": ["OOOO", "OO", "OO", "OOOO"]
+      },
+      {
+        "id": "2.5",
+        "name": "印章",
+        "difficulty": "挑战",
+        "initial": ["B", "O", "O", "Y", "Y", "Y", "O", "O", "B"],
+        "target": ["Y", "Y", "YYYY", "Y", "Y"]
+      }
+    ]
+  },
+  {
+    "name": "图案",
+    "rules": ["mapXtoOX", "mapCXtoX", "mapOOtoC", "mapCtoO"],
+    "levels": [
+      {
+        "id": "3.1",
+        "name": "砖块",
+        "difficulty": "入门",
+        "initial": ["CO", "CCO", "OO", "CCO", "CO"],
+        "target": ["C", "CO", "C", "CO", "C"],
+        "hint": "「任意块」可以是任何颜色。"
+      },
+      {
+        "id": "3.2",
+        "name": "堡垒",
+        "difficulty": "挑战",
+        "initial": ["CO", "CCO", "OO", "CCO", "CO"],
+        "target": ["OC", "OO", "OC", "OO", "OC"]
+      },
+      {
+        "id": "3.3",
+        "name": "城堡",
+        "difficulty": "进阶",
+        "initial": ["O", "OO", "OOO", "OOOO", "OOO", "OO", "O"],
+        "target": ["OO", "OC", "OO", "OC", "OO", "OC", "OO"]
+      }
+    ]
+  },
+  {
+    "name": "分组",
+    "rules": [
+      "replaceYbyR",
+      "replaceRbyC",
+      "replaceCbyY",
+      "partitionContainsC",
+      "partitionContainsR"
+    ],
+    "levels": [
+      {
+        "id": "4.1",
+        "name": "左右分组",
+        "difficulty": "入门",
+        "initial": ["CR", "CC", "RR", "CC", "CR"],
+        "target": ["CC", "CC", "CR", "RR", "CR"],
+        "hint": "左右分组会按条件把整列分到左边或右边。"
+      },
+      {
+        "id": "4.2",
+        "name": "再次分组",
+        "difficulty": "进阶",
+        "initial": ["CR", "CC", "RR", "CC", "CR"],
+        "target": ["CC", "CC", "RR", "CR", "CR"],
+        "hint": "分到同一组的各列仍保持原有的相对顺序。"
+      },
+      {
+        "id": "4.3",
+        "name": "平移",
+        "difficulty": "进阶",
+        "initial": ["CR", "RC", "CR", "RC", "CR"],
+        "target": ["RC", "CR", "RC", "CR", "RC"]
+      },
+      {
+        "id": "4.4",
+        "name": "机器人的眼睛",
+        "difficulty": "进阶",
+        "initial": ["BBB", "BYB", "BBB", "BYB", "BBB"],
+        "target": ["BBB", "BBB", "BBB", "BYB", "BYB"]
+      },
+      {
+        "id": "4.5",
+        "name": "群山",
+        "difficulty": "挑战",
+        "initial": ["BBRR", "BBBC", "BYYY", "BBBR", "BBCC", "BBYY"],
+        "target": ["BCCC", "BBCC", "BBCC", "BBBC", "BBBC", "BBCC"]
+      }
+    ]
+  },
+  {
+    "name": "三位数",
+    "rules": ["mapAdd1", "mapSub1", "mapMul2", "mapPow2", "filterEven"],
+    "levels": [
+      {
+        "id": "5.1",
+        "name": "从 0 到 7",
+        "difficulty": "进阶",
+        "initial": ["OOO", "BOO", "OBO", "BBO", "OOB", "BOB", "OBB", "BBB"],
+        "target": ["BOO", "BBO", "BOB", "BBB", "BOO", "BBO", "BOB", "BBB"],
+        "hint": "棕色是 1，橙色是 0。每列从下往上分别代表 1、2、4 位，计算结果只取低三位。"
+      },
+      {
+        "id": "5.2",
+        "name": "奇数",
+        "difficulty": "入门",
+        "initial": ["OOO", "BOO", "OBO", "BBO", "OOB", "BOB", "OBB", "BBB"],
+        "target": ["BOO", "BBO", "BOB", "BBB"]
+      },
+      {
+        "id": "5.3",
+        "name": "归零",
+        "difficulty": "挑战",
+        "initial": ["OOO", "BOO", "OBO", "BBO", "OOB", "BOB", "OBB", "BBB"],
+        "target": ["OOO", "OOO", "OOO", "OOO", "OOO", "OOO", "OOO", "OOO"]
+      },
+      {
+        "id": "5.4",
+        "name": "别慌",
+        "difficulty": "挑战",
+        "initial": ["OOO", "BOO", "OBO", "BBO", "OOB", "BOB", "OBB", "BBB"],
+        "target": ["OOB", "OBO", "OOB", "OBO", "OOB", "OBO", "OOB", "OBO"]
+      }
+    ]
+  }
+]

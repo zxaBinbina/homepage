@@ -59,7 +59,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append(request.url))
     page.goto(base + '/game', wait_until='networkidle')
-    expect(page.locator('.game-card')).to_have_count(17)
+    expect(page.locator('.game-card')).to_have_count(23)
     page.evaluate('window.headerProbe = document.querySelector(".header")')
     page.locator('.game-card[href="/games/saltline"]').click()
     expect(page.get_by_role('heading', name='Saltline 盐线', exact=True, level=1)).to_be_visible()
@@ -85,7 +85,7 @@ with sync_playwright() as p:
     # A fullscreen transition must preserve the exact JS context and run state.
     game.evaluate('window.fullscreenProbe = window.__G')
     page.get_by_role('button', name='网页全屏', exact=True).click()
-    expect(page.locator('.saltline-dialog')).to_have_class('game-viewport is-fullscreen saltline-dialog game-fullscreen-dialog')
+    expect(page.locator('.saltline-dialog')).to_have_class('game-viewport is-fullscreen saltline-dialog game-frame-dialog game-fullscreen-dialog')
     assert game.evaluate('window.fullscreenProbe === window.__G')
     assert page.locator('.saltline-dialog').evaluate('(el) => el.matches(":modal")')
     page.get_by_role('button', name='退出全屏', exact=True).click()

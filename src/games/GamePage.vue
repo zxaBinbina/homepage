@@ -7,6 +7,7 @@ import SegmentedControl from '../components/SegmentedControl.vue'
 import { isOnlineKind } from './multiplayer/types'
 import { savedRoom } from './multiplayer/useGameRoom'
 import { gameCatalog, type GameId } from './catalog'
+import { isEmbeddedGameId } from './embeddedGames'
 import { gameFullscreenKey } from './fullscreen'
 import { useGameMotion } from './useGameMotion'
 import { useGameFit } from './useGameFit'
@@ -23,6 +24,7 @@ function changeMode(value: 'single' | 'online') {
   else mode.value = value
 }
 const { pending, resolved, failed } = usePageLoading()
+const embeddedGame = defineAsyncComponent(() => import('./EmbeddedGame.vue'))
 const components = {
   twenty48: defineAsyncComponent(() => import('./NumberGame.vue')),
   minesweeper: defineAsyncComponent(() => import('./MinesweeperGame.vue')),
@@ -41,7 +43,11 @@ const components = {
   junqi: defineAsyncComponent(() => import('./JunqiGame.vue')),
   billiards: defineAsyncComponent(() => import('./BilliardsGame.vue')),
   saltline: defineAsyncComponent(() => import('./SaltlineGame.vue')),
+  'cube-composer': defineAsyncComponent(() => import('./CubeComposerGame.vue')),
+  'monochrome-race': defineAsyncComponent(() => import('./MonochromeRaceGame.vue')),
+  eworm: defineAsyncComponent(() => import('./EwormGame.vue')),
 }
+const frameInPlace = computed(() => props.id === 'saltline' || isEmbeddedGameId(props.id))
 const fullscreen = ref(false)
 const fullscreenDialog = ref<HTMLDialogElement>()
 const viewport = ref<HTMLElement>()
@@ -54,9 +60,8 @@ let previousScroll = { left: 0, top: 0 }
 let transition = 0
 let leaving = false
 function currentDialog() {
-  // Moving an iframe with Teleport reloads its browsing context. Saltline keeps
-  // its dialog and frame in place; show() / showModal() change only presentation.
-  return props.id === 'saltline'
+  // Teleport reloads iframes, so switch their existing dialog between display modes.
+  return frameInPlace.value
     ? (viewport.value as HTMLDialogElement | undefined)
     : fullscreenDialog.value
 }
@@ -84,7 +89,7 @@ async function toggleFullscreen() {
     await nextTick()
     if (current !== transition) return
     dialog?.close()
-    if (props.id === 'saltline') dialog?.show()
+    if (frameInPlace.value) dialog?.show()
     document.documentElement.classList.remove('game-fullscreen-open')
     window.scrollTo({ ...previousScroll, behavior: 'instant' })
     leaving = false
@@ -94,7 +99,7 @@ async function toggleFullscreen() {
     previousScroll = { left: window.scrollX, top: window.scrollY }
     // Keep the document canvas and footer stationary while Teleport moves the game.
     placeholderHeight.value = viewport.value?.getBoundingClientRect().height ?? 0
-    if (props.id === 'saltline') dialog?.close()
+    if (frameInPlace.value) dialog?.close()
     dialog?.showModal()
     fullscreen.value = true
     document.documentElement.classList.add('game-fullscreen-open')
@@ -134,16 +139,17 @@ onBeforeUnmount(() => {
         </div>
       </header>
       <div :style="{ minHeight: fullscreen ? `${placeholderHeight}px` : undefined }">
-        <Teleport :to="fullscreenDialog || 'body'" :disabled="!fullscreen || id === 'saltline'">
+        <Teleport :to="fullscreenDialog || 'body'" :disabled="!fullscreen || frameInPlace">
           <component
-            :is="id === 'saltline' ? 'dialog' : 'section'"
+            :is="frameInPlace ? 'dialog' : 'section'"
             ref="viewport"
             class="game-viewport"
-            :open="id === 'saltline' ? true : undefined"
+            :open="frameInPlace ? true : undefined"
             :class="{
               'is-fullscreen': fullscreen,
               'saltline-dialog': id === 'saltline',
-              'game-fullscreen-dialog': id === 'saltline' && fullscreen,
+              'game-frame-dialog': frameInPlace,
+              'game-fullscreen-dialog': frameInPlace && fullscreen,
             }"
             :style="{
               '--game-fit-min':
@@ -185,6 +191,12 @@ onBeforeUnmount(() => {
                     :key="id + '-online'"
                     :kind="id"
                     @left="mode = 'single'"
+                  />
+                  <component
+                    v-else-if="isEmbeddedGameId(id)"
+                    :is="embeddedGame"
+                    :key="id"
+                    :game-id="id"
                   />
                   <component
                     v-else

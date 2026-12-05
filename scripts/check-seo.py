@@ -49,7 +49,7 @@ for file in root.rglob('*.html'):
         # The standalone Office engine is an embedded resource, not a site page.
         assert urljoin(base, file.relative_to(root).as_posix()) not in urls, file
         continue
-    if file.relative_to(root).as_posix() in {'tool-assets/xcpdf/runtime.html', 'game-assets/saltline/runtime.html'}:
+    if file.relative_to(root).as_posix() == 'tool-assets/xcpdf/runtime.html' or file.relative_to(root).match('game-assets/*/runtime.html'):
         assert doc.robots == ['noindex'] and not doc.canonical, file
         assert urljoin(base, file.relative_to(root).as_posix()) not in urls
         continue
@@ -76,8 +76,9 @@ for file in root.rglob('*.html'):
     else:
         canonical_urls.append(expected)
 assert base in canonical_urls, 'Missing homepage'
-assert urljoin(base, 'games/billiards') in canonical_urls, 'Missing billiards canonical URL'
-assert urljoin(base, 'games/billiards') in urls, 'Missing billiards sitemap URL'
+for game in ('billiards', 'cube-composer', 'stolen-sword', 'drift-dock', 'elematter', 'monochrome-race', 'eworm'):
+    assert urljoin(base, f'games/{game}') in canonical_urls, f'Missing {game} canonical URL'
+    assert urljoin(base, f'games/{game}') in urls, f'Missing {game} sitemap URL'
 tools = json.loads(subprocess.check_output(['node', 'scripts/list-tools.mjs']))
 books = json.loads(Path('src/books/library.json').read_text())
 assert urljoin(base, 'projects/SPTL') in canonical_urls, 'Missing SPTL canonical URL'

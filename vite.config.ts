@@ -9,6 +9,8 @@ import { pageTemplates } from './build/pageTemplates'
 import { toolAssets } from './build/toolAssets'
 import { xcpdfAssets } from './build/xcpdf'
 import { saltlineAssets } from './build/saltline'
+import { stolenSwordAssets } from './build/stolenSword'
+import { arcadeGameAssets } from './build/arcadeGames'
 import { officeViewerAssets } from './build/officeViewer'
 import { siteContent } from './site.config'
 import { lyricsResponse } from './server/lyrics'
@@ -99,6 +101,8 @@ export default defineConfig(({ mode, command }) => {
       toolAssets(),
       xcpdfAssets(),
       saltlineAssets(),
+      stolenSwordAssets(),
+      arcadeGameAssets(),
       officeViewerAssets(env.SITE_URL || siteContent.url),
       vue(),
     ],

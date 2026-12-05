@@ -1,9 +1,89 @@
 <script setup lang="ts">
-import { ArrowUpRight, Gamepad2 } from 'lucide-vue-next'
+import { computed, nextTick, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ArrowUpRight } from 'lucide-vue-next'
 import SiteFooter from '../components/SiteFooter.vue'
+import SegmentedControl from '../components/SegmentedControl.vue'
 import { pages } from '../pages'
-import { gameCatalog, gameIds } from './catalog'
+import { gameCatalog, gameCategories, gameIds, type GameCategory } from './catalog'
 import ChessPiece from './ChessPiece.vue'
+import { isEmbeddedGameId } from './embeddedGames'
+import { useGameMotion } from './useGameMotion'
+
+const route = useRoute()
+const router = useRouter()
+const categories = [
+  { value: 'all' as const, label: '全部' },
+  ...Object.entries(gameCategories).map(([value, label]) => ({
+    value: value as GameCategory,
+    label,
+  })),
+].map((option) => ({ ...option, controls: 'game-results' }))
+const category = computed(() => {
+  const value = route.query.category
+  return typeof value === 'string' && Object.hasOwn(gameCategories, value)
+    ? (value as GameCategory)
+    : 'all'
+})
+const visibleGames = computed(() =>
+  category.value === 'all'
+    ? gameIds
+    : gameIds.filter((id) => gameCatalog[id].group === category.value),
+)
+function selectCategory(value: GameCategory | 'all') {
+  if (value === category.value) return
+  void router.replace({
+    query: { ...route.query, category: value === 'all' ? undefined : value },
+    hash: route.hash,
+  })
+}
+const grid = ref<HTMLElement>()
+const motion = useGameMotion()
+
+watch(visibleGames, async (next, previous, onCleanup) => {
+  const element = grid.value
+  if (!element || motion.reduced.value || document.hidden || !element.animate) return
+  let cancelled = false
+  onCleanup(() => {
+    cancelled = true
+  })
+
+  const paths = new Set<string>(next.map((id) => pages[id]))
+  const previousPaths = new Set<string>(previous.map((id) => pages[id]))
+  const origins = new Map<Element, DOMRect>()
+  for (const card of element.children) {
+    if (!paths.has(card.getAttribute('href') ?? '')) continue
+    const rect = card.getBoundingClientRect()
+    if (rect.bottom > 0 && rect.top < window.innerHeight) origins.set(card, rect)
+  }
+  motion.cancel()
+
+  // Vue removes the old cards in one patch. Measure the new layout before animating.
+  await nextTick()
+  if (cancelled || motion.reduced.value || document.hidden) return
+  const changes = []
+  for (const card of element.children) {
+    const rect = card.getBoundingClientRect()
+    if (rect.top >= window.innerHeight || changes.length === 5) break
+    if (rect.bottom <= 0) continue
+    const origin = origins.get(card)
+    if (origin) {
+      const x = origin.left - rect.left
+      const y = origin.top - rect.top
+      const distance = Math.hypot(x, y)
+      if (distance < 1) continue
+      const scale = Math.min(1, 56 / distance)
+      changes.push({ card, from: { transform: `translate(${x * scale}px, ${y * scale}px)` } })
+    } else if (!previousPaths.has(card.getAttribute('href') ?? '')) {
+      changes.push({ card, from: { transform: 'translateY(6px)', opacity: 0.8 } })
+    }
+  }
+  void motion.settle(
+    changes.map(({ card, from }) =>
+      motion.animate(card, [from, { transform: 'none', opacity: 1 }], { duration: 150 }),
+    ),
+  )
+})
 </script>
 
 <template>
@@ -12,14 +92,21 @@ import ChessPiece from './ChessPiece.vue'
       <section class="directory-intro directory-entry">
         <p class="overline">PLAYGROUND / {{ String(gameIds.length).padStart(2, '0') }}</p>
         <h1>不赶时间，<span class="games-accent">来玩一会儿。</span></h1>
-        <p>给自己留一点放空的时间。<br />几款熟悉的小游戏，打开就能玩。</p>
+        <p>给自己留一点放空的时间。<br />从经典棋盘到开源独立游戏，打开就能玩。</p>
       </section>
       <div class="games-directory-meta">
-        <span><Gamepad2 :size="18" aria-hidden="true" /> 随时开局，慢慢玩</span
-        ><span>{{ gameIds.length }} 款游戏</span>
+        <SegmentedControl
+          :model-value="category"
+          :options="categories"
+          class="game-filters"
+          label="游戏分类"
+          wrap
+          @update:model-value="selectCategory"
+        />
+        <p role="status">{{ visibleGames.length }} 款游戏</p>
       </div>
-      <div class="games-grid">
-        <a v-for="(id, index) in gameIds" :key="id" :href="pages[id]" class="game-card">
+      <div id="game-results" ref="grid" class="games-grid">
+        <a v-for="id in visibleGames" :key="id" :href="pages[id]" class="game-card">
           <div class="game-preview" :class="`game-preview-${id}`" aria-hidden="true">
             <div v-if="id === 'twenty48'" class="preview-numbers">
               <span v-for="n in [2, 4, 8, 16, 32, 64, 128, 2048, 256]" :key="n">{{ n }}</span>
@@ -164,7 +251,24 @@ import ChessPiece from './ChessPiece.vue'
                 <strong>SALTLINE</strong><span>雨港 · 中继 · 撤离</span>
               </div>
             </div>
-            <span class="game-preview-index">{{ String(index + 1).padStart(2, '0') }}</span>
+            <img
+              v-else-if="
+                id === 'cube-composer' ||
+                id === 'monochrome-race' ||
+                id === 'eworm' ||
+                isEmbeddedGameId(id)
+              "
+              class="game-preview-capture"
+              :src="`/images/games/${id}-cover.webp`"
+              width="768"
+              height="432"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="game-preview-index">{{
+              String(gameIds.indexOf(id) + 1).padStart(2, '0')
+            }}</span>
           </div>
           <div class="game-card-content">
             <p class="overline">{{ gameCatalog[id].label }}</p>

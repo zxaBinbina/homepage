@@ -36,7 +36,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: remote.append(request.url) if request.url.startswith('http') and not request.url.startswith(base + '/') else None)
     page.goto(base + '/game', wait_until='networkidle')
-    expect(page.locator('.game-card')).to_have_count(17)
+    expect(page.locator('.game-card')).to_have_count(23)
     expect(page.locator('.preview-billiards')).to_be_visible()
     page.evaluate('window.billiardHeader = document.querySelector(".header")')
     page.locator('.game-card[href="/games/billiards"]').click()
@@ -150,7 +150,7 @@ with sync_playwright() as p:
     page.get_by_role('link', name='全部游戏', exact=True).click()
     expect(canvas).to_have_count(0)
     page.wait_for_timeout(1200)
-    expect(page.locator('.game-card')).to_have_count(17)
+    expect(page.locator('.game-card')).to_have_count(23)
     assert not remote, remote
     assert not errors, errors
     context.close()

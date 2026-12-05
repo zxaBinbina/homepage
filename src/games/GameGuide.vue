@@ -21,6 +21,12 @@ const titles = {
   junqi: '每一步，都在布局。',
   billiards: '找准方向，轻轻一击。',
   saltline: '穿过雨幕，找到归途。',
+  'cube-composer': '给方块写一串指令。',
+  'stolen-sword': '拉向身后，冲向前方。',
+  'drift-dock': '滑过冰面，停进泊位。',
+  elematter: '看准元素，守住路线。',
+  'monochrome-race': '从车流里找一条路。',
+  eworm: '吃得越多，转弯越要留余地。',
 }
 </script>
 
@@ -91,6 +97,79 @@ const titles = {
         <p>
           每步限时和悔棋规则由房主设置。超时由电脑代操作一步，再交还真人；中途重开需要其他真人全部同意。
         </p>
+      </div>
+    </template>
+    <template v-else-if="id === 'cube-composer'">
+      <ol>
+        <li>从可用指令中点选一条。指令从上到下运行，当前图案会立即更新。</li>
+        <li>用上下箭头调整顺序，或删除某一步。当前图案和目标完全一致就能过关。</li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>六章共 25 关，可随时选关。本次游玩中，切换关卡会保留各关指令。</p>
+      </div>
+    </template>
+    <template v-else-if="id === 'stolen-sword'">
+      <ol>
+        <li>载入后点击或轻触画面开局。按住并拖动瞄准，松开后朝拖动的反方向冲刺。</li>
+        <li>冲过敌人，借助墙面与地形调整落点。留意画面里的拖拽示范。</li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>支持鼠标与触屏。Esc 暂停游戏，在网页全屏中按 Esc 可先退出全屏。</p>
+      </div>
+    </template>
+    <template v-else-if="id === 'drift-dock'">
+      <ol>
+        <li>滑动方块，或先点方块再点方向箭头。方块会沿直线滑行，遇到障碍才停下。</li>
+        <li>
+          所有彩色方块都进入同色泊位即过关。染色格会改变颜色，石块可当作挡板，成对的传送门会把方块送到另一侧。
+        </li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>
+          点「开始游戏」开局，用「撤销」退回上一步，或用「提示」查看走法。键盘聚焦棋盘后用空格选块、方向键移动。
+        </p>
+        <p>原作收录六章 124 关。过关星级取决于使用的步数。</p>
+      </div>
+    </template>
+    <template v-else-if="id === 'elematter'">
+      <ol>
+        <li>点选路线旁的空格，花费碎片建塔；点已有的塔可以升级或回收。击败敌人会获得碎片。</li>
+        <li>土克风、风克水、水克火、火克土。合理安排射程和元素，守住全部波次。</li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>
+          「开始 / 暂停」控制波次，×1 到 ×3
+          调整速度。「提前迎战」能多拿碎片，但两波敌人可能同时出现。
+        </p>
+        <p>手机竖屏可以在游戏区内横向查看地图，横屏加网页全屏可看到完整地图。</p>
+      </div>
+    </template>
+    <template v-else-if="id === 'eworm'">
+      <ol>
+        <li>虫子会一直前进。吃果实长大，连续吃到果实可提高连击倍率，累积经验就会升级。</li>
+        <li>
+          冲刺会消耗能量，松手或进食可恢复。道具有护盾、磁吸、双倍得分和免费冲刺，也要留意黏液和尖刺。
+        </li>
+        <li>撞到场地边缘、自己的身体或尖刺会结束本局，护盾可以抵消一次碰撞。</li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>
+          鼠标指向转向，按住鼠标或空格冲刺。也可用方向键或 WASD 转向，按 P
+          暂停。触屏在画面上拖动转向，按住下方按钮冲刺。
+        </p>
+        <p>可选三种场地与外观，切到后台自动暂停。本次最佳成绩随页面保留。</p>
+      </div>
+    </template>
+    <template v-else-if="id === 'monochrome-race'">
+      <ol>
+        <li>开始后观察从前方驶来的车。每闪过一辆车得 1 分，碰撞后结算本局。</li>
+        <li>
+          点「向左」或「向右」转向，也可以在游戏区域用键盘左右方向键。空格或 P
+          切换开始、暂停和继续。
+        </li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>本次打开页面期间保留最佳成绩。切到后台时比赛会自动暂停。</p>
       </div>
     </template>
     <template v-else-if="id === 'saltline'">

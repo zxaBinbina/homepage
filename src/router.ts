@@ -45,6 +45,12 @@ const components = {
   junqi: () => import('./games/GamePage.vue'),
   billiards: () => import('./games/GamePage.vue'),
   saltline: () => import('./games/GamePage.vue'),
+  'cube-composer': () => import('./games/GamePage.vue'),
+  'stolen-sword': () => import('./games/GamePage.vue'),
+  'drift-dock': () => import('./games/GamePage.vue'),
+  elematter: () => import('./games/GamePage.vue'),
+  'monochrome-race': () => import('./games/GamePage.vue'),
+  eworm: () => import('./games/GamePage.vue'),
   rdp: () => import('./rdp/App.vue'),
   wiki: () => import('./rdp/App.vue'),
   downloads: () => import('./rdp/App.vue'),
@@ -157,6 +163,7 @@ export const router = createRouter({
       if (!to.hash) return false
     }
     if (savedPosition) return { ...savedPosition, behavior: 'instant' }
+    if (to.name === 'games' && !changedPage && to.hash === from.hash) return false
     if (to.name === 'myriad' && to.hash.startsWith('#search?'))
       return changedPage ? { top: 0, behavior: 'instant' } : false
     const target = to.hash ? await waitForHashTarget(to.hash) : null

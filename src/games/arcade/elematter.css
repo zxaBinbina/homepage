@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  overflow: auto;
+}
+#arena {
+  min-width: max(100%, calc(800px * var(--board-zoom, 1)));
+  min-height: max(100%, calc(600px * var(--board-zoom, 1)));
+  display: grid;
+  place-items: center;
+}
+.g {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  zoom: var(--board-zoom, 1);
+  box-shadow: none;
+}
+.b:focus-visible,
+.build-button:focus-visible,
+.tower-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+.build-button[data-type]::after {
+  position: absolute;
+  inset: auto 0 3px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 3px #111;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
+.build-button[data-type='e']::after {
+  content: '土';
+}
+.build-button[data-type='w']::after {
+  content: '水';
+}
+.build-button[data-type='a']::after {
+  content: '风';
+}
+.build-button[data-type='f']::after {
+  content: '火';
+}
+#result {
+  padding: 24px;
+  border: 1px solid #697477;
+  border-radius: 12px;
+  background: #181d20;
+  color: #f5f8f7;
+  font:
+    16px system-ui,
+    sans-serif;
+  text-align: center;
+}
+#result::backdrop {
+  background: #0009;
+}
+#result button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s;
+  }
+}

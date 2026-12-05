@@ -110,13 +110,7 @@ onBeforeUnmount(() => {
         target="_blank"
         rel="noopener noreferrer"
         >Felix Rieseberg</a
-      >（Claude Fable 5.2） · 汉化：前端嘛。<br />
-      原作及汉化许可待确认；内嵌 Three.js r180 使用 MIT。<a
-        href="/licenses/saltline.txt"
-        target="_blank"
-        rel="noopener noreferrer"
-        >来源与许可声明</a
-      >
+      > · 汉化：前端嘛。
     </p>
   </div>
 </template>

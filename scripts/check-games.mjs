@@ -313,3 +313,36 @@ await import('./check-games-junqi.mjs')
 await import('./check-games-billiards.mjs')
 
 await import('./check-saltline.mjs')
+
+const { cubeChapters, sameWall } = await moduleFor('cubeComposer')
+assert.deepEqual(
+  cubeChapters.map(({ levels }) => levels.length),
+  [4, 4, 5, 3, 5, 4],
+)
+for (const { rules, levels } of cubeChapters) {
+  for (const { id, initial, target } of levels) {
+    const queue = [initial]
+    const visited = new Set([initial.join(',')])
+    let solved = false
+    for (let index = 0; index < queue.length && index < 10000; index++) {
+      const wall = queue[index]
+      if (sameWall(wall, target)) {
+        solved = true
+        break
+      }
+      for (const [, transform] of rules) {
+        const next = transform(wall)
+        // Search modest intermediate walls to keep the regression check bounded.
+        if (!next.length || next.some((column) => column.length > 8)) continue
+        const key = next.join(',')
+        if (visited.has(key)) continue
+        visited.add(key)
+        queue.push(next)
+      }
+    }
+    assert(solved, `Cube Composer level ${id} must be solvable`)
+  }
+}
+console.log('Cube Composer: all 25 puzzles can be solved with their chapter rules.')
+
+await import('./check-eworm.mjs')
