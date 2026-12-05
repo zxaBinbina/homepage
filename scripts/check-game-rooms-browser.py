@@ -99,6 +99,31 @@ with sync_playwright() as p:
         assert abs(after - before) < 1, ('Popover must not resize the room or board', before, after, page.viewport_size)
         return panel
 
+    # Network failure must not block explicit opt-out, including backend entry.
+    manual_host, manual_guest = client(), client(320)
+    for page in [manual_host, manual_guest]:
+        page.context.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', lambda route: route.abort())
+        page.goto(base + '/games/gomoku', wait_until='networkidle')
+        assert page.evaluate('typeof window.bypassver') == 'undefined'
+        page.get_by_role('radio', name='朋友联机', exact=True).click()
+        expect(page.locator('.room-feedback').filter(has_text='安全验证')).to_be_visible()
+        assert page.evaluate('bypassver()') is True
+        assert page.evaluate('bypassver()') is True
+        expect(page.get_by_text('已手动跳过安全验证，可以创建或加入房间。')).to_be_visible()
+    manual_host.get_by_label('你的昵称', exact=True).fill('手动房主')
+    manual_host.get_by_role('button', name='创建房间', exact=True).click()
+    expect(manual_host.locator('.room-number')).to_be_visible()
+    manual_code = re.search(r'[1-9]\d{5}', manual_host.locator('.room-number').inner_text()).group()
+    assert manual_host.evaluate('typeof window.bypassver') == 'undefined'
+    manual_guest.get_by_role('radio', name='加入房间', exact=True).click()
+    manual_guest.get_by_label('你的昵称', exact=True).fill('手动访客')
+    manual_guest.get_by_label('6 位数字房间号', exact=True).fill(manual_code)
+    manual_guest.get_by_role('button', name='加入房间', exact=True).click()
+    expect(manual_guest.locator('.room-number')).to_be_visible()
+    for page in [manual_host, manual_guest]:
+        page.context.close()
+        contexts.remove(page.context)
+
     host, guest, newcomer = client(), client(390), client(320)
     code = create(host, 'gomoku', '房主')
     open_leave(host)

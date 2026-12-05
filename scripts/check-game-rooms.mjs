@@ -1,3 +1,4 @@
+import { GAME_VERIFICATION_BYPASS } from '../shared/gameVerification.ts'
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 import { Miniflare, Log, LogLevel, convertV4MiniflareOptions } from 'miniflare'
@@ -180,7 +181,7 @@ let mf = new Miniflare(convertV4MiniflareOptions(runtimeOptions))
 await mf.ready
 if (process.argv.includes('--serve')) {
   console.log(
-    'Local browser fixture at http://127.0.0.1:8796; only this fixture mocks Siteverify. Production never bypasses verification.',
+    'Local browser fixture at http://127.0.0.1:8796; only this fixture mocks Siteverify. Manual verification opt-out is supported; normal tokens still use Siteverify.',
   )
   await new Promise((resolve) => {
     process.once('SIGINT', resolve)
@@ -300,6 +301,37 @@ try {
     (await post('/api/games/rooms', { kind: 'go', name: '访客', turnstileToken: 'invalid' }))
       .status,
     400,
+  )
+  const manual = await post('/api/games/rooms', {
+    kind: 'gomoku',
+    name: '手动房主',
+    turnstileToken: GAME_VERIFICATION_BYPASS,
+  })
+  assert.equal(manual.status, 200)
+  const manualRoom = manual.data
+  assert.equal(
+    (
+      await post('/api/games/rooms/join', {
+        code: manualRoom.code,
+        name: '手动访客',
+        turnstileToken: GAME_VERIFICATION_BYPASS,
+      })
+    ).status,
+    200,
+  )
+  assert.equal(
+    (
+      await post(
+        '/api/games/rooms',
+        {
+          kind: 'gomoku',
+          name: '外部访客',
+          turnstileToken: GAME_VERIFICATION_BYPASS,
+        },
+        'https://untrusted.test',
+      )
+    ).status,
+    403,
   )
   const replayToken = proof(false)
   await post('/api/games/rooms', { kind: 'gomoku', name: '访客', turnstileToken: replayToken })

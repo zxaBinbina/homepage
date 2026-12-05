@@ -1,3 +1,4 @@
+import { GAME_VERIFICATION_BYPASS } from '../shared/gameVerification'
 import type { Env } from './env'
 export const localRequest = (request: Request) =>
   ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(request.url).hostname)
@@ -5,6 +6,7 @@ export function turnstileSiteKey(request: Request, env: Env) {
   return env.TURNSTILE_SITE_KEY || (localRequest(request) ? '1x00000000000000000000AA' : null)
 }
 export async function verifyTurnstile(request: Request, env: Env, token: unknown, action: string) {
+  if (token === GAME_VERIFICATION_BYPASS && ['room_create', 'room_join'].includes(action)) return
   const local = localRequest(request)
   const secret = env.TURNSTILE_SECRET_KEY || (local ? '1x0000000000000000000000000000000AA' : null)
   if (!secret || !turnstileSiteKey(request, env)) throw new Error('联机验证尚未配置，请稍后再试。')
