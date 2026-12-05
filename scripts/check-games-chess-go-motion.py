@@ -160,7 +160,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='重新开始',exact=True).click()
         page.wait_for_function('requests.length === 3')
         page.locator('.header a[href="/game"]').first.click()
-        expect(page.locator('.game-card')).to_have_count(15)
+        expect(page.locator('.game-card')).to_have_count(16)
         assert page.evaluate('requests.at(-1).stopped')
     browser.close()
     assert not errors,errors

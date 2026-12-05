@@ -89,6 +89,13 @@ export const gameCatalog = {
     category: '棋艺策略',
     description: '排兵布阵，在棋盘上寻找突破口。与朋友或电脑对弈，保护军旗并一步步赢下战局。',
   },
+  billiards: {
+    name: '八球台球',
+    label: 'LINE UP A LITTLE SHOT',
+    category: '休闲竞技',
+    description:
+      '摆好白球，瞄准、蓄力，再轻轻一击。和朋友或电脑来一局，清完自己的球，最后打进黑八。',
+  },
 } as const
 
 export type GameId = keyof typeof gameCatalog

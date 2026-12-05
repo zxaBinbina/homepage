@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib'
 import { mkdtemp, rm, readdir, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { checkBilliardAdapter } from './check-game-rooms-billiards.mjs'
 
 const engineBundle = await build({
   entryPoints: ['src/games/multiplayer/engine.ts'],
@@ -17,6 +18,7 @@ const engine = await import(
   'data:text/javascript;base64,' + Buffer.from(engineBundle.outputFiles[0].text).toString('base64')
 )
 const settings = { turnSeconds: 0, undo: 'ask', junqi: 'open' }
+checkBilliardAdapter(engine)
 for (const kind of ['xiangqi', 'gomoku', 'chess', 'go', 'doudizhu', 'junqi']) {
   const game = engine.newOnlineGame(kind)
   if (kind === 'junqi')
@@ -97,7 +99,7 @@ assert.deepEqual(go.scoreReady, [])
 for (const seat of [0, 1]) engine.actOnlineGame(go, settings, seat, { type: 'score' })
 assert.equal(engine.gameStatus(go), 'finished')
 console.log(
-  'Six rule adapters, bounded computer moves, undo, hidden information and bilateral Go scoring: passed.',
+  'Seven rule adapters, bounded computer moves, undo, hidden information and bilateral Go scoring: passed.',
 )
 
 const bundle = await build({
@@ -346,6 +348,70 @@ try {
     sessions.length,
     'Concurrent room numbers must be unique',
   )
+  {
+    const session = await create('billiards'),
+      a = await connect(session),
+      guestSession = await joinRoom(session, '台球朋友'),
+      b = await connect(guestSession)
+    await start(a, b)
+    assert.equal(a.room.game.billiards.phase, 'placing')
+    const reject = async (client, action, message) => {
+      const length = client.errors.length,
+        revision = client.room.revision
+      client.ws.send(JSON.stringify({ ...action, revision }))
+      await until(() => client.errors.length > length, 'rejected billiards command')
+      assert.match(client.errors.at(-1), message)
+      assert.equal(client.room.revision, revision)
+    }
+    await reject(b, { type: 'move', billiards: { type: 'place', x: 200, y: 250 } }, /轮到你/)
+    await reject(a, { type: 'move', billiards: { type: 'place', x: -1, y: 250 } }, /不能摆放/)
+    await a.send({ type: 'move', billiards: { type: 'place', x: 200, y: 250 } })
+    await until(() => b.room.game.billiards.phase === 'aiming')
+    await a.send({ type: 'move', billiards: { type: 'shot', angle: Math.PI / 2, power: 0.01 } })
+    await until(() => b.room.game.ply === 1)
+    assert.deepEqual(a.room.game.billiards, b.room.game.billiards)
+    assert.deepEqual(a.room.game.billiardPlayback, b.room.game.billiardPlayback)
+    await reject(b, { type: 'move', billiards: { type: 'place', x: 500, y: 200 } }, /滚动/)
+    await reject(a, { type: 'undo' }, /滚动/)
+    await until(
+      () => !b.room.game.billiardPlayback && !a.room.game.billiardPlayback,
+      'shot completion alarm',
+    )
+    await b.send({ type: 'move', billiards: { type: 'place', x: 500, y: 200 } })
+    await until(() => a.room.game.billiards.phase === 'aiming')
+    await b.send({ type: 'move', billiards: { type: 'shot', angle: 0, power: 0.01 } })
+    await until(() => a.room.game.ply === 2)
+    const settled = JSON.stringify(a.room.game.billiards)
+    b.ws.close()
+    await until(() => a.room.pauseUntil)
+    assert.equal(
+      a.room.game.billiardPlayback,
+      null,
+      'Disconnect completes a validated shot before pausing the next turn',
+    )
+    const restored = await connect(guestSession)
+    await until(() => !a.room.pauseUntil)
+    assert.equal(JSON.stringify(restored.room.game.billiards), settled)
+    assert.equal(restored.room.selfId, b.room.selfId)
+    await a.send({ type: 'undo' })
+    await until(() => restored.room.proposal)
+    await restored.send({ type: 'answer', proposalId: restored.room.proposal.id, accept: true })
+    await until(() => a.room.game.ply === 0)
+    assert.equal(a.room.game.billiards.shots, 0)
+    await a.send({ type: 'restart' })
+    await until(() => restored.room.proposal)
+    await restored.send({ type: 'answer', proposalId: restored.room.proposal.id, accept: true })
+    await until(() => a.room.phase === 'lobby')
+    await start(a, restored)
+    await a.send({ type: 'leave' })
+    await until(() => restored.room.phase === 'finished')
+    assert.deepEqual(restored.room.game.result.winners, [1])
+    assert.equal(restored.room.game.billiards.winner, 1)
+    await restored.send({ type: 'leave' })
+    console.log(
+      'Billiards sockets passed: two seats, invalid moves, shared trajectory/result, server rolling lock/alarm, disconnect/reconnect, undo/restart consent and forfeit cleanup.',
+    )
+  }
   for (const kind of ['gomoku', 'xiangqi', 'chess', 'go', 'junqi']) {
     const s = await create(kind),
       a = await connect(s),
@@ -453,7 +519,7 @@ try {
     409,
   )
   for (const client of trioClients) await client.send({ type: 'leave' })
-  for (const kind of ['xiangqi', 'gomoku', 'chess', 'go', 'doudizhu', 'junqi']) {
+  for (const kind of ['xiangqi', 'gomoku', 'chess', 'go', 'doudizhu', 'junqi', 'billiards']) {
     const session = await create(kind),
       a = await connect(session),
       b = await connect(await joinRoom(session, '朋友'))
@@ -524,7 +590,7 @@ try {
   assert.equal((await mf.dispatchFetch(root + '/games/gomoku')).status, 200)
   assert.equal((await mf.dispatchFetch(root + '/not-a-page/deep')).status, 404)
   console.log(
-    'Turnstile enforcement, concurrent rooms, five two-player games, bots, consent, chat, reconnection, host transfer, cleanup and Workers assets: passed.',
+    'Turnstile enforcement, concurrent rooms, six two-player games, bots, consent, chat, reconnection, host transfer, cleanup and Workers assets: passed.',
   )
 } finally {
   await mf.dispose()

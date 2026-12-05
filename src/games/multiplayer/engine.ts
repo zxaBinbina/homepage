@@ -45,9 +45,18 @@ import {
   type JKnowledge,
 } from '../junqiKnowledge'
 import type { OnlineKind, RoomSettings, RoomCommand, GameView } from './types'
+import {
+  newBilliards,
+  placeCue,
+  shootBilliards,
+  stepBilliards,
+  chooseBilliards,
+  type BilliardState,
+  type BilliardPlayback,
+} from '../billiards'
 
 type GridState = { board: number[]; turn: number; quiet: number; positions: string[] }
-type Position = GridState | ChessState | GoState | DDState | JState
+type Position = GridState | ChessState | GoState | DDState | JState | BilliardState
 type PositionSnapshot = {
   position: Position
   positionCount: number
@@ -66,6 +75,7 @@ export type OnlineGame = {
   dead: number[]
   scoreReady: number[]
   knowledge: JKnowledge | null
+  billiardPlayback: BilliardPlayback | null
 }
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 const sideOf = (seat: number) => (seat === 0 ? 1 : -1)
@@ -77,14 +87,16 @@ export function newOnlineGame(kind: OnlineKind): OnlineGame {
         ? newGo()
         : kind === 'doudizhu'
           ? newDoudizhu()
-          : kind === 'junqi'
-            ? newJunqi()
-            : {
-                board: kind === 'xiangqi' ? newXiangqi() : Array<number>(225).fill(0),
-                turn: 1,
-                quiet: 0,
-                positions: [],
-              }
+          : kind === 'billiards'
+            ? newBilliards()
+            : kind === 'junqi'
+              ? newJunqi()
+              : {
+                  board: kind === 'xiangqi' ? newXiangqi() : Array<number>(225).fill(0),
+                  turn: 1,
+                  quiet: 0,
+                  positions: [],
+                }
   if (kind === 'xiangqi')
     (position as GridState).positions = [(position as GridState).board.join(',') + ':1']
   return {
@@ -98,6 +110,7 @@ export function newOnlineGame(kind: OnlineKind): OnlineGame {
     dead: [],
     scoreReady: [],
     knowledge: kind === 'junqi' ? createJunqiKnowledge(position as JState) : null,
+    billiardPlayback: null,
   }
 }
 export function gameStatus(game: OnlineGame): GameView['status'] {
@@ -107,6 +120,7 @@ export function gameStatus(game: OnlineGame): GameView['status'] {
   return 'playing'
 }
 export function gameTurn(game: OnlineGame) {
+  if (game.kind === 'billiards') return (game.position as BilliardState).current
   if (game.kind === 'doudizhu') return (game.position as DDState).turn
   if (game.kind === 'chess')
     return new Chess((game.position as ChessState).fen).turn() === 'w' ? 0 : 1
@@ -118,8 +132,12 @@ export function undoAllowed(game: OnlineGame, settings: RoomSettings, seat: numb
     game.kind !== 'doudizhu' &&
     !(game.kind === 'junqi' && settings.junqi === 'hidden') &&
     game.history.some((h) => h.seat === seat) &&
-    gameStatus(game) !== 'setup'
+    gameStatus(game) !== 'setup' &&
+    !billiardPlaybackActive(game)
   )
+}
+export function billiardPlaybackActive(game: OnlineGame, now = Date.now()) {
+  return !!game.billiardPlayback && game.billiardPlayback.endsAt > now
 }
 function remember(game: OnlineGame, seat: number, settings: RoomSettings) {
   if (game.kind === 'doudizhu' || (game.kind === 'junqi' && settings.junqi === 'hidden')) return
@@ -148,6 +166,7 @@ export function undoOnlineGame(game: OnlineGame, seat: number) {
   game.dead = []
   game.scoreReady = []
   game.result = null
+  game.billiardPlayback = null
 }
 function finish(game: OnlineGame, winner: number, message: string) {
   game.result = { winners: winner ? [winner === 1 ? 0 : 1] : [], message }
@@ -155,6 +174,13 @@ function finish(game: OnlineGame, winner: number, message: string) {
 export function resignOnlineGame(game: OnlineGame, seat: number) {
   if (game.result) return
   if (game.kind === 'doudizhu') return
+  game.billiardPlayback = null
+  if (game.kind === 'billiards') {
+    const position = game.position as BilliardState
+    position.phase = 'over'
+    position.winner = (1 - seat) as 0 | 1
+    position.message = '对手离开或未能及时重连，本局结束。'
+  }
   finish(game, -sideOf(seat), '对手离开或未能及时重连，本局结束。')
 }
 export function actOnlineGame(
@@ -162,8 +188,10 @@ export function actOnlineGame(
   settings: RoomSettings,
   seat: number,
   action: RoomCommand,
+  now = Date.now(),
 ) {
   if (game.result) throw new Error('本局已经结束。')
+  if (billiardPlaybackActive(game, now)) throw new Error('球还在滚动，请等这一杆结束。')
   const status = gameStatus(game)
   if (status === 'setup') {
     if (game.setupReady.includes(seat)) throw new Error('你已确认布阵，请等待对手。')
@@ -214,6 +242,51 @@ export function actOnlineGame(
     return
   }
   if (action.type !== 'move' || gameTurn(game) !== seat) throw new Error('还没有轮到你。')
+  if (game.kind === 'billiards') {
+    const move = action.billiards
+    if (!move || (move.type !== 'place' && move.type !== 'shot'))
+      throw new Error('请选择摆球或击球。')
+    const next = clone(game.position as BilliardState)
+    if (move.type === 'place') {
+      if (!placeCue(next, move.x, move.y)) throw new Error('这个位置不能摆放白球。')
+      next.message = '白球已就位，瞄准后击球。'
+      game.position = next
+      return
+    }
+    if (
+      !Number.isFinite(move.angle) ||
+      !Number.isFinite(move.power) ||
+      move.power < 0.01 ||
+      move.power > 1 ||
+      Math.abs(move.angle) > Math.PI * 2
+    )
+      throw new Error('击球方向或力量不正确。')
+    if (move.placement && !placeCue(next, move.placement.x, move.placement.y))
+      throw new Error('这个位置不能摆放白球。')
+    const initial = clone(next)
+    if (!shootBilliards(next, move.angle, move.power)) throw new Error('请先摆好白球再击球。')
+    let ticks = 0
+    while (next.phase === 'rolling' && ticks < 3600) {
+      stepBilliards(next, 1 / 120, ['先手方', '后手方'])
+      ticks++
+    }
+    if (next.phase === 'rolling') throw new Error('这一杆暂时未能完成，请重新击球。')
+    remember(game, seat, settings)
+    game.position = next
+    game.ply++
+    game.last = null
+    game.billiardPlayback = {
+      id: game.ply,
+      initial,
+      angle: move.angle,
+      power: move.power,
+      ticks,
+      startedAt: now,
+      endsAt: now + Math.ceil((ticks / 120) * 1000),
+    }
+    if (next.phase === 'over') game.result = { winners: [next.winner!], message: next.message }
+    return
+  }
   const side = sideOf(seat),
     to = action.to ?? -1,
     from = action.from ?? -1
@@ -333,6 +406,19 @@ export function automaticAction(game: OnlineGame, settings: RoomSettings): RoomC
   const base: RoomCommand = { type: 'move', revision: 0 }
   const seat = gameTurn(game),
     side = sideOf(seat)
+  if (game.kind === 'billiards') {
+    const move = chooseBilliards(game.position as BilliardState, Math.random, seat as 0 | 1)
+    if (!move) throw new Error('没有可用的击球位置。')
+    return {
+      ...base,
+      billiards: {
+        type: 'shot',
+        angle: move.angle,
+        power: move.power,
+        ...(move.placement ? { placement: move.placement } : {}),
+      },
+    }
+  }
   if (game.kind === 'gomoku') {
     const to = chooseGomoku((game.position as GridState).board, side, 0, 50)
     if (to === null) throw new Error('没有合法走法。')
@@ -400,6 +486,13 @@ export function projectGame(
     canPass: false,
     canUndo: privateView && undoAllowed(game, settings, seat),
     hint: [],
+    billiards: null,
+    billiardPlayback: null,
+  }
+  if (game.kind === 'billiards') {
+    view.billiards = clone(game.position as BilliardState)
+    view.billiardPlayback = game.billiardPlayback ? clone(game.billiardPlayback) : null
+    return view
   }
   if (game.kind === 'doudizhu') {
     const state = game.position as DDState

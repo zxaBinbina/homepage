@@ -1,4 +1,14 @@
-export const onlineKinds = ['xiangqi', 'gomoku', 'chess', 'go', 'doudizhu', 'junqi'] as const
+import type { BilliardPlayback, BilliardState } from '../billiards'
+
+export const onlineKinds = [
+  'xiangqi',
+  'gomoku',
+  'chess',
+  'go',
+  'doudizhu',
+  'junqi',
+  'billiards',
+] as const
 export type OnlineKind = (typeof onlineKinds)[number]
 export const isOnlineKind = (value: unknown): value is OnlineKind =>
   typeof value === 'string' && (onlineKinds as readonly string[]).includes(value)
@@ -47,6 +57,8 @@ export type GameView = {
   canPass: boolean
   canUndo: boolean
   hint: number[]
+  billiards: BilliardState | null
+  billiardPlayback: BilliardPlayback | null
 }
 export type RoomSnapshot = {
   code: string
@@ -98,4 +110,7 @@ export type RoomCommand = {
   proposalId?: string
   accept?: boolean
   text?: string
+  billiards?:
+    | { type: 'place'; x: number; y: number }
+    | { type: 'shot'; angle: number; power: number; placement?: { x: number; y: number } }
 }

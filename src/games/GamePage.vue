@@ -39,6 +39,7 @@ const components = {
   go: defineAsyncComponent(() => import('./GoGame.vue')),
   doudizhu: defineAsyncComponent(() => import('./DoudizhuGame.vue')),
   junqi: defineAsyncComponent(() => import('./JunqiGame.vue')),
+  billiards: defineAsyncComponent(() => import('./BilliardsGame.vue')),
 }
 const fullscreen = ref(false)
 const fullscreenDialog = ref<HTMLDialogElement>()
@@ -135,10 +136,11 @@ onBeforeUnmount(() => {
                   ? '560px'
                   : id === 'minesweeper'
                     ? '440px'
-                    : id === 'doudizhu' || id === 'junqi'
+                    : id === 'doudizhu' || id === 'junqi' || id === 'billiards'
                       ? '320px'
                       : '360px',
-              '--game-fit-max': id === 'solitaire' || id === 'doudizhu' ? '1100px' : '760px',
+              '--game-fit-max':
+                id === 'solitaire' || id === 'doudizhu' || id === 'billiards' ? '1100px' : '760px',
             }"
             :aria-label="game.name"
           >
