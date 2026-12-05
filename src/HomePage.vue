@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
           />写代码，做有趣的东西，把热爱慢慢变成现实。
         </p>
         <div class="hero-buttons">
-          <a class="button primary" href="#projects">看看我的作品</a
+          <a class="button primary button-glow" href="#projects">看看我的作品</a
           ><a class="button secondary" href="#world"><Blocks :size="18" /> 来悠哉世界坐坐</a>
         </div>
         <div class="hero-notes">
@@ -230,7 +230,7 @@ onBeforeUnmount(() => {
           </p>
           <div class="world-actions">
             <a
-              class="button white-button"
+              class="button white-button button-glow"
               :href="profile.server"
               target="_blank"
               rel="noopener noreferrer"

@@ -1206,6 +1206,56 @@ h1 > span {
 .secondary:hover {
   background: var(--panel-hover);
 }
+@property --button-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@supports (mask-composite: exclude) {
+  .button-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .button-glow:not(:disabled, [aria-disabled='true'])::before {
+    --glow-spread: 12px;
+    content: '';
+    position: absolute;
+    /* The absolute inset starts inside the button's 1px border. */
+    inset: calc(-1px - var(--glow-spread));
+    z-index: -1;
+    padding: var(--glow-spread);
+    border-radius: calc(var(--radius-2xl) + var(--glow-spread));
+    background: linear-gradient(90deg, #ff5f6d, #5b8cff) content-box;
+    background: conic-gradient(
+        from var(--button-glow-angle, 0deg),
+        #ff5f6d,
+        #ffc371,
+        #47e5bc,
+        #5b8cff,
+        #b06ab3,
+        #ff5f6d
+      )
+      content-box;
+    filter: blur(5px);
+    /* Cut out the button face after blurring, including its border. */
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button-glow:not(:disabled, [aria-disabled='true'])::before {
+    animation: button-glow-spin 5s linear infinite;
+  }
+}
+@keyframes button-glow-spin {
+  to {
+    --button-glow-angle: 1turn;
+  }
+}
 .hero-notes {
   display: flex;
   align-items: center;
