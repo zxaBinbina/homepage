@@ -431,7 +431,7 @@ onBeforeUnmount(() => {
               {{ game.finished === game.landlord ? '地主' : '农民' }}获胜 · 本局
               {{ game.multiplier }} 倍
             </p>
-            <button class="game-button dd-primary" @click="restart">
+            <button class="game-button dd-primary button-glow" @click="restart">
               <RotateCcw :size="16" aria-hidden="true" />再来一局
             </button></GameResult
           >

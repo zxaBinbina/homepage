@@ -74,7 +74,7 @@ function goBack() {
           <h1 id="error-title">{{ details.title }}</h1>
           <p class="error-description">{{ details.description }}</p>
           <TransitionGroup tag="div" name="error-action" class="error-actions">
-            <a key="home" class="button primary" href="/"
+            <a key="home" class="button primary button-glow" href="/"
               ><Home :size="17" aria-hidden="true" />返回首页</a
             >
             <button

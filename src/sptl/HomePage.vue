@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
           小组件。同步歌词、专辑封面与播放控制，听歌时少切一次窗口。
         </p>
         <div class="sptl-actions">
-          <a class="sptl-button primary" href="/projects/SPTL#install"
+          <a class="sptl-button primary button-glow" href="/projects/SPTL#install"
             >开始安装 <ArrowDown :size="17" aria-hidden="true"
           /></a>
           <a class="sptl-button" :href="releaseUrl" target="_blank" rel="noopener noreferrer"
@@ -401,7 +401,7 @@ onBeforeUnmount(() => {
           <p>欢迎反馈使用体验，也欢迎一起完善。</p>
         </div>
         <div class="sptl-closing-links">
-          <a class="sptl-button primary" href="/projects/SPTL#install"
+          <a class="sptl-button primary button-glow" href="/projects/SPTL#install"
             >开始安装 <ArrowUp :size="17" aria-hidden="true"
           /></a>
         </div>

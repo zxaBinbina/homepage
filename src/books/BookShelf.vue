@@ -126,7 +126,7 @@ function reset() {
           <p>{{ progress[latest.id]!.title }}</p>
           <span>已读 {{ progressPercent(latest, progress[latest.id]!) }}%</span>
         </div>
-        <a :href="bookPath(latest)" class="primary book-read-button"
+        <a :href="bookPath(latest)" class="primary book-read-button button-glow"
           >继续阅读<ArrowRight :size="17"
         /></a>
       </section>

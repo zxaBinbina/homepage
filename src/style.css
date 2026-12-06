@@ -1215,16 +1215,20 @@ h1 > span {
   .button-glow {
     position: relative;
     isolation: isolate;
+    /* 光晕贴合参数：默认值对应主站 .button 的形状（1px 边框、30px 圆角），
+       胶囊形或无边框按钮在使用处覆盖这三个变量。 */
+    --glow-spread: 12px;
+    --glow-edge: 1px;
+    --glow-radius: var(--radius-2xl);
   }
   .button-glow:not(:disabled, [aria-disabled='true'])::before {
-    --glow-spread: 12px;
     content: '';
     position: absolute;
-    /* The absolute inset starts inside the button's 1px border. */
-    inset: calc(-1px - var(--glow-spread));
+    /* The absolute inset starts inside the button's border. */
+    inset: calc(-1 * var(--glow-edge) - var(--glow-spread));
     z-index: -1;
     padding: var(--glow-spread);
-    border-radius: calc(var(--radius-2xl) + var(--glow-spread));
+    border-radius: calc(var(--glow-radius) + var(--glow-spread));
     background: linear-gradient(90deg, #ff5f6d, #5b8cff) content-box;
     background: conic-gradient(
         from var(--button-glow-angle, 0deg),
@@ -11471,6 +11475,25 @@ h1 > span {
   white-space: nowrap;
   background: var(--primary-action);
   color: var(--primary-action-text);
+}
+/* 胶囊形且无边框：光晕内缘贴住按钮边缘，圆角跟随胶囊。 */
+.book-read-button.button-glow {
+  --glow-edge: 0px;
+  --glow-radius: var(--radius-pill);
+}
+/* 游戏主按钮：24px 圆角、1px 边框，随 .game-button 形状。 */
+.game-button.button-glow {
+  --glow-radius: var(--radius-xl);
+}
+/* 阅读器主按钮：8px 圆角且无边框。 */
+.reader-primary.button-glow {
+  --glow-edge: 0px;
+  --glow-radius: var(--radius-xs);
+}
+/* 导航「打个招呼」按钮：24px 圆角且无边框。 */
+.nav-contact.button-glow {
+  --glow-edge: 0px;
+  --glow-radius: var(--radius-xl);
 }
 .library-toolbar {
   display: flex;

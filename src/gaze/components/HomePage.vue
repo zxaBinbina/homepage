@@ -97,7 +97,7 @@ const forks = [
           与桌面管理。
         </p>
         <div class="gaze-actions">
-          <a class="gaze-button primary" href="/projects/gaze/guide/getting-started"
+          <a class="gaze-button primary button-glow" href="/projects/gaze/guide/getting-started"
             >快速开始 <MoveRight :size="16" /></a
           ><a class="gaze-button" href="/projects/gaze/guide/installation">安装指南</a
           ><a class="gaze-button" :href="gazeRepoUrl" target="_blank" rel="noopener noreferrer"
@@ -210,7 +210,7 @@ const forks = [
             全部 21 篇中文指南，从第一条命令到故障排查。
           </p>
         </div>
-        <a class="gaze-button primary" href="/projects/gaze/guide/getting-started"
+        <a class="gaze-button primary button-glow" href="/projects/gaze/guide/getting-started"
           >阅读快速开始 →</a
         >
       </div>

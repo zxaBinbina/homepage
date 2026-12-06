@@ -14,7 +14,7 @@ import ExposureDemo from './ExposureDemo.vue'
           客户端，回到自己的电脑。
         </p>
         <div class="rdp-actions">
-          <a class="rdp-button primary" href="/projects/rdp-access-auth/wiki#deployment"
+          <a class="rdp-button primary button-glow" href="/projects/rdp-access-auth/wiki#deployment"
             >开始部署 <span>→</span></a
           ><a class="rdp-button" href="/projects/rdp-access-auth/wiki">阅读 Wiki ↗</a>
         </div>
@@ -99,7 +99,7 @@ import ExposureDemo from './ExposureDemo.vue'
             提供安装、校验、Cloudflare / SakuraFrp 配置与常见问题排查。
           </p>
         </div>
-        <a class="rdp-button primary" href="/projects/rdp-access-auth/wiki#deployment"
+        <a class="rdp-button primary button-glow" href="/projects/rdp-access-auth/wiki#deployment"
           >跟着步骤部署 →</a
         >
       </div>

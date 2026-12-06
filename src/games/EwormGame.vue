@@ -438,7 +438,7 @@ onBeforeUnmount(() => {
               <p role="alert">3D 场景未能载入。请使用支持 WebGL 2 的浏览器，或重试。</p>
               <button class="game-button" @click="init">重新载入</button>
             </template>
-            <button v-else class="game-button worm-primary" :disabled="!canStart" @click="begin">
+            <button v-else class="game-button worm-primary button-glow" :disabled="!canStart" @click="begin">
               <Play :size="16" aria-hidden="true" />{{ ready ? '开始游戏' : '正在载入场景' }}
             </button>
           </div>
@@ -446,7 +446,7 @@ onBeforeUnmount(() => {
         <div v-else-if="phase === 'paused'" class="worm-overlay">
           <div class="worm-menu">
             <h2>游戏已暂停</h2>
-            <button ref="resumeButton" class="game-button worm-primary" @click="begin">
+            <button ref="resumeButton" class="game-button worm-primary button-glow" @click="begin">
               <Play :size="16" aria-hidden="true" />继续游戏
             </button>
             <button class="game-button" @click="menu">返回菜单</button>
@@ -459,7 +459,7 @@ onBeforeUnmount(() => {
               <p>{{ view.score }} 分 · {{ view.bites }} 颗果实 · {{ clock }}</p>
             </div>
             <p>最高连击 ×{{ view.maxCombo }} · 等级 {{ view.level }}</p>
-            <button ref="replayButton" class="game-button worm-primary" @click="begin">
+            <button ref="replayButton" class="game-button worm-primary button-glow" @click="begin">
               <RotateCcw :size="16" aria-hidden="true" />再玩一局
             </button>
             <button class="game-button" @click="menu">返回菜单</button>

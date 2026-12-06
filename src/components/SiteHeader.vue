@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
         title="GitHub"
         ><Github :size="19" /></a
       ><span class="nav-divider"></span
-      ><a :href="navHref('contact')" class="nav-contact">打个招呼</a
+      ><a :href="navHref('contact')" class="nav-contact button-glow">打个招呼</a
       ><button
         ref="menuToggle"
         class="icon-button mobile-toggle"

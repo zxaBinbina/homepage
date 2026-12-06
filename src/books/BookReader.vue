@@ -928,7 +928,7 @@ onBeforeUnmount(() => {
         <span class="reader-state-symbol"><BookCover :book="book" /></span>
         <h1>{{ error ? '这一章暂时没能打开' : '正在打开书页…' }}</h1>
         <p>{{ error ? '检查一下网络，再试一次。' : book.title }}</p>
-        <button v-if="error" type="button" class="reader-primary" @click="loadChapter">
+        <button v-if="error" type="button" class="reader-primary button-glow" @click="loadChapter">
           重新加载</button
         ><a v-if="error" href="/book">返回书架</a>
       </div>

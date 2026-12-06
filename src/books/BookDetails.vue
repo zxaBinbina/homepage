@@ -116,7 +116,7 @@ defineExpose({ open })
           <span>上次读到</span><strong>{{ progress.title }}</strong>
         </div>
         <div class="book-details-actions">
-          <a :href="bookPath(book)" class="primary book-read-button" @click="close"
+          <a :href="bookPath(book)" class="primary book-read-button button-glow" @click="close"
             >{{ progress ? '继续阅读' : '开始阅读' }}<ArrowRight :size="17" /></a
           ><a v-if="progress" :href="positionPath(book, 0, 0)" @click="close">从头开始</a>
         </div>

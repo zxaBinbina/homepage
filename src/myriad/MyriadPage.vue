@@ -39,7 +39,7 @@ const Desktop = defineAsyncComponent(async () => {
               请在电脑浏览器打开，使用快捷方式、搜索和小组件。这里的数据保存在当前浏览器。
             </p>
             <div class="error-actions">
-              <a class="button primary" href="/"><Home :size="17" />返回首页</a>
+              <a class="button primary button-glow" href="/"><Home :size="17" />返回首页</a>
               <a class="button secondary" href="/tool">看看工具<ArrowRight :size="17" /></a>
             </div>
           </div>

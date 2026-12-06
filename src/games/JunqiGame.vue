@@ -581,7 +581,7 @@ onBeforeUnmount(() => {
           >
             <Tag :size="16" aria-hidden="true" />标记与推测
           </button>
-          <button v-if="arranging" class="game-button junqi-primary" @click="start">
+          <button v-if="arranging" class="game-button junqi-primary button-glow" @click="start">
             <Play :size="16" aria-hidden="true" />开始对局</button
           ><button v-else class="game-button" :disabled="!history.length" @click="undo">
             <Undo2 :size="16" aria-hidden="true" />悔棋
@@ -739,7 +739,7 @@ onBeforeUnmount(() => {
                 v-if="game.finished && !moving"
                 :message="outcome"
                 :tone="game.finished === 1 ? 'success' : 'ended'"
-                ><button class="game-button junqi-primary" @click="restart">
+                ><button class="game-button junqi-primary button-glow" @click="restart">
                   再来一局
                 </button></GameResult
               >
