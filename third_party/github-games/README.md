@@ -29,4 +29,10 @@
 - 原作 **F1 Race Monochrome**，John Swana，MIT。固定提交 [caf7b69](https://github.com/js13kGames/404-f1-race-monochrome/tree/caf7b69f7433f46dea4f122ee1deaf86342d4fc2)，`monochrome-race/game.js` 保存固定版本。随站点提供 [MIT 原文](../../public/licenses/monochrome-race.txt)。
 - 站内移植保留原作的像素车形、12 × 20 赛道与避车计分，新增触屏方向按钮及碰撞结算。最佳成绩保留至离开页面。
 
+## 汉兜猜成语
+
+- 原作 **汉兜 Handle**，Anthony Fu，MIT。固定提交 [2003b77](https://github.com/antfu/handle/tree/2003b777f507ed18c1c80304fd6894280c56ad58)。随站点提供 [MIT 原文](../../public/licenses/handle.txt)。
+- `handle/` 保留上游完整快照。站内版在 `src/games/handle/` 用项目既有的 `pinyin-pro` 重新实现拼音拆解与四维比对（字、声母、韵母、声调），`answers.json` 由上游答案列表与多音字表在构建期合并生成，词库副本位于 `public/game-assets/handle/idioms.txt`，不再引入上游的 seedrandom 与 @hankit/tools 依赖。
+- 每日一题由 Worker 的 `/api/handle/daily` 按东八区日期发放，所有访客同一天看到同一个成语；接口失败时客户端按同一算法本地兜底。每日进度保存在本机浏览器，练习模式随机出题。
+
 构建后运行 `python3 scripts/check-arcade-games.py`，检查三款游戏的目录、开局、主要操作、全屏和窄屏布局。

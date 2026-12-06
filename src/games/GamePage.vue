@@ -15,7 +15,12 @@ import { usePageLoading } from '../composables/usePageLoading'
 
 const props = defineProps<{ id: GameId }>()
 const game = computed(() => gameCatalog[props.id])
-const mode = ref<'single' | 'online'>(savedRoom()?.kind === props.id ? 'online' : 'single')
+// UNO ships online-only: there is no local bot table, so the page opens in
+// room mode and hides the single/online switch.
+const onlineOnly = computed(() => props.id === 'uno')
+const mode = ref<'single' | 'online'>(
+  savedRoom()?.kind === props.id || onlineOnly.value ? 'online' : 'single',
+)
 const onlineComponent = defineAsyncComponent(() => import('./multiplayer/MultiplayerGame.vue'))
 const roomComponent = ref<{ requestLeave: () => void }>()
 function changeMode(value: 'single' | 'online') {
@@ -46,6 +51,8 @@ const components = {
   'cube-composer': defineAsyncComponent(() => import('./CubeComposerGame.vue')),
   'monochrome-race': defineAsyncComponent(() => import('./MonochromeRaceGame.vue')),
   eworm: defineAsyncComponent(() => import('./EwormGame.vue')),
+  handle: defineAsyncComponent(() => import('./HandleGame.vue')),
+  uno: defineAsyncComponent(() => import('./multiplayer/UnoGame.vue')),
 }
 const frameInPlace = computed(() => props.id === 'saltline' || isEmbeddedGameId(props.id))
 const fullscreen = ref(false)
@@ -169,7 +176,7 @@ onBeforeUnmount(() => {
             <div ref="fitFrame" class="game-play-content">
               <div ref="fitContent" class="game-fit-content">
                 <SegmentedControl
-                  v-if="isOnlineKind(id)"
+                  v-if="isOnlineKind(id) && !onlineOnly"
                   class="game-mode-control"
                   :model-value="mode"
                   :options="[

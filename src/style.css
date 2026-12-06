@@ -6235,6 +6235,33 @@ h1 > span {
   transform: translateY(-12px);
   color: var(--game-card-red);
 }
+.preview-handle {
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  gap: var(--space-xs);
+  transform: rotate(-8deg);
+}
+.preview-handle span {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--game-card-paper);
+  color: var(--game-card-ink);
+  font-size: 28px;
+  font-family: serif;
+  box-shadow: 0 6px 12px #0002;
+}
+.preview-handle span[data-match='exact'] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 30%, var(--game-card-paper));
+}
+.preview-handle span[data-match='misplaced'] {
+  border-color: var(--warm);
+  background: color-mix(in srgb, var(--warm) 34%, var(--game-card-paper));
+}
 .preview-gomoku {
   display: grid;
   grid-template-columns: repeat(5, 34px);
@@ -11091,6 +11118,326 @@ h1 > span {
 }
 .number-board.is-sliding .number-tile > span {
   visibility: hidden;
+}
+/* Online 2048 race: two boards side by side, the rival board stays read-only. */
+.race-play {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.race-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}
+.race-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+  color: var(--muted);
+  font-size: 13px;
+}
+.race-head strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  color: var(--text);
+  font-size: 15px;
+}
+.race-head strong small {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.race-head em {
+  margin-left: auto;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--blue);
+}
+.race-head em.is-done {
+  color: var(--muted);
+}
+.race-board {
+  font-size: 0.82em;
+}
+.race-board.is-rival {
+  opacity: 0.72;
+}
+.race-board.is-idle {
+  cursor: default;
+}
+.race-directions {
+  margin-top: var(--space-lg);
+}
+.race-help {
+  margin-top: var(--space-md);
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .race-columns {
+    grid-template-columns: 1fr;
+  }
+}
+/* Chengyu Wordle (Handle): colored tiles compare char, initial, final and tone. */
+.handle-surface {
+  max-width: 560px;
+}
+.handle-mode {
+  margin-bottom: var(--space-md);
+}
+.handle-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.handle-empty {
+  text-align: center;
+}
+.handle-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.handle-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-xs) 0 var(--space-xs);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.handle-tile[data-match='exact'] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 16%, var(--panel));
+}
+.handle-tile[data-match='misplaced'] {
+  border-color: var(--warm);
+  background: color-mix(in srgb, var(--warm) 16%, var(--panel));
+}
+.handle-char {
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  color: var(--text);
+}
+.handle-py {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+}
+.handle-py em {
+  font-style: normal;
+}
+.handle-py em[data-match='exact'] {
+  color: var(--blue);
+  font-weight: 700;
+}
+.handle-py em[data-match='misplaced'] {
+  color: var(--warm);
+  font-weight: 700;
+}
+.handle-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.handle-input {
+  flex: 1;
+  min-width: 180px;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+.handle-input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.handle-input:disabled {
+  opacity: 0.55;
+}
+.handle-legend {
+  margin-top: var(--space-md);
+}
+.handle-answer {
+  letter-spacing: 0.14em;
+}
+/* Online UNO: themed card faces reuse the star palette and blue accent. */
+.uno-surface {
+  max-width: 760px;
+}
+.uno-top-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.uno-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.uno-chip[data-color='0'] {
+  background: color-mix(in srgb, var(--star-red) 32%, var(--panel));
+  border-color: var(--star-red);
+}
+.uno-chip[data-color='1'] {
+  background: color-mix(in srgb, var(--star-yellow) 32%, var(--panel));
+  border-color: var(--star-yellow);
+}
+.uno-chip[data-color='2'] {
+  background: color-mix(in srgb, var(--star-green) 32%, var(--panel));
+  border-color: var(--star-green);
+}
+.uno-chip[data-color='3'] {
+  background: color-mix(in srgb, var(--blue) 28%, var(--panel));
+  border-color: var(--blue);
+}
+.uno-called {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.uno-seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.uno-seat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+}
+.uno-seat strong {
+  color: var(--text);
+  font-size: 14px;
+}
+.uno-seat.is-turn {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--panel));
+}
+.uno-seat.is-self strong::after {
+  content: '（我）';
+  color: var(--blue);
+  font-size: 12px;
+}
+.uno-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  min-height: 96px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border);
+  background: var(--bg);
+}
+.uno-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  width: 64px;
+  min-height: 92px;
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 750;
+  cursor: var(--cursor-link);
+  transition: transform var(--motion-fast, 120ms) ease, border-color var(--motion-fast, 120ms) ease;
+}
+.uno-card:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.uno-card[data-color='0'] {
+  background: color-mix(in srgb, var(--star-red) 30%, var(--panel));
+  border-color: var(--star-red);
+}
+.uno-card[data-color='1'] {
+  background: color-mix(in srgb, var(--star-yellow) 30%, var(--panel));
+  border-color: var(--star-yellow);
+}
+.uno-card[data-color='2'] {
+  background: color-mix(in srgb, var(--star-green) 30%, var(--panel));
+  border-color: var(--star-green);
+}
+.uno-card[data-color='3'] {
+  background: color-mix(in srgb, var(--blue) 24%, var(--panel));
+  border-color: var(--blue);
+}
+.uno-card[data-color='4'] {
+  background: var(--panel);
+  border-color: var(--warm);
+}
+.uno-card.is-playable:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+}
+.uno-card.is-playable:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.uno-card-wild {
+  position: absolute;
+  inset: 4px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    135deg,
+    var(--star-red) 0 25%,
+    var(--star-yellow) 25% 50%,
+    var(--star-green) 50% 75%,
+    var(--blue) 75%
+  );
+  opacity: 0.32;
+}
+.uno-card[data-color='4'] span {
+  position: relative;
+  z-index: 1;
+}
+.uno-pick {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  width: fit-content;
+}
+.uno-pick-card {
+  width: 56px;
+  min-height: 56px;
+  font-size: 14px;
 }
 .mine-symbol {
   display: inline-block;

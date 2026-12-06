@@ -8,6 +8,8 @@ export const onlineKinds = [
   'doudizhu',
   'junqi',
   'billiards',
+  'twenty48',
+  'uno',
 ] as const
 export type OnlineKind = (typeof onlineKinds)[number]
 export const isOnlineKind = (value: unknown): value is OnlineKind =>
@@ -31,6 +33,25 @@ export type BoardPiece = {
   label: string
   piece?: 'p' | 'r' | 'n' | 'b' | 'q' | 'k'
   hidden?: boolean
+}
+export type RaceView = {
+  boards: number[][]
+  scores: number[]
+  bests: number[]
+  alive: boolean[]
+  reached: boolean[]
+  endsAt: number
+}
+export type UnoView = {
+  hand: { id: number; color: number; value: string }[]
+  counts: number[]
+  top: { id: number; color: number; value: string } | null
+  called: number | null
+  turn: number
+  direction: 1 | -1
+  playable: number[]
+  drawn: boolean
+  finished: number | null
 }
 export type GameView = {
   board: (BoardPiece | null)[]
@@ -59,6 +80,8 @@ export type GameView = {
   hint: number[]
   billiards: BilliardState | null
   billiardPlayback: BilliardPlayback | null
+  race: RaceView | null
+  uno: UnoView | null
 }
 export type RoomSnapshot = {
   code: string
@@ -110,6 +133,10 @@ export type RoomCommand = {
   proposalId?: string
   accept?: boolean
   text?: string
+  direction?: 'left' | 'right' | 'up' | 'down'
+  card?: number
+  color?: number
+  action?: 'draw' | 'pass'
   billiards?:
     | { type: 'place'; x: number; y: number }
     | { type: 'shot'; angle: number; power: number; placement?: { x: number; y: number } }

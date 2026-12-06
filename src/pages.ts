@@ -46,6 +46,8 @@ const staticPages = {
   elematter: '/games/elematter',
   'monochrome-race': '/games/monochrome-race',
   eworm: '/games/eworm',
+  handle: '/games/handle',
+  uno: '/games/uno',
   ...toolPages,
   rdp: '/projects/rdp-access-auth',
   wiki: '/projects/rdp-access-auth/wiki',

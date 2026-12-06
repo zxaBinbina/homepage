@@ -2,6 +2,7 @@ import type { Env } from './env'
 import { RoomDirectory, GameRoom, json } from './rooms'
 import { lyricsResponse } from '../server/lyrics'
 import { sptlReleaseResponse } from '../server/sptlRelease'
+import { handleDailyResponse } from '../server/handleDaily'
 import { onRequestGet, onRequestPost } from '../server/gameExperience'
 import { turnstileSiteKey, verifyTurnstile } from './turnstile'
 export { RoomDirectory, GameRoom }
@@ -38,6 +39,10 @@ export default {
         encodeBody: 'manual',
       })
     }
+    if (url.pathname === '/api/handle/daily')
+      return request.method === 'GET'
+        ? handleDailyResponse()
+        : json({ error: 'method not allowed' }, 405)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     if (url.pathname === '/api/projects/SPTL/release') return sptlReleaseResponse(request)
     if (url.pathname === '/api/music/lyrics')

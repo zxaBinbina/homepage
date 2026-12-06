@@ -98,6 +98,104 @@ engine.actOnlineGame(go, settings, 1, { type: 'dead', to: 40 })
 assert.deepEqual(go.scoreReady, [])
 for (const seat of [0, 1]) engine.actOnlineGame(go, settings, seat, { type: 'score' })
 assert.equal(engine.gameStatus(go), 'finished')
+// 2048 race: both seats move their own boards without a shared turn.
+const race = engine.newOnlineGame('twenty48')
+assert.equal(engine.gameTurn(race), -1)
+assert.equal(engine.undoAllowed(race, settings, 0), false)
+assert.deepEqual(engine.projectGame(race, settings, 0).race.boards.length, 2)
+assert.throws(
+  () => engine.actOnlineGame(race, settings, 0, { type: 'move', direction: 'diagonal' }),
+  /移动方向/,
+)
+assert.throws(() => engine.actOnlineGame(race, settings, 0, { type: 'chat', text: 'hi' }), /移动方向/)
+engine.actOnlineGame(race, settings, 1, { type: 'move', direction: 'down' })
+assert.equal(race.ply, 1)
+const botMove = engine.automaticAction(race, settings, 0)
+assert.ok(['left', 'up', 'right', 'down'].includes(botMove.direction))
+const raceView = engine.projectGame(race, settings, 1)
+assert.equal(raceView.race.boards[1].length, 16)
+assert.equal(typeof raceView.race.endsAt, 'number')
+// A fixed board where sliding left merges into 2048 wins immediately.
+const winning = engine.newOnlineGame('twenty48')
+winning.position.boards[0] = [
+  1024, 1024, 2, 4,
+  0, 0, 0, 0,
+  0, 0, 0, 0,
+  0, 0, 0, 0,
+]
+engine.actOnlineGame(winning, settings, 0, { type: 'move', direction: 'left' })
+assert.deepEqual(winning.result?.winners, [0])
+assert.equal(engine.gameStatus(winning), 'finished')
+assert.throws(
+  () => engine.actOnlineGame(winning, settings, 1, { type: 'move', direction: 'left' }),
+  /已经结束/,
+)
+// Both boards stuck at the same total ends in a tie once the clock runs out.
+const tied = engine.newOnlineGame('twenty48')
+const stuck = [2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2]
+tied.position.boards = [stuck, [...stuck]]
+tied.position.scores = [1234, 1234]
+assert.equal(engine.raceExpired(tied), false)
+tied.position.endsAt = Date.now() - 1
+assert.equal(engine.raceExpired(tied), true)
+engine.expireRace(tied)
+assert.deepEqual(tied.result?.winners, [])
+assert.ok(tied.result?.message.includes('1234 比 1234'))
+// A higher score wins when both boards are dead.
+const deciding = engine.newOnlineGame('twenty48')
+deciding.position.boards = [[...stuck], [...stuck]]
+deciding.position.scores = [900, 1500]
+engine.expireRace(deciding)
+assert.deepEqual(deciding.result?.winners, [1])
+console.log(
+  'Race mode for 2048: concurrent seats, immediate 2048 win, tie and timeout scoring: passed.',
+)
+// UNO: three bot seats play a full round through the shared engine.
+const unoGame = engine.newOnlineGame('uno', 3)
+assert.equal(unoGame.position.hands.length, 3)
+assert.equal(unoGame.position.hands.every((hand) => hand.length === 7), true)
+assert.equal(engine.undoAllowed(unoGame, settings, 0), false)
+const unoView = engine.projectGame(unoGame, settings, 0)
+assert.equal(unoView.uno.hand.length, 7)
+assert.equal(engine.projectGame(unoGame, settings, 1, false).uno.hand.length, 0)
+assert.equal(unoView.uno.counts.length, 3)
+const wrongSeat = unoGame.position.turn === 0 ? 1 : 0
+assert.throws(
+  () => engine.actOnlineGame(unoGame, settings, wrongSeat, { type: 'move', card: 0 }),
+  /轮到你/,
+)
+assert.throws(
+  () =>
+    engine.actOnlineGame(unoGame, settings, unoGame.position.turn, {
+      type: 'move',
+      card: 9999,
+    }),
+  /手里的牌/,
+)
+let unoSteps = 0
+while (!unoGame.result && unoSteps < 500) {
+  const seat = engine.gameTurn(unoGame)
+  engine.actOnlineGame(unoGame, settings, seat, engine.automaticAction(unoGame, settings, seat))
+  unoSteps++
+}
+assert.ok(unoGame.result, 'bot-only UNO round must finish within 500 steps')
+assert.notEqual(unoGame.position.finished, null)
+assert.equal(unoGame.result.winners.length, 1)
+// The bot loop must reliably converge: earlier color keys leaked as strings
+// and deadlocked every round, so keep a multi-round regression here.
+for (let round = 0; round < 8; round++) {
+  const replay = engine.newOnlineGame('uno', 3)
+  let replaySteps = 0
+  while (!replay.result && replaySteps < 400) {
+    const seat = engine.gameTurn(replay)
+    engine.actOnlineGame(replay, settings, seat, engine.automaticAction(replay, settings, seat))
+    replaySteps++
+  }
+  assert.ok(replay.result, 'UNO round ' + round + ' must finish')
+}
+console.log(
+  'UNO engine: dealt hands, private projection, seat checks and eight converged bot rounds: passed.',
+)
 console.log(
   'Seven rule adapters, bounded computer moves, undo, hidden information and bilateral Go scoring: passed.',
 )
@@ -410,6 +508,95 @@ try {
     await restored.send({ type: 'leave' })
     console.log(
       'Billiards sockets passed: two seats, invalid moves, shared trajectory/result, server rolling lock/alarm, disconnect/reconnect, undo/restart consent and forfeit cleanup.',
+    )
+  }
+  {
+    // 2048 race: concurrent moves, bot takeover after disconnect and a
+    // clock expiry that settles the round by score.
+    const session = await create('twenty48'),
+      a = await connect(session),
+      guestSession = await joinRoom(session, '竞速朋友'),
+      b = await connect(guestSession)
+    await start(a, b)
+    assert.ok(a.room.game.race, 'race state is projected')
+    assert.equal(a.room.game.race.boards.length, 2)
+    assert.equal(a.room.game.turn, -1)
+    const snapshot = () => JSON.stringify(a.room.game.race)
+    // A slide into a wall is silently ignored, so try directions until the
+    // shared ply counter actually advances.
+    const raceMove = async (client, label) => {
+      const baseline = a.room.game.ply
+      for (const direction of ['down', 'left', 'up', 'right']) {
+        await client.send({ type: 'move', direction })
+        if (a.room.game.ply > baseline) return
+      }
+      assert.fail(label + ' could not make a race move')
+    }
+    await raceMove(a, 'seat 0')
+    await raceMove(b, 'seat 1')
+    await until(() => a.room.game.ply >= 2, 'both race moves applied')
+    assert.equal(snapshot(), JSON.stringify(b.room.game.race))
+    b.ws.close()
+    await until(() => a.room.pauseUntil, 'disconnect pauses the race clock')
+    const restored = await connect(guestSession)
+    await until(() => !a.room.pauseUntil)
+    assert.equal(restored.room.selfId, b.room.selfId)
+    restored.ws.close()
+    await until(() => a.room.players.find((p) => p.seat === 1)?.auto, 'bot takeover')
+    const beforeBot = snapshot()
+    await until(() => snapshot() !== beforeBot, 'bot race move')
+    await until(() => a.room.phase === 'finished', 'race clock expiry', 20000)
+    assert.ok(a.room.game.result.message.includes('比分'))
+    assert.ok(a.room.game.result, 'race settled by totals after expiry')
+    console.log(
+      'Race sockets passed: concurrent moves, shared boards, reconnect pause/resume, bot takeover and clock expiry scoring.',
+    )
+  }
+  {
+    // UNO room: three humans start together and play through the socket.
+    const s = await create('uno'),
+      a = await connect(s),
+      b = await connect(await joinRoom(s, 'UNO朋友')),
+      c = await connect(await joinRoom(s, 'UNO朋友二'))
+    await until(() => a.room.players.length >= 3)
+    for (const client of [a, b, c]) await client.send({ type: 'ready', ready: true })
+    await until(() => a.room.players.every((p) => p.ready))
+    await a.send({ type: 'start' })
+    await until(() => b.room.phase === 'playing' && c.room.phase === 'playing')
+    assert.equal(a.room.game.uno.counts.length, 3)
+    assert.equal(a.room.game.uno.hand.length, 7)
+    assert.notEqual(a.room.game.uno.top, null)
+    const clients = [a, b, c]
+    const seatOf = (client) =>
+      client.room.players.find((p) => p.id === client.room.selfId)?.seat ?? -1
+    // A few full turns: the active seat draws, then plays or passes.
+    for (let round = 0; round < 6; round++) {
+      const active = clients.find(
+        (client) => client.room.game.uno.turn === seatOf(client) && !client.room.game.uno.drawn,
+      )
+      if (!active) break
+      await active.send({ type: 'move', action: 'draw' })
+      await until(() => active.room.game.uno.drawn, 'draw broadcast', 4000)
+      if (active.room.game.uno.playable.length) {
+        const cardId = active.room.game.uno.playable[0]
+        const card = active.room.game.uno.hand.find((candidate) => candidate.id === cardId)
+        await active.send({
+          type: 'move',
+          card: cardId,
+          ...(card.color === 4 ? { color: 0 } : {}),
+        })
+      } else {
+        await active.send({ type: 'move', action: 'pass' })
+      }
+    }
+    assert.ok(a.room.game.ply >= 1, 'uno socket moves applied')
+    assert.equal(
+      JSON.stringify(a.room.game.uno.counts),
+      JSON.stringify(c.room.game.uno.counts),
+      'hand counts stay in sync',
+    )
+    console.log(
+      'UNO sockets passed: three-seat start, deal projection, draw/play/pass flow and shared counts.',
     )
   }
   for (const kind of ['gomoku', 'xiangqi', 'chess', 'go', 'junqi']) {

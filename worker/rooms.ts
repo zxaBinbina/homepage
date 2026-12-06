@@ -19,7 +19,12 @@ import {
   undoOnlineGame,
   resignOnlineGame,
   billiardPlaybackActive,
+  raceDeadline,
+  raceExpired,
+  expireRace,
+  raceSeconds,
   type OnlineGame,
+  type RaceState,
 } from '../src/games/multiplayer/engine'
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -313,9 +318,21 @@ export class GameRoom extends DurableObject<Env> {
       if (!a.playerId) times.push(a.openedAt + 10000)
     }
     if (room.game && room.phase === 'playing' && gameStatus(room.game) === 'playing' && !waiting) {
-      const player = room.players.find((p) => p.seat === gameTurn(room.game!))
-      if ((player?.bot || player?.auto || player?.left) && !billiardPlaybackActive(room.game))
-        times.push(Date.now() + (this.env.LOCAL_TEST_TIMERS === 'true' ? 30 : 650))
+      if (room.kind === 'twenty48') {
+        const state = room.game.position as RaceState,
+          needsBot = ([0, 1] as const).some((seat) => {
+            const player = room.players.find((p) => p.seat === seat)
+            return !!player && (player.bot || player.auto || player.left) && state.alive[seat]
+          })
+        if (needsBot) times.push(Date.now() + (this.env.LOCAL_TEST_TIMERS === 'true' ? 30 : 650))
+      } else {
+        const player = room.players.find((p) => p.seat === gameTurn(room.game!))
+        if (
+          (player?.bot || player?.auto || player?.left) &&
+          !billiardPlaybackActive(room.game)
+        )
+          times.push(Date.now() + (this.env.LOCAL_TEST_TIMERS === 'true' ? 30 : 650))
+      }
     }
     if (times.length) await this.ctx.storage.setAlarm(Math.max(Date.now() + 20, Math.min(...times)))
     else await this.ctx.storage.deleteAlarm()
@@ -328,6 +345,23 @@ export class GameRoom extends DurableObject<Env> {
     if (!room.game || room.phase !== 'playing' || gameStatus(room.game) !== 'playing') {
       room.deadline = null
       room.pausedRemaining = null
+      return
+    }
+    if (room.game.kind === 'twenty48') {
+      // The race clock belongs to the position itself; pause shifts it forward
+      // so disconnected players never lose play time.
+      const state = room.game.position as RaceState
+      if (pause) {
+        if (room.deadline !== null) room.pausedRemaining = Math.max(0, room.deadline - Date.now())
+        else if (reset) room.pausedRemaining = raceSeconds * 1000
+        room.deadline = null
+      } else {
+        const remaining =
+          room.pausedRemaining ?? Math.max(0, Math.min(raceSeconds * 1000, state.endsAt - Date.now()))
+        state.endsAt = Date.now() + remaining
+        room.deadline = state.endsAt
+        room.pausedRemaining = null
+      }
       return
     }
     if (pause) {
@@ -436,7 +470,8 @@ export class GameRoom extends DurableObject<Env> {
           const name = validName(body.name)
           if (this.humans().some((p) => p.name === name))
             return json({ error: '房间内已有这个昵称，请换一个。' }, 409)
-          const capacity = this.room.kind === 'doudizhu' ? 3 : 2
+          const capacity =
+            this.room.kind === 'doudizhu' ? 3 : this.room.kind === 'uno' ? 4 : 2
           const seat = Array.from({ length: capacity }, (_, s) => s).find(
             (s) => !this.room!.players.some((p) => p.seat === s && !p.left && !p.bot),
           )
@@ -549,8 +584,18 @@ export class GameRoom extends DurableObject<Env> {
       player.connected = false
       player.ready = false
       if (room.game && room.phase === 'playing') {
-        resignOnlineGame(room.game, player.seat)
-        player.auto = room.kind === 'doudizhu'
+        if (room.kind === 'twenty48') {
+          // A race keeps running on a bot seat; scores still decide the round.
+          player.auto = true
+          room.notice = player.name + '已离开，电脑接管席位继续竞速。'
+        } else if (room.kind === 'uno') {
+          // The bot keeps playing the leaver's hand until someone empties it.
+          player.auto = true
+          room.notice = player.name + '已离开，电脑代为出牌。'
+        } else {
+          resignOnlineGame(room.game, player.seat)
+          player.auto = room.kind === 'doudizhu'
+        }
         this.finishIfNeeded()
       }
       this.transferHost()
@@ -577,7 +622,13 @@ export class GameRoom extends DurableObject<Env> {
       await this.save()
       return
     }
-    if (command.revision !== room.revision) throw new Error('局面刚刚更新，请再试一次。')
+    if (command.revision !== room.revision) {
+      // A race lets both seats move concurrently; stale revisions are safe
+      // because every command is applied serially and validated per seat.
+      const racing =
+        room.kind === 'twenty48' && command.type === 'move' && room.phase === 'playing'
+      if (!racing) throw new Error('局面刚刚更新，请再试一次。')
+    }
     if (room.game && billiardPlaybackActive(room.game))
       throw new Error('球还在滚动，请等这一杆结束。')
     if (command.type === 'ready') {
@@ -596,11 +647,17 @@ export class GameRoom extends DurableObject<Env> {
       if (room.hostId !== player.id || room.phase === 'playing')
         throw new Error('请由房主在准备完成后开局。')
       const humans = this.humans()
+      const seats = room.kind === 'doudizhu' ? 3 : room.kind === 'uno' ? humans.length : 2
       if (
         humans.some((p) => !p.connected || !p.ready) ||
-        (room.kind !== 'doudizhu' && humans.length !== 2)
+        (room.kind !== 'doudizhu' &&
+          (room.kind === 'uno'
+            ? (humans.length < 2 || humans.length > 4)
+            : humans.length !== 2))
       )
-        throw new Error('请等所有真人加入并准备。')
+        throw new Error(
+          room.kind === 'uno' ? '请等 2～4 位真人加入并准备。' : '请等所有真人加入并准备。',
+        )
       if (room.kind === 'doudizhu')
         for (let seat = 0; seat < 3; seat++) {
           if (humans.some((p) => p.seat === seat)) continue
@@ -618,9 +675,12 @@ export class GameRoom extends DurableObject<Env> {
             left: false,
           })
         }
-      room.game = newOnlineGame(room.kind)
+      room.game = newOnlineGame(room.kind, seats)
+      if (room.kind === 'twenty48')
+        (room.game.position as RaceState).endsAt =
+          Date.now() + raceSeconds * (this.env.LOCAL_TEST_TIMERS === 'true' ? 10 : 1000)
       room.gamePlayers = Array.from(
-        { length: room.kind === 'doudizhu' ? 3 : 2 },
+        { length: seats },
         (_, seat) => room.players.find((p) => p.seat === seat)!.id,
       )
       room.phase = 'playing'
@@ -760,11 +820,19 @@ export class GameRoom extends DurableObject<Env> {
         p.auto = true
         p.ready = false
         if (room.game && room.phase === 'playing') {
-          resignOnlineGame(room.game, p.seat)
-          room.notice =
-            room.kind === 'doudizhu'
-              ? p.name + '暂未回来，电脑接管席位。'
-              : '有玩家未能及时重连，本局结束。'
+          if (room.kind === 'twenty48') {
+            // The race continues with a bot so the absent player's total
+            // keeps accruing until the clock runs out.
+            room.notice = p.name + '暂未回来，电脑接管席位继续竞速。'
+          } else if (room.kind === 'uno') {
+            room.notice = p.name + '暂未回来，电脑代为出牌。'
+          } else {
+            resignOnlineGame(room.game, p.seat)
+            room.notice =
+              room.kind === 'doudizhu'
+                ? p.name + '暂未回来，电脑接管席位。'
+                : '有玩家未能及时重连，本局结束。'
+          }
         } else {
           p.left = true
           p.token = ''
@@ -783,27 +851,55 @@ export class GameRoom extends DurableObject<Env> {
         room.game &&
         room.phase === 'playing' &&
         gameStatus(room.game) === 'playing' &&
-        !billiardPlaybackActive(room.game) &&
         !this.pauseUntil()
       ) {
-        const seat = gameTurn(room.game),
-          player = room.players.find((p) => p.seat === seat)
-        if (
-          player?.bot ||
-          player?.auto ||
-          player?.left ||
-          (room.deadline !== null && room.deadline <= now)
-        ) {
-          try {
-            actOnlineGame(room.game, room.settings, seat, automaticAction(room.game, room.settings))
-            room.proposal = null
-            room.notice =
-              player?.bot || player?.auto ? '' : player!.name + '本步超时，电脑已代操作一步。'
+        if (room.kind === 'twenty48') {
+          if (raceExpired(room.game, now)) {
+            expireRace(room.game)
+            room.notice = ''
             this.finishIfNeeded()
-            this.adjustClock(true)
-          } catch {
-            room.notice = '电脑暂时未能完成操作，稍后会重试。'
-            room.deadline = Date.now() + 1500
+            this.adjustClock()
+          } else {
+            const state = room.game.position as RaceState,
+              seat = ([0, 1] as const).find((seat) => {
+                const player = room.players.find((p) => p.seat === seat)
+                return !!player && (player.bot || player.auto || player.left) && state.alive[seat]
+              })
+            if (seat !== undefined) {
+              try {
+                actOnlineGame(
+                  room.game,
+                  room.settings,
+                  seat,
+                  automaticAction(room.game, room.settings, seat),
+                )
+                this.adjustClock()
+              } catch {
+                room.notice = '电脑暂时未能完成操作，稍后会重试。'
+                room.deadline = Date.now() + 1500
+              }
+            }
+          }
+        } else {
+          const seat = gameTurn(room.game),
+            player = room.players.find((p) => p.seat === seat)
+          if (
+            player?.bot ||
+            player?.auto ||
+            player?.left ||
+            (room.deadline !== null && room.deadline <= now)
+          ) {
+            try {
+              actOnlineGame(room.game, room.settings, seat, automaticAction(room.game, room.settings))
+              room.proposal = null
+              room.notice =
+                player?.bot || player?.auto ? '' : player!.name + '本步超时，电脑已代操作一步。'
+              this.finishIfNeeded()
+              this.adjustClock(true)
+            } catch {
+              room.notice = '电脑暂时未能完成操作，稍后会重试。'
+              room.deadline = Date.now() + 1500
+            }
           }
         }
       }

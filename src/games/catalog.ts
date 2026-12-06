@@ -173,6 +173,20 @@ export const gameCatalog = {
     category: '复古街机',
     description: '在单色像素赛道上左右闪避。从车流中找空隙，看看一局能超越多少辆车。',
   },
+  handle: {
+    group: 'puzzle',
+    name: '汉兜猜成语',
+    label: 'GUESS THE IDIOM',
+    category: '中文猜词',
+    description: '每天一个四字成语。按字、声母、韵母和声调的提示，把答案一点点凑出来。',
+  },
+  uno: {
+    group: 'board',
+    name: 'UNO 联机卡牌',
+    label: 'A FRIENDLY SHOUT',
+    category: '经典纸牌',
+    description: '叫上朋友来一局 UNO。同色同数即可出牌，万能牌定颜色，率先出完手牌获胜。',
+  },
 } as const satisfies Record<
   string,
   { group: GameCategory; name: string; label: string; category: string; description: string }

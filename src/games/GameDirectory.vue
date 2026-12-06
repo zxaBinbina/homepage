@@ -227,6 +227,10 @@ watch(visibleGames, async (next, previous, onCleanup) => {
             <div v-else-if="id === 'junqi'" class="preview-xiangqi">
               <span>军</span><span>旗</span><span>雷</span>
             </div>
+            <div v-else-if="id === 'handle'" class="preview-handle">
+              <span data-match="none">猜</span><span data-match="misplaced">词</span
+              ><span data-match="exact">成</span><span data-match="none">语</span>
+            </div>
             <div v-else-if="id === 'billiards'" class="preview-billiards">
               <span class="preview-billiard-cue"></span><span class="preview-billiard-line"></span>
               <span class="preview-billiard-eight">8</span

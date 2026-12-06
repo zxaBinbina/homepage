@@ -162,10 +162,13 @@ export function useGameRoom(kind: OnlineKind) {
       error.value = '正在重新连接，请稍候。'
       return false
     }
-    if (pending.value && value.type !== 'chat' && value.type !== 'leave') return false
+    // Race moves stream in concurrently from both seats, so they skip the
+    // one-command-at-a-time gate used by turn-based games.
+    const racing = kind === 'twenty48' && value.type === 'move'
+    if (pending.value && !racing && value.type !== 'chat' && value.type !== 'leave') return false
     error.value = ''
     socket.send(JSON.stringify({ ...value, revision: room.value.revision }))
-    if (value.type !== 'chat' && value.type !== 'sync') {
+    if (value.type !== 'chat' && value.type !== 'sync' && !racing) {
       pending.value = true
       if (watch) clearTimeout(watch)
       watch = setTimeout(() => {

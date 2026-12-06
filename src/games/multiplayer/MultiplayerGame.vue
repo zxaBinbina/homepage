@@ -16,6 +16,8 @@ import SegmentedControl from '../../components/SegmentedControl.vue'
 import CollapsePanel from '../../components/CollapsePanel.vue'
 import GameFullscreenButton from '../GameFullscreenButton.vue'
 import OnlineBoard from './OnlineBoard.vue'
+import RaceBoard from './RaceBoard.vue'
+import UnoGame from './UnoGame.vue'
 import BilliardsGame from '../BilliardsGame.vue'
 import TurnstileWidget from './TurnstileWidget.vue'
 import RoomLeaveConfirm from './RoomLeaveConfirm.vue'
@@ -50,8 +52,9 @@ watch(
   },
 )
 let copyTimer: ReturnType<typeof setTimeout> | undefined
+const capacity = computed(() => (props.kind === 'doudizhu' ? 3 : props.kind === 'uno' ? 4 : 2))
 const seats = computed(() =>
-  Array.from({ length: props.kind === 'doudizhu' ? 3 : 2 }, (_, seat) =>
+  Array.from({ length: capacity.value }, (_, seat) =>
     room.value?.players.find((p) => p.seat === seat),
   ),
 )
@@ -60,7 +63,13 @@ const canStart = computed(
     host.value &&
     room.value?.phase !== 'playing' &&
     room.value?.players.filter((p) => !p.bot).every((p) => p.ready && p.connected) &&
-    (props.kind === 'doudizhu' || room.value?.players.filter((p) => !p.bot).length === 2),
+    (props.kind === 'doudizhu' ||
+      (props.kind === 'uno'
+        ? (() => {
+            const humans = room.value?.players.filter((p) => !p.bot).length ?? 0
+            return humans >= 2 && humans <= 4
+          })()
+        : room.value?.players.filter((p) => !p.bot).length === 2)),
 )
 const connected = computed(() => status.value === 'online')
 const turnPlayer = computed(() =>
@@ -74,6 +83,7 @@ const turnText = computed(() => {
     return room.value?.phase === 'finished' ? '本局结束，准备再来一局' : '等朋友一起准备'
   if (room.value.game?.status === 'setup') return '双方正在布阵'
   if (room.value.game?.status === 'scoring') return '双方核对死子与地盘'
+  if (room.value.game?.race) return '竞速进行中，先合成 2048 者胜'
   return turnPlayer.value?.id === self.value?.id
     ? '轮到你了'
     : (turnPlayer.value?.name ?? '对手') + '的回合'
@@ -91,6 +101,8 @@ const pauseRemaining = computed(() =>
 const undoBlocked = computed(
   () =>
     props.kind === 'doudizhu' ||
+    props.kind === 'twenty48' ||
+    props.kind === 'uno' ||
     (props.kind === 'junqi' && room.value?.settings.junqi === 'hidden'),
 )
 async function submit() {
@@ -111,7 +123,7 @@ const leaveMessage = computed(() => {
     return '房间里只剩你，离开后会清空房间和聊天。'
   const consequence =
     room.value?.phase === 'playing'
-      ? props.kind === 'doudizhu'
+      ? props.kind === 'doudizhu' || props.kind === 'uno' || props.kind === 'twenty48'
         ? '当前席位将由电脑接管。'
         : '离开后，当前对局将判你负。'
       : '离开后会释放你的席位。'
@@ -237,7 +249,11 @@ onBeforeUnmount(() => {
                 {{
                   kind === 'doudizhu'
                     ? '1～3 位真人都能玩，空位由电脑补足。'
-                    : '两位真人一人一方，轮流操作。'
+                    : kind === 'uno'
+                      ? '2～4 位真人各自为战，先出完手牌获胜。'
+                      : kind === 'twenty48'
+                        ? '两位真人各自开一块棋盘，同时比拼。'
+                        : '两位真人一人一方，轮流操作。'
                 }}
               </li>
             </ol>
@@ -266,7 +282,8 @@ onBeforeUnmount(() => {
               ><strong class="strategy-turn" role="status">{{ turnText }}</strong>
             </div>
             <div v-if="remaining !== null">
-              <span>本步剩余</span><strong>{{ remaining }}<small> 秒</small></strong>
+              <span>{{ kind === 'twenty48' ? '对局剩余' : '本步剩余' }}</span
+              ><strong>{{ remaining }}<small> 秒</small></strong>
             </div>
           </div>
           <div class="game-actions">
@@ -343,7 +360,11 @@ onBeforeUnmount(() => {
           </article>
         </div>
         <template v-if="room && room.phase !== 'playing'">
-          <fieldset class="room-settings" :disabled="!host || !connected || pending">
+          <fieldset
+            v-if="kind !== 'twenty48'"
+            class="room-settings"
+            :disabled="!host || !connected || pending"
+          >
             <legend>房间设置</legend>
             <div>
               <label class="room-field"
@@ -396,7 +417,15 @@ onBeforeUnmount(() => {
           </fieldset>
           <p class="room-help">
             {{ host ? '修改设置后，所有真人需要重新准备。' : '房主可在开局前调整设置。'
-            }}{{ undoBlocked ? '斗地主和暗棋军旗不支持悔棋。' : '' }}
+            }}{{
+              undoBlocked
+                ? kind === 'twenty48'
+                  ? '2048 竞速不限步数、不设悔棋，全凭手速与规划。'
+                  : kind === 'uno'
+                    ? 'UNO 不设悔棋，出牌前想清楚。'
+                    : '斗地主和暗棋军旗不支持悔棋。'
+                : ''
+            }}
           </p>
           <div class="room-ready-actions">
             <button
@@ -441,8 +470,26 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </div>
+        <UnoGame
+          v-if="room?.game?.uno && self"
+          :game="room.game"
+          :players="room.players"
+          :seat="self.seat"
+          :enabled="connected && !room.pauseUntil && room.phase === 'playing'"
+          :pending="pending"
+          @action="send"
+        />
+        <RaceBoard
+          v-else-if="room?.game?.race && self"
+          :game="room.game"
+          :players="room.players"
+          :seat="self.seat"
+          :remaining="remaining"
+          :enabled="connected && !room.pauseUntil && room.phase === 'playing'"
+          @action="send"
+        />
         <BilliardsGame
-          v-if="room?.game?.billiards && self"
+          v-else-if="room?.game?.billiards && self"
           :online="{
             state: room.game.billiards,
             playback: room.game.billiardPlayback,

@@ -54,9 +54,38 @@ import {
   type BilliardState,
   type BilliardPlayback,
 } from '../billiards'
+import { moveNumbers, newNumberGame, numbersOver, traceSlide } from '../twenty48'
+import {
+  applyUno,
+  chooseUno,
+  chooseUnoAfterDraw,
+  newUno,
+  unoPlayable,
+  type UnoAction,
+  type UnoState,
+} from '../uno'
 
 type GridState = { board: number[]; turn: number; quiet: number; positions: string[] }
-type Position = GridState | ChessState | GoState | DDState | JState | BilliardState
+export type RaceState = {
+  boards: [number[], number[]]
+  scores: [number, number]
+  bests: [number, number]
+  alive: [boolean, boolean]
+  reached: [boolean, boolean]
+  endsAt: number
+}
+/** Seconds each player gets in a 2048 race. The room moves this deadline
+ * forward when waiting for reconnects so nobody loses play time. */
+export const raceSeconds = 180
+type Position =
+  | GridState
+  | ChessState
+  | GoState
+  | DDState
+  | JState
+  | BilliardState
+  | RaceState
+  | UnoState
 type PositionSnapshot = {
   position: Position
   positionCount: number
@@ -79,7 +108,7 @@ export type OnlineGame = {
 }
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 const sideOf = (seat: number) => (seat === 0 ? 1 : -1)
-export function newOnlineGame(kind: OnlineKind): OnlineGame {
+export function newOnlineGame(kind: OnlineKind, seats = 2): OnlineGame {
   const position: Position =
     kind === 'chess'
       ? newChess()
@@ -91,12 +120,23 @@ export function newOnlineGame(kind: OnlineKind): OnlineGame {
             ? newBilliards()
             : kind === 'junqi'
               ? newJunqi()
-              : {
-                  board: kind === 'xiangqi' ? newXiangqi() : Array<number>(225).fill(0),
-                  turn: 1,
-                  quiet: 0,
-                  positions: [],
-                }
+              : kind === 'uno'
+                ? newUno(Math.max(2, Math.min(4, seats)))
+                : kind === 'twenty48'
+                ? {
+                    boards: [newNumberGame().board, newNumberGame().board],
+                    scores: [0, 0],
+                    bests: [0, 0],
+                    alive: [true, true],
+                    reached: [false, false],
+                    endsAt: Date.now() + raceSeconds * 1000,
+                  }
+                : {
+                    board: kind === 'xiangqi' ? newXiangqi() : Array<number>(225).fill(0),
+                    turn: 1,
+                    quiet: 0,
+                    positions: [],
+                  }
   if (kind === 'xiangqi')
     (position as GridState).positions = [(position as GridState).board.join(',') + ':1']
   return {
@@ -113,15 +153,46 @@ export function newOnlineGame(kind: OnlineKind): OnlineGame {
     billiardPlayback: null,
   }
 }
+export function raceDeadline(game: OnlineGame): number | null {
+  return game.kind === 'twenty48' ? (game.position as RaceState).endsAt : null
+}
+/** Settle a finished race by comparing totals. Called when the clock runs out
+ * or both boards are stuck; winners is empty on an exact tie. */
+function finishRace(game: OnlineGame) {
+  if (game.result) return
+  const state = game.position as RaceState,
+    [black, white] = state.scores,
+    winners = black === white ? [] : black > white ? [0] : [1]
+  game.result = {
+    winners,
+    message:
+      '比分 ' +
+      black +
+      ' 比 ' +
+      white +
+      (winners.length ? '，比分领先者获胜。' : '，双方平分秋色。'),
+  }
+}
 export function gameStatus(game: OnlineGame): GameView['status'] {
   if (game.result) return 'finished'
   if (game.kind === 'junqi' && game.setupReady.length < 2) return 'setup'
   if (game.kind === 'go' && (game.position as GoState).passes >= 2) return 'scoring'
   return 'playing'
 }
+/** Whether the race clock has run out on an unfinished game. */
+export function raceExpired(game: OnlineGame, now = Date.now()): boolean {
+  return game.kind === 'twenty48' && !game.result && (game.position as RaceState).endsAt <= now
+}
+/** Close a race whose clock ran out; remaining boards compare totals. */
+export function expireRace(game: OnlineGame) {
+  if (game.kind !== 'twenty48' || game.result) return
+  finishRace(game)
+}
 export function gameTurn(game: OnlineGame) {
   if (game.kind === 'billiards') return (game.position as BilliardState).current
   if (game.kind === 'doudizhu') return (game.position as DDState).turn
+  if (game.kind === 'uno') return (game.position as UnoState).turn
+  if (game.kind === 'twenty48') return -1
   if (game.kind === 'chess')
     return new Chess((game.position as ChessState).fen).turn() === 'w' ? 0 : 1
   return (game.position as GridState | GoState | JState).turn === 1 ? 0 : 1
@@ -130,6 +201,8 @@ export function undoAllowed(game: OnlineGame, settings: RoomSettings, seat: numb
   return (
     settings.undo !== 'disabled' &&
     game.kind !== 'doudizhu' &&
+    game.kind !== 'twenty48' &&
+    game.kind !== 'uno' &&
     !(game.kind === 'junqi' && settings.junqi === 'hidden') &&
     game.history.some((h) => h.seat === seat) &&
     gameStatus(game) !== 'setup' &&
@@ -140,7 +213,13 @@ export function billiardPlaybackActive(game: OnlineGame, now = Date.now()) {
   return !!game.billiardPlayback && game.billiardPlayback.endsAt > now
 }
 function remember(game: OnlineGame, seat: number, settings: RoomSettings) {
-  if (game.kind === 'doudizhu' || (game.kind === 'junqi' && settings.junqi === 'hidden')) return
+  if (
+    game.kind === 'doudizhu' ||
+    game.kind === 'twenty48' ||
+    game.kind === 'uno' ||
+    (game.kind === 'junqi' && settings.junqi === 'hidden')
+  )
+    return
   const position = clone(game.position)
   const positionCount = 'positions' in position ? position.positions.length : 0
   if ('positions' in position) position.positions = []
@@ -173,7 +252,7 @@ function finish(game: OnlineGame, winner: number, message: string) {
 }
 export function resignOnlineGame(game: OnlineGame, seat: number) {
   if (game.result) return
-  if (game.kind === 'doudizhu') return
+  if (game.kind === 'doudizhu' || game.kind === 'uno') return
   game.billiardPlayback = null
   if (game.kind === 'billiards') {
     const position = game.position as BilliardState
@@ -241,6 +320,31 @@ export function actOnlineGame(
     } else throw new Error('请双方核对死子并确认数子，或继续对局。')
     return
   }
+  if (game.kind === 'twenty48') {
+    // Both seats play their own board concurrently; there is no shared turn.
+    if (action.type !== 'move') throw new Error('请选择移动方向。')
+    const direction = action.direction
+    if (direction !== 'left' && direction !== 'right' && direction !== 'up' && direction !== 'down')
+      throw new Error('请选择移动方向。')
+    const state = game.position as RaceState
+    if (!state.alive[seat]) throw new Error('你的棋盘已经结束，等对手走完或时间到。')
+    const moved = moveNumbers({ board: state.boards[seat]!, score: state.scores[seat]! }, direction)
+    // Sliding into a wall is a no-op, matching the offline game's silence.
+    if (moved.board === state.boards[seat]) return
+    state.boards[seat] = moved.board
+    state.scores[seat] = moved.score
+    state.bests[seat] = Math.max(...moved.board)
+    if (state.bests[seat]! >= 2048 && !state.reached[seat]) {
+      state.reached[seat] = true
+      state.alive[seat] = false
+      finish(game, sideOf(seat), '率先合成 2048，本局结束。')
+    } else if (numbersOver(moved.board)) {
+      state.alive[seat] = false
+      if (!state.alive[(seat + 1) % 2]) finishRace(game)
+    }
+    game.ply++
+    return
+  }
   if (action.type !== 'move' || gameTurn(game) !== seat) throw new Error('还没有轮到你。')
   if (game.kind === 'billiards') {
     const move = action.billiards
@@ -285,6 +389,27 @@ export function actOnlineGame(
       endsAt: now + Math.ceil((ticks / 120) * 1000),
     }
     if (next.phase === 'over') game.result = { winners: [next.winner!], message: next.message }
+    return
+  }
+  if (game.kind === 'uno') {
+    if (action.type !== 'move') throw new Error('请出牌或抽牌。')
+    const state = game.position as UnoState
+    let move: UnoAction
+    if (action.action === 'draw') move = { type: 'draw' }
+    else if (action.action === 'pass') move = { type: 'pass' }
+    else {
+      if (typeof action.card !== 'number') throw new Error('请选择要出的牌。')
+      move = {
+        type: 'play',
+        card: action.card,
+        ...(action.color !== undefined ? { color: action.color as 0 | 1 | 2 | 3 } : {}),
+      }
+    }
+    applyUno(state, seat, move)
+    game.ply++
+    game.last = null
+    if (state.finished !== null)
+      game.result = { winners: [state.finished], message: '率先出完手牌，本局结束。' }
     return
   }
   const side = sideOf(seat),
@@ -402,10 +527,41 @@ export function actOnlineGame(
     }
   }
 }
-export function automaticAction(game: OnlineGame, settings: RoomSettings): RoomCommand {
+export function automaticAction(
+  game: OnlineGame,
+  settings: RoomSettings,
+  seatOverride?: number,
+): RoomCommand {
   const base: RoomCommand = { type: 'move', revision: 0 }
-  const seat = gameTurn(game),
+  const seat = seatOverride ?? gameTurn(game),
     side = sideOf(seat)
+  if (game.kind === 'twenty48') {
+    // A modest greedy bot: prefer merges, then open space, then a neutral shift.
+    const board = (game.position as RaceState).boards[seat]!
+    let best: { direction: RoomCommand['direction']; value: number } | null = null
+    for (const direction of ['left', 'up', 'right', 'down'] as const) {
+      const trace = traceSlide(board, direction)
+      if (!trace.changed) continue
+      const open = trace.board.filter((value) => !value).length,
+        value = trace.gained * 3 + open * 2
+      if (!best || value > best.value) best = { direction, value }
+    }
+    if (!best) throw new Error('没有可用的移动。')
+    return { ...base, direction: best.direction }
+  }
+  if (game.kind === 'uno') {
+    const state = game.position as UnoState
+    const move = state.drawn ? chooseUnoAfterDraw(state, seat) : chooseUno(state, seat)
+    if (!move) return { ...base, action: 'pass' }
+    if (move.type === 'play')
+      return {
+        ...base,
+        card: move.card,
+        ...(move.color !== undefined ? { color: move.color } : {}),
+      }
+    if (move.type === 'draw') return { ...base, action: 'draw' }
+    return { ...base, action: 'pass' }
+  }
   if (game.kind === 'billiards') {
     const move = chooseBilliards(game.position as BilliardState, Math.random, seat as 0 | 1)
     if (!move) throw new Error('没有可用的击球位置。')
@@ -488,10 +644,42 @@ export function projectGame(
     hint: [],
     billiards: null,
     billiardPlayback: null,
+    race: null,
+    uno: null,
   }
   if (game.kind === 'billiards') {
     view.billiards = clone(game.position as BilliardState)
     view.billiardPlayback = game.billiardPlayback ? clone(game.billiardPlayback) : null
+    return view
+  }
+  if (game.kind === 'twenty48') {
+    // Race boards are public: both players may watch each other's progress.
+    const state = game.position as RaceState
+    view.race = {
+      boards: clone(state.boards),
+      scores: [...state.scores],
+      bests: [...state.bests],
+      alive: [...state.alive],
+      reached: [...state.reached],
+      endsAt: state.endsAt,
+    }
+    return view
+  }
+  if (game.kind === 'uno') {
+    const state = game.position as UnoState
+    view.uno = {
+      hand: privateView
+        ? state.hands[seat]!.map((card) => ({ id: card.id, color: card.color, value: card.value }))
+        : [],
+      counts: state.hands.map((hand) => hand.length),
+      top: state.top ? { id: state.top.id, color: state.top.color, value: state.top.value } : null,
+      called: state.called,
+      turn: state.turn,
+      direction: state.direction,
+      playable: privateView && state.turn === seat ? unoPlayable(state, seat) : [],
+      drawn: state.drawn,
+      finished: state.finished,
+    }
     return view
   }
   if (game.kind === 'doudizhu') {
