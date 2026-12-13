@@ -65,6 +65,10 @@ const canAct = computed(
 const side = computed(() => (props.seat === 0 ? 1 : -1))
 const targets = computed(() => props.game.targets[selected.value ?? -1] ?? [])
 const opponents = computed(() => [(props.seat + 2) % 3, (props.seat + 1) % 3])
+// Relative positions match the table: self below, next player right, previous player left.
+const lastPlayPosition = computed(() =>
+  props.game.lastCards.length ? (props.game.lastPlayer - props.seat + 3) % 3 : 0,
+)
 const name = (seat: number) => props.players.find((p) => p.seat === seat)?.name ?? '已离开的玩家'
 const promotionOptions = computed(() =>
   promotionTo.value === null
@@ -255,7 +259,7 @@ const roadPath = path([...edges, ...diagonals]),
         </p>
       </article>
       <div class="dd-table">
-        <div class="dd-trick">
+        <div class="dd-trick" :class="`dd-trick-${lastPlayPosition}`">
           <span class="dd-trick-label">{{
             game.lastCards.length
               ? name(game.lastPlayer) + '出的牌'

@@ -243,25 +243,63 @@ with sync_playwright() as p:
         assert guest.evaluate('document.documentElement.scrollWidth <= innerWidth'), kind + ' overflow'
         leave(guest); leave(host)
 
+    def check_dd_play(page, owner, viewer):
+        position = (owner - viewer) % 3
+        trick = page.locator('.dd-trick-' + str(position))
+        expect(trick.locator('.dd-trick-label')).to_have_text(['房主', '朋友1', '朋友2'][owner] + '出的牌')
+        expect(trick.locator('.dd-played .playing-card')).to_have_count(1)
+        page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+        boxes = trick.evaluate('''trick => ({
+            table: trick.closest('.dd-table').getBoundingClientRect().toJSON(),
+            card: trick.querySelector('.dd-played .playing-card').getBoundingClientRect().toJSON(),
+        })''')
+        table, card = boxes['table'], boxes['card']
+        x, y = card['x'] + card['width'] / 2, card['y'] + card['height'] / 2
+        middle_x, middle_y = table['x'] + table['width'] / 2, table['y'] + table['height'] / 2
+        assert table['x'] <= card['x'] and card['x'] + card['width'] <= table['x'] + table['width'] + 1, 'Played card must fit in the table'
+        if position == 0:
+            assert abs(x - middle_x) < 1 and y > middle_y, ('Own play must be centered below', owner, viewer, card, table)
+        else:
+            assert (x < middle_x if position == 2 else x > middle_x) and y < middle_y, ('Opponent play must appear on their side', owner, viewer, card, table)
+
     trio = [client(), client(390), client(320)]
-    code = create(trio[0], 'doudizhu', '房主')
-    for index in [1, 2]:
-        join(trio[index], code, '朋友' + str(index), 'doudizhu')
-        expect(trio[index].locator('.room-number')).to_contain_text(code)
-    for page in trio: page.get_by_role('button', name='我准备好了', exact=True).click()
-    trio[0].get_by_role('button', name='开始对局', exact=True).click()
-    for page in trio: expect(page.locator('.room-hand .dd-card')).to_have_count(17)
-    trio[0].get_by_role('button', name='叫 3 分', exact=True).click()
-    expect(trio[0].locator('.room-hand .dd-card')).to_have_count(20)
-    trio[0].locator('.room-hand .dd-card').first.click()
-    trio[0].get_by_role('button', name='出牌', exact=True).click()
-    expect(trio[1].locator('.dd-played .playing-card')).to_have_count(1)
-    trio[1].get_by_role('button', name='不出', exact=True).click()
-    trio[2].get_by_role('button', name='不出', exact=True).click()
-    expect(trio[0].locator('.room-toolbar .strategy-turn')).to_have_text('轮到你了')
-    trio[2].locator('.room-surface').screenshot(path=str(out / 'doudizhu-320.png'))
-    assert trio[2].evaluate('document.documentElement.scrollWidth <= innerWidth'), '斗地主 overflow'
-    for page in trio: leave(page)
+    # Each seat leads a fresh deal so coverage does not depend on random card strength.
+    for owner in range(3):
+        code = create(trio[0], 'doudizhu', '房主')
+        for index in [1, 2]:
+            join(trio[index], code, '朋友' + str(index), 'doudizhu')
+            expect(trio[index].locator('.room-number')).to_contain_text(code)
+        for page in trio: page.get_by_role('button', name='我准备好了', exact=True).click()
+        trio[0].get_by_role('button', name='开始对局', exact=True).click()
+        for page in trio: expect(page.locator('.room-hand .dd-card')).to_have_count(17)
+        for bidder in range(owner): trio[bidder].get_by_role('button', name='不叫', exact=True).click()
+        trio[owner].get_by_role('button', name='叫 3 分', exact=True).click()
+        expect(trio[owner].locator('.room-hand .dd-card')).to_have_count(20)
+        trio[owner].locator('.room-hand .dd-card').first.click()
+        trio[owner].get_by_role('button', name='出牌', exact=True).click()
+        for viewer, page in enumerate(trio):
+            for theme in ['dark', 'light']:
+                for palette in ['fufu-blue', 'hutao-red']:
+                    page.evaluate('([theme,palette])=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.palette=palette}', [theme, palette])
+                    check_dd_play(page, owner, viewer)
+            if viewer == 0:
+                for width in [600, 601, 768, 1024, 1440]:
+                    page.set_viewport_size({'width': width, 'height': 1100})
+                    check_dd_play(page, owner, viewer)
+            page.locator('.room-surface').screenshot(path=str(out / f'doudizhu-seat-{owner}-view-{viewer}.png'))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), '斗地主 overflow'
+            page.get_by_role('button', name='网页全屏', exact=True).click()
+            expect(page.locator('.game-fullscreen-dialog')).to_be_visible()
+            check_dd_play(page, owner, viewer)
+            page.keyboard.press('Escape')
+            expect(page.locator('.game-fullscreen-dialog')).not_to_be_visible()
+        for passer in [(owner + 1) % 3, (owner + 2) % 3]:
+            trio[passer].get_by_role('button', name='不出', exact=True).click()
+        expect(trio[owner].locator('.room-toolbar .strategy-turn')).to_have_text('轮到你了')
+        for page in trio:
+            expect(page.locator('.dd-played .playing-card')).to_have_count(0)
+            expect(page.locator('.dd-trick-0 .dd-trick-label')).to_have_text('等待领出')
+            leave(page)
 
     code = create(host, 'gomoku', '气泡验证')
     for width in [320, 390, 768, 1024, 1440]:
@@ -309,7 +347,7 @@ with sync_playwright() as p:
     assert not errors, errors
     for context in contexts: context.close()
     browser.close()
-print('Six multiplayer UIs, cross-game routing, seats, refresh, consent, chat and fullscreen: passed. Leave popover placement, arrow, focus, dismissal, motion and four themes at five widths: passed.')
+print('Six multiplayer UIs, cross-game routing, seats, refresh, consent, chat and fullscreen: passed. Doudizhu play placement for all three seats and viewers, four themes, mobile and fullscreen: passed. Leave popover placement, arrow, focus, dismissal, motion and four themes at five widths: passed.')
 
 import runpy
 runpy.run_path('scripts/check-game-rooms-billiards.py', run_name='__main__')
