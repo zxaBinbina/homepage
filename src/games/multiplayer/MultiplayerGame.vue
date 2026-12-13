@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   Check,
   Copy,
@@ -37,10 +37,14 @@ const operation = ref<'create' | 'join'>('create'),
   chatLog = ref<HTMLElement>(),
   widget = ref<InstanceType<typeof TurnstileWidget>>(),
   leaveConfirm = ref<InstanceType<typeof RoomLeaveConfirm>>()
-const now = ref(Date.now()),
+const now = ref(Date.now())
+let tick: ReturnType<typeof setInterval> | undefined
+// SSR renders UNO's room view too; only a mounted browser needs a live clock.
+onMounted(() => {
   tick = setInterval(() => {
     now.value = Date.now()
   }, 1000)
+})
 const serverOffset = ref(0)
 watch(
   () => room.value?.serverTime,
