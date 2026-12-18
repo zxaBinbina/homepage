@@ -42,6 +42,8 @@
 
 主页、项目目录与 RDP 子站共用完全一致的 `src/components/SiteFooter.vue` 页脚。
 
+共享页脚在版权声明左侧显示当前访客的公网 IP 与归属地，例如 `192.0.2.1 | 来自 中国 Fujian Sanming`。`/api/visitor` 直接读取 Cloudflare 提供的连接地址与国家、省份、城市信息，国家名称使用中文，不调用额外的 IP 查询服务，也不保存访客地址；站内切换复用本次查询结果，刷新页面重新读取。归属地缺失时显示「归属地未知」，请求失败时可重试。本地开发与构建预览显示实际连接地址，不模拟地区。
+
 访问 `https://zxabinbina.cc.cd/project`（规范地址 `/project`）可查看全部已公开项目，支持按名称、简介、仓库原名、所属账号或技术栈搜索。列表与个人主页复用 `src/content.ts` 的项目数据和 `src/components/ProjectCard.vue` 卡片组件，统一图标、透视图片、文字标签与悬停效果；目录展示完整列表，首页通过 `featured` 标记展示六个精选项目。2026-11-26 核对了 [个人仓库](https://github.com/zxaBinbina?tab=repositories) 和 [组织仓库](https://github.com/orgs/Youzai-World-Team/repositories)，补入万象浏览器扩展、万象同步服务和私人网页浏览器后端，共收录 13 个项目（个人 6 个、组织 7 个）。万象卡片使用 [项目官方图标](https://github.com/zxaBinbina/myriad/blob/main/docs/logo.svg)。保留开发分支，排除本站 `homepage` 项目、个人自我介绍与组织 `.github` 等资料仓库。列表为本地维护快照，不在访客打开页面时请求 GitHub；更新时同时维护 `repository`、用途说明和 `projectCatalog.checkedAt`。页面模板位于 `src/ProjectDirectory.vue`，沿用个人主页主题、图标和萌备页脚；从主页导航「项目」或项目区「查看全部项目」进入。主页与目录页共用 `src/components/SiteHeader.vue` 完整导航，包含主题、音乐、GitHub、联系与移动菜单；桌面与移动导航均提供「首页」（`/`）、「项目」（`/project`）、「工具」（`/tool`）、「游戏」（`/game`）、「书架」（`/book`）、「悠哉世界」（`https://mcyzw.top`）和联系入口（保留主页锚点）。发布完整构建产物即可上线。
 
 ## SPTL 任务栏歌词

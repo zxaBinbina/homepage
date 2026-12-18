@@ -2160,8 +2160,11 @@ h1 > span {
 }
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  column-gap: var(--space-lg);
+  row-gap: var(--space-sm);
   padding-block: var(--space-alt-27);
 }
 .footer .brand {
@@ -2858,7 +2861,9 @@ h1 > span {
 }
 .footer-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
   gap: var(--space-lg);
   color: var(--muted);
   font-size: 12px;
@@ -2873,6 +2878,25 @@ h1 > span {
 }
 .footer-info > a:hover {
   color: var(--blue);
+}
+.footer .footer-visitor {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.footer-visitor-ip {
+  font-variant-numeric: tabular-nums;
+}
+.footer-visitor-retry {
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: var(--space-xs);
+  padding: 0 var(--space-xs);
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 760px) {
   .footer-info {

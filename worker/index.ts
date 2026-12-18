@@ -3,6 +3,7 @@ import { RoomDirectory, GameRoom, json } from './rooms'
 import { lyricsResponse } from '../server/lyrics'
 import { sptlReleaseResponse } from '../server/sptlRelease'
 import { handleDailyResponse } from '../server/handleDaily'
+import { visitorResponse } from '../server/visitor'
 import { onRequestGet, onRequestPost } from '../server/gameExperience'
 import { turnstileSiteKey, verifyTurnstile } from './turnstile'
 export { RoomDirectory, GameRoom }
@@ -44,6 +45,13 @@ export default {
         ? handleDailyResponse()
         : json({ error: 'method not allowed' }, 405)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
+    if (url.pathname === '/api/visitor')
+      return visitorResponse(request, {
+        ip: request.headers.get('CF-Connecting-IP'),
+        country: request.cf?.country,
+        region: request.cf?.region,
+        city: request.cf?.city,
+      })
     if (url.pathname === '/api/projects/SPTL/release') return sptlReleaseResponse(request)
     if (url.pathname === '/api/music/lyrics')
       return request.method === 'GET'

@@ -15,6 +15,7 @@ import { officeViewerAssets } from './build/officeViewer'
 import { siteContent } from './site.config'
 import { lyricsResponse } from './server/lyrics'
 import { sptlReleaseResponse } from './server/sptlRelease'
+import { visitorResponse } from './server/visitor'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
 async function lyricsMiddleware(request: IncomingMessage, response: ServerResponse) {
@@ -41,6 +42,16 @@ async function sptlReleaseMiddleware(request: IncomingMessage, response: ServerR
     new Request('http://localhost/api/projects/SPTL/release', {
       method: request.method,
     }),
+  )
+  response.writeHead(result.status, Object.fromEntries(result.headers))
+  response.end(await result.text())
+}
+
+async function visitorMiddleware(request: IncomingMessage, response: ServerResponse) {
+  // Local requests have no Cloudflare geography; use the actual socket address.
+  const result = visitorResponse(
+    new Request('http://localhost/api/visitor', { method: request.method }),
+    { ip: request.socket.remoteAddress?.replace(/^::ffff:/, '') },
   )
   response.writeHead(result.status, Object.fromEntries(result.headers))
   response.end(await result.text())
@@ -90,11 +101,13 @@ export default defineConfig(({ mode, command }) => {
           server.middlewares.use('/api/music/lyrics', lyricsMiddleware)
           server.middlewares.use('/api/games/experience', experienceMiddleware)
           server.middlewares.use('/api/projects/SPTL/release', sptlReleaseMiddleware)
+          server.middlewares.use('/api/visitor', visitorMiddleware)
         },
         configurePreviewServer(server) {
           server.middlewares.use('/api/music/lyrics', lyricsMiddleware)
           server.middlewares.use('/api/games/experience', experienceMiddleware)
           server.middlewares.use('/api/projects/SPTL/release', sptlReleaseMiddleware)
+          server.middlewares.use('/api/visitor', visitorMiddleware)
         },
       },
       pageTemplates(env.SITE_URL, command === 'build'),
