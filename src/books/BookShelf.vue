@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ArrowRight, BookOpen, Grid2X2, List, Search, X } from 'lucide-vue-next'
 import SiteFooter from '../components/SiteFooter.vue'
+import SiteSticker from '../components/SiteSticker.vue'
 import SegmentedControl from '../components/SegmentedControl.vue'
 import BookCover from './BookCover.vue'
 import BookCollectionCover from './BookCollectionCover.vue'
@@ -111,9 +112,12 @@ function reset() {
       <header class="library-heading">
         <div>
           <p class="overline">A SMALL LIBRARY</p>
-          <h1>
-            我的书架<span>{{ shelfEntries.length }} 部 · {{ books.length }} 册</span>
-          </h1>
+          <div class="directory-heading">
+            <h1>
+              我的书架<span>{{ shelfEntries.length }} 部 · {{ books.length }} 册</span>
+            </h1>
+            <SiteSticker mood="read" loading="eager" />
+          </div>
           <p>读过的故事，和你分享。挑一本，慢慢看。</p>
         </div>
         <span class="library-local"><BookOpen :size="16" />你的阅读进度，留在这个浏览器里。</span>

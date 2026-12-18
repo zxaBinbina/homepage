@@ -3,10 +3,16 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { ArrowLeft, ArrowRight, Box, Compass, Home, Mail, RefreshCw } from 'lucide-vue-next'
 import SiteFooter from '../components/SiteFooter.vue'
+import SiteSticker from '../components/SiteSticker.vue'
 import { errorCatalog, type ErrorPageName } from './catalog'
 
 const props = defineProps<{ error: ErrorPageName }>()
 const details = computed(() => errorCatalog[props.error])
+const stickerMood = computed(() => {
+  const code = details.value.code
+  if ([408, 429, 503, 504].includes(code)) return 'waiting'
+  return code >= 500 ? 'trouble' : 'surprised'
+})
 const route = useRoute()
 const page = ref<HTMLElement>()
 const reloading = ref(false)
@@ -64,6 +70,7 @@ function goBack() {
         <div class="error-art" aria-hidden="true">
           <div class="error-art-caption"><Box :size="16" /> 在代码与方块之间</div>
           <span class="error-code">{{ details.code }}</span>
+          <SiteSticker :mood="stickerMood" class="error-sticker" loading="eager" />
           <div class="error-blocks">
             <span v-for="block in 5" :key="block"><i></i></span>
           </div>

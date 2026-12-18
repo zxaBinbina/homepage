@@ -4,6 +4,7 @@ import { ArrowUpRight, Search, X } from 'lucide-vue-next'
 import ProjectCard from './components/ProjectCard.vue'
 import { profile, projects, projectCatalog } from './content'
 import SiteFooter from './components/SiteFooter.vue'
+import SiteSticker from './components/SiteSticker.vue'
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const animations = new Map<Element, Animation>()
@@ -80,7 +81,10 @@ const matches = computed(() => {
   <main id="main" class="directory-main shell">
     <section class="directory-intro directory-entry">
       <p class="overline">PROJECTS / {{ projects.length.toString().padStart(2, '0') }}</p>
-      <h1>做出来，<span>也分享出来。</span></h1>
+      <div class="directory-heading">
+        <h1>做出来，<span>也分享出来。</span></h1>
+        <SiteSticker mood="create" loading="eager" />
+      </div>
       <p>
         从方块世界到日常工具，看看我和悠哉世界团队已公开的项目。<br />在这里了解它们的用途，找到官网、源码与使用入口。
       </p>

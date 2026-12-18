@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { ArrowUpRight, Search, X } from 'lucide-vue-next'
 import SiteFooter from '../components/SiteFooter.vue'
+import SiteSticker from '../components/SiteSticker.vue'
 import SegmentedControl from '../components/SegmentedControl.vue'
 import AppIcon from './freemium/components/AppIcon.vue'
 import { toolCatalog, toolIds } from './catalog'
@@ -70,7 +71,10 @@ function afterEnter(element: Element) {
     <main id="main" class="directory-main shell tools-directory">
       <section class="directory-intro directory-entry">
         <p class="overline">TOOLBOX / {{ toolIds.length }}</p>
-        <h1>小工具，<span class="tools-accent">让事情简单一点。</span></h1>
+        <div class="directory-heading">
+          <h1>小工具，<span class="tools-accent">让事情简单一点。</span></h1>
+          <SiteSticker mood="create" loading="eager" />
+        </div>
         <p>从整理代码到转换文件，把重复的小事交给顺手的工具。<br />不用安装，打开就能用。</p>
       </section>
       <div class="directory-toolbar">

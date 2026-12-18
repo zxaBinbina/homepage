@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowUpRight } from 'lucide-vue-next'
 import SiteFooter from '../components/SiteFooter.vue'
+import SiteSticker from '../components/SiteSticker.vue'
 import SegmentedControl from '../components/SegmentedControl.vue'
 import { pages } from '../pages'
 import { gameCatalog, gameCategories, gameIds, type GameCategory } from './catalog'
@@ -91,7 +92,10 @@ watch(visibleGames, async (next, previous, onCleanup) => {
     <main id="main" class="directory-main shell games-directory">
       <section class="directory-intro directory-entry">
         <p class="overline">PLAYGROUND / {{ String(gameIds.length).padStart(2, '0') }}</p>
-        <h1>不赶时间，<span class="games-accent">来玩一会儿。</span></h1>
+        <div class="directory-heading">
+          <h1>不赶时间，<span class="games-accent">来玩一会儿。</span></h1>
+          <SiteSticker mood="play" loading="eager" />
+        </div>
         <p>给自己留一点放空的时间。<br />从经典棋盘到开源独立游戏，打开就能玩。</p>
       </section>
       <div class="games-directory-meta">

@@ -17,6 +17,7 @@ import {
 import { profile, featuredProjects, partners, aiAssistants } from './content'
 import ProjectCard from './components/ProjectCard.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import SiteSticker from './components/SiteSticker.vue'
 
 const asset = (name: string) => `/images/${name}`
 const copied = ref(false)
@@ -71,7 +72,10 @@ onBeforeUnmount(() => {
           <span aria-hidden="true">HELLO, WORLD. I'M Z X A B I N B I N A</span>
           <span class="sr-only">HELLO, WORLD. I'M ZXABINBINA</span>
         </div>
-        <h1>在代码与方块之间，<br /><span>创造一点不一样。</span></h1>
+        <div class="hero-title">
+          <h1>在代码与方块之间，<br /><span>创造一点不一样。</span></h1>
+          <SiteSticker mood="welcome" class="hero-sticker" loading="eager" />
+        </div>
         <p class="hero-description">
           你好，我是 <strong>a彬彬a</strong>。一名开发者，也是方块世界的构筑者。<br
             class="desktop-break"
@@ -178,9 +182,12 @@ onBeforeUnmount(() => {
           <span>02 / SELECTED PROJECTS</span><span class="line"></span>
         </div>
         <div class="section-heading reveal">
-          <div>
-            <h2>想法，正在发生。</h2>
-            <p>一些我参与开发的项目，从方块世界延伸到日常生活。</p>
+          <div class="sticker-heading">
+            <div>
+              <h2>想法，正在发生。</h2>
+              <p>一些我参与开发的项目，从方块世界延伸到日常生活。</p>
+            </div>
+            <SiteSticker mood="create" />
           </div>
           <a class="text-link" href="/project">查看全部项目 <ArrowUpRight :size="16" /></a>
         </div>
@@ -364,6 +371,7 @@ onBeforeUnmount(() => {
 
     <section id="contact" class="contact-section">
       <div class="shell reveal">
+        <SiteSticker mood="love" class="contact-sticker" />
         <span class="overline">LET'S MAKE SOMETHING GOOD.</span>
         <h2>有趣的想法，<br />从一句「你好」开始。</h2>
         <p>聊聊项目、交换想法，或只是打个招呼。<br />很期待听到你的声音。</p>
