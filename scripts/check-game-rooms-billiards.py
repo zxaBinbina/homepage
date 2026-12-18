@@ -145,9 +145,14 @@ with sync_playwright() as p:
     for width, height in [(320, 568), (390, 844), (768, 1000), (1440, 1000), (844, 390)]:
         host.set_viewport_size({'width': width, 'height': height})
         host.get_by_role('button', name='网页全屏', exact=True).click()
+        assert host.locator('.game-fit-content').evaluate('el => getComputedStyle(el).transform') == 'none', 'Room controls must not shrink with the table'
         for selector in ['.billiard-canvas', '.billiard-controls', '.game-restart-actions']:
+            # The responsive room keeps controls at native size; game content
+            # may scroll on short screens instead of shrinking the entire UI.
+            host.locator(selector).scroll_into_view_if_needed()
             box = host.locator(selector).bounding_box()
             assert box['x'] >= -1 and box['y'] >= -1 and box['x'] + box['width'] <= width + 1 and box['y'] + box['height'] <= height + 1, (selector, box, width, height)
+        assert host.locator('.billiard-fire').bounding_box()['height'] >= 43
         host.get_by_role('button', name='退出全屏', exact=True).click()
         expect(host.locator('.game-fullscreen-dialog')).not_to_be_visible()
     host.set_viewport_size({'width': 1440, 'height': 1000})

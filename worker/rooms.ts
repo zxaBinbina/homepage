@@ -48,8 +48,15 @@ type StoredRoom = {
   deadline: number | null
   pausedRemaining: number | null
   notice: string
+  events: RoomSnapshot['events']
 }
-type Attachment = { playerId: string | null; openedAt: number; lastMessage: number; burst: number }
+type Attachment = {
+  playerId: string | null
+  openedAt: number
+  lastMessage: number
+  burst: number
+  burstStarted?: number
+}
 const defaults: RoomSettings = { turnSeconds: 0, undo: 'ask', junqi: 'open' }
 const token = () => crypto.randomUUID() + crypto.randomUUID()
 export function validName(value: unknown) {
@@ -152,6 +159,7 @@ export class GameRoom extends DurableObject<Env> {
         ? (JSON.parse(stored.payload) as StoredRoom)
         : ((await ctx.storage.get<StoredRoom>('room')) ?? null)
       if (!this.room) return
+      this.room.events ??= []
       let changed = false
       const live = new Set(
         ctx.getWebSockets().map((ws) => (ws.deserializeAttachment() as Attachment)?.playerId),
@@ -273,6 +281,7 @@ export class GameRoom extends DurableObject<Env> {
       deadline: room.deadline,
       pauseUntil: this.pauseUntil(),
       notice: room.notice,
+      events: room.events,
     }
   }
   private send(ws: WebSocket, payload: unknown) {
@@ -302,6 +311,18 @@ export class GameRoom extends DurableObject<Env> {
       await this.schedule()
     }
   }
+  private notify(text: string, tone: RoomSnapshot['events'][number]['tone'] = 'info') {
+    const room = this.room!
+    room.notice = text
+    room.events.push({ id: crypto.randomUUID(), at: Date.now(), text, tone })
+    room.events = room.events.slice(-30)
+  }
+  private cancelProposal(reason: string) {
+    const proposal = this.room!.proposal
+    if (!proposal) return
+    this.room!.proposal = null
+    this.notify((proposal.type === 'undo' ? '悔棋' : '重开') + '申请已' + reason + '。', 'warning')
+  }
   private async schedule() {
     if (!this.room) return
     const room = this.room,
@@ -327,10 +348,7 @@ export class GameRoom extends DurableObject<Env> {
         if (needsBot) times.push(Date.now() + (this.env.LOCAL_TEST_TIMERS === 'true' ? 30 : 650))
       } else {
         const player = room.players.find((p) => p.seat === gameTurn(room.game!))
-        if (
-          (player?.bot || player?.auto || player?.left) &&
-          !billiardPlaybackActive(room.game)
-        )
+        if ((player?.bot || player?.auto || player?.left) && !billiardPlaybackActive(room.game))
           times.push(Date.now() + (this.env.LOCAL_TEST_TIMERS === 'true' ? 30 : 650))
       }
     }
@@ -357,7 +375,8 @@ export class GameRoom extends DurableObject<Env> {
         room.deadline = null
       } else {
         const remaining =
-          room.pausedRemaining ?? Math.max(0, Math.min(raceSeconds * 1000, state.endsAt - Date.now()))
+          room.pausedRemaining ??
+          Math.max(0, Math.min(raceSeconds * 1000, state.endsAt - Date.now()))
         state.endsAt = Date.now() + remaining
         room.deadline = state.endsAt
         room.pausedRemaining = null
@@ -385,7 +404,8 @@ export class GameRoom extends DurableObject<Env> {
       !billiardPlaybackActive(this.room!.game)
     ) {
       this.room!.phase = 'finished'
-      this.room!.proposal = null
+      this.cancelProposal('因对局结束撤销')
+      this.notify(this.room!.game!.result!.message, 'success')
       this.room!.players.forEach((p) => {
         p.ready = p.bot
         if (
@@ -448,6 +468,7 @@ export class GameRoom extends DurableObject<Env> {
           game: null,
           gamePlayers: [],
           chat: [],
+          events: [],
           proposal: null,
           deadline: null,
           pausedRemaining: null,
@@ -470,8 +491,7 @@ export class GameRoom extends DurableObject<Env> {
           const name = validName(body.name)
           if (this.humans().some((p) => p.name === name))
             return json({ error: '房间内已有这个昵称，请换一个。' }, 409)
-          const capacity =
-            this.room.kind === 'doudizhu' ? 3 : this.room.kind === 'uno' ? 4 : 2
+          const capacity = this.room.kind === 'doudizhu' ? 3 : this.room.kind === 'uno' ? 4 : 2
           const seat = Array.from({ length: capacity }, (_, s) => s).find(
             (s) => !this.room!.players.some((p) => p.seat === s && !p.left && !p.bot),
           )
@@ -482,10 +502,11 @@ export class GameRoom extends DurableObject<Env> {
             this.room.gamePlayers = []
             this.room.phase = 'lobby'
             this.room.proposal = null
-            this.room.notice = '有新朋友加入，请准备开始下一局。'
+            this.notify('有新朋友加入，请准备开始下一局。')
           }
           this.room.players = this.room.players.filter((p) => p.seat !== seat)
           this.room.players.push(player)
+          this.notify(player.name + '加入了房间，请准备开局。')
           this.room.players.forEach((p) => {
             p.ready = p.bot
           })
@@ -517,15 +538,23 @@ export class GameRoom extends DurableObject<Env> {
         ws.close(1000, 'room closed')
         return
       }
+      let commandId: string | undefined
       try {
         if (typeof message !== 'string' || message.length > 4096)
           throw new Error('消息过长或格式不正确。')
         const a = ws.deserializeAttachment() as Attachment,
           now = Date.now()
-        a.burst = now - a.lastMessage < 1000 ? a.burst + 1 : 1
+        a.burstStarted ??= now
+        if (now - a.burstStarted >= 1000) {
+          a.burstStarted = now
+          a.burst = 0
+        }
+        a.burst++
         a.lastMessage = now
         if (a.burst > 20) throw new Error('操作太快，请稍后再试。')
         const command = JSON.parse(message) as RoomCommand & { token?: string }
+        if (typeof command?.commandId === 'string' && command.commandId.length <= 64)
+          commandId = command.commandId
         if (!a.playerId) {
           const player = this.humans().find((p) => p.token === command.token)
           if (!player) {
@@ -551,6 +580,7 @@ export class GameRoom extends DurableObject<Env> {
           player.connected = true
           player.disconnectedAt = null
           player.auto = false
+          this.notify(player.name + '已连接房间。')
           this.transferHost()
           this.room.revision++
           this.adjustClock()
@@ -561,10 +591,12 @@ export class GameRoom extends DurableObject<Env> {
         const player = this.humans().find((p) => p.id === a.playerId)
         if (!player) throw new Error('你已离开房间。')
         await this.command(player, command)
+        if (commandId) this.send(ws, { type: 'ack', commandId })
       } catch (error) {
         this.send(ws, {
           type: 'error',
           message: error instanceof Error ? error.message : '操作未能完成，请重试。',
+          commandId,
         })
         if (this.room) this.broadcast()
       }
@@ -578,7 +610,8 @@ export class GameRoom extends DurableObject<Env> {
       return
     }
     if (command.type === 'leave') {
-      room.proposal = null
+      this.cancelProposal('因玩家离开撤销')
+      this.notify(player.name + '离开了房间。', 'warning')
       player.left = true
       player.token = ''
       player.connected = false
@@ -587,11 +620,11 @@ export class GameRoom extends DurableObject<Env> {
         if (room.kind === 'twenty48') {
           // A race keeps running on a bot seat; scores still decide the round.
           player.auto = true
-          room.notice = player.name + '已离开，电脑接管席位继续竞速。'
+          this.notify(player.name + '已离开，电脑接管席位继续竞速。', 'warning')
         } else if (room.kind === 'uno') {
           // The bot keeps playing the leaver's hand until someone empties it.
           player.auto = true
-          room.notice = player.name + '已离开，电脑代为出牌。'
+          this.notify(player.name + '已离开，电脑代为出牌。', 'warning')
         } else {
           resignOnlineGame(room.game, player.seat)
           player.auto = room.kind === 'doudizhu'
@@ -625,21 +658,21 @@ export class GameRoom extends DurableObject<Env> {
     if (command.revision !== room.revision) {
       // A race lets both seats move concurrently; stale revisions are safe
       // because every command is applied serially and validated per seat.
-      const racing =
-        room.kind === 'twenty48' && command.type === 'move' && room.phase === 'playing'
+      const racing = room.kind === 'twenty48' && command.type === 'move' && room.phase === 'playing'
       if (!racing) throw new Error('局面刚刚更新，请再试一次。')
     }
     if (room.game && billiardPlaybackActive(room.game))
       throw new Error('球还在滚动，请等这一杆结束。')
     if (command.type === 'ready') {
-      room.proposal = null
       if (room.phase === 'playing') throw new Error('本局正在进行。')
+      this.cancelProposal('因准备状态改变撤销')
       player.ready = command.ready === true
     } else if (command.type === 'settings') {
       if (room.hostId !== player.id || room.phase === 'playing')
         throw new Error('只有房主可在开局前修改设置。')
       room.settings = validSettings(command.settings)
-      room.proposal = null
+      this.cancelProposal('因房间设置改变撤销')
+      this.notify('房主修改了房间设置，请重新准备。')
       room.players.forEach((p) => {
         p.ready = p.bot
       })
@@ -651,9 +684,7 @@ export class GameRoom extends DurableObject<Env> {
       if (
         humans.some((p) => !p.connected || !p.ready) ||
         (room.kind !== 'doudizhu' &&
-          (room.kind === 'uno'
-            ? (humans.length < 2 || humans.length > 4)
-            : humans.length !== 2))
+          (room.kind === 'uno' ? humans.length < 2 || humans.length > 4 : humans.length !== 2))
       )
         throw new Error(
           room.kind === 'uno' ? '请等 2～4 位真人加入并准备。' : '请等所有真人加入并准备。',
@@ -685,7 +716,10 @@ export class GameRoom extends DurableObject<Env> {
       )
       room.phase = 'playing'
       room.proposal = null
-      room.notice = room.kind === 'junqi' ? '双方布阵确认后开始对局。' : '开局啦，祝你们玩得开心。'
+      this.notify(
+        room.kind === 'junqi' ? '双方布阵确认后开始对局。' : '开局啦，祝你们玩得开心。',
+        'success',
+      )
       this.adjustClock(true)
     } else if (command.type === 'undo' || command.type === 'restart') {
       if (!room.game || (command.type === 'restart' && room.phase !== 'playing'))
@@ -698,6 +732,7 @@ export class GameRoom extends DurableObject<Env> {
         throw new Error('当前不能悔棋。')
       if (command.type === 'undo' && room.settings.undo === 'enabled') {
         undoOnlineGame(room.game, player.seat)
+        this.notify(player.name + '撤回了最近一轮操作。')
         room.phase = 'playing'
         this.adjustClock(true)
       } else {
@@ -708,6 +743,12 @@ export class GameRoom extends DurableObject<Env> {
           accepted: [player.id],
           expiresAt: Date.now() + 60000,
         }
+        this.notify(
+          player.name +
+            '申请' +
+            (command.type === 'undo' ? '悔棋' : '重开') +
+            '，请在 60 秒内答复。',
+        )
         this.resolveProposal()
       }
     } else if (command.type === 'answer') {
@@ -719,7 +760,7 @@ export class GameRoom extends DurableObject<Env> {
         throw new Error('这份申请已结束或已经答复。')
       if (!command.accept) {
         room.proposal = null
-        room.notice = '申请未通过，继续当前对局。'
+        this.notify(player.name + '拒绝了申请，继续当前对局。', 'warning')
       } else {
         room.proposal.accepted.push(player.id)
         this.resolveProposal()
@@ -729,7 +770,7 @@ export class GameRoom extends DurableObject<Env> {
       if (this.pauseUntil()) throw new Error('有玩家掉线，正在等待重连。')
       const previousPly = room.game.ply
       actOnlineGame(room.game, room.settings, player.seat, command)
-      room.proposal = null
+      this.cancelProposal('因继续操作撤销')
       room.notice = ''
       this.finishIfNeeded()
       this.adjustClock(room.kind !== 'billiards' || room.game.ply !== previousPly)
@@ -748,14 +789,14 @@ export class GameRoom extends DurableObject<Env> {
       room.players.forEach((p) => {
         p.ready = p.bot
       })
-      room.notice = '大家已同意重开，请重新准备。'
+      this.notify('大家已同意重开，请重新准备。', 'success')
       this.adjustClock()
     } else {
       const requester = room.players.find((p) => p.id === proposal.requester)!
       undoOnlineGame(room.game!, requester.seat)
       room.phase = 'playing'
       room.proposal = null
-      room.notice = '悔棋申请已通过。'
+      this.notify('悔棋申请已通过。', 'success')
       this.adjustClock(true)
     }
   }
@@ -787,6 +828,7 @@ export class GameRoom extends DurableObject<Env> {
       lost.connected = false
       lost.disconnectedAt = Date.now()
       lost.ready = false
+      this.notify(lost.name + '暂时离线，保留 3 分钟重连时间。', 'warning')
       this.room.revision++
       this.settleBilliardPlayback()
       this.adjustClock()
@@ -823,15 +865,17 @@ export class GameRoom extends DurableObject<Env> {
           if (room.kind === 'twenty48') {
             // The race continues with a bot so the absent player's total
             // keeps accruing until the clock runs out.
-            room.notice = p.name + '暂未回来，电脑接管席位继续竞速。'
+            this.notify(p.name + '暂未回来，电脑接管席位继续竞速。', 'warning')
           } else if (room.kind === 'uno') {
-            room.notice = p.name + '暂未回来，电脑代为出牌。'
+            this.notify(p.name + '暂未回来，电脑代为出牌。', 'warning')
           } else {
             resignOnlineGame(room.game, p.seat)
-            room.notice =
+            this.notify(
               room.kind === 'doudizhu'
                 ? p.name + '暂未回来，电脑接管席位。'
-                : '有玩家未能及时重连，本局结束。'
+                : '有玩家未能及时重连，本局结束。',
+              'warning',
+            )
           }
         } else {
           p.left = true
@@ -845,7 +889,7 @@ export class GameRoom extends DurableObject<Env> {
       this.adjustClock()
       if (room.proposal && room.proposal.expiresAt <= now) {
         room.proposal = null
-        room.notice = '申请已过期，继续当前对局。'
+        this.notify('申请已过期，继续当前对局。', 'warning')
       }
       if (
         room.game &&
@@ -875,7 +919,7 @@ export class GameRoom extends DurableObject<Env> {
                 )
                 this.adjustClock()
               } catch {
-                room.notice = '电脑暂时未能完成操作，稍后会重试。'
+                this.notify('电脑暂时未能完成操作，稍后会重试。', 'warning')
                 room.deadline = Date.now() + 1500
               }
             }
@@ -890,14 +934,20 @@ export class GameRoom extends DurableObject<Env> {
             (room.deadline !== null && room.deadline <= now)
           ) {
             try {
-              actOnlineGame(room.game, room.settings, seat, automaticAction(room.game, room.settings))
-              room.proposal = null
-              room.notice =
-                player?.bot || player?.auto ? '' : player!.name + '本步超时，电脑已代操作一步。'
+              actOnlineGame(
+                room.game,
+                room.settings,
+                seat,
+                automaticAction(room.game, room.settings),
+              )
+              this.cancelProposal('因本步超时或电脑操作撤销')
+              if (!player?.bot && !player?.auto)
+                this.notify(player!.name + '本步超时，电脑已代操作一步。', 'warning')
+              else room.notice = ''
               this.finishIfNeeded()
               this.adjustClock(true)
             } catch {
-              room.notice = '电脑暂时未能完成操作，稍后会重试。'
+              this.notify('电脑暂时未能完成操作，稍后会重试。', 'warning')
               room.deadline = Date.now() + 1500
             }
           }

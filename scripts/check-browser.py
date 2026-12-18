@@ -58,8 +58,8 @@ with sync_playwright() as p:
         page.locator('#' + section).scroll_into_view_if_needed()
         page.wait_for_timeout(300)
     page.wait_for_timeout(700)
-    assert '萌ICP备20264016号' in page.locator('a[href="https://icp.gov.moe/?keyword=20264016"]').inner_text()
-    assert page.locator('a[href="https://icp.gov.moe/?keyword=20264016"]').get_attribute('target') == '_blank'
+    assert '萌ICP备20264016号' in page.locator('a[href="https://icp.gov.moe/20264016.html"]').inner_text()
+    assert page.locator('a[href="https://icp.gov.moe/20264016.html"]').get_attribute('target') == '_blank'
     broken = page.locator('img').evaluate_all('(els) => els.filter(e => !e.complete || !e.naturalWidth).map(e => e.src)')
     assert not broken, broken
     page.locator('.address-button').click()

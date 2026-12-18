@@ -35,6 +35,7 @@
   --gaze-accent: #b6bbeb;
   --status-success: #75c7ac;
   --status-danger: #ef999f;
+  --status-warning: #e1b774;
   --border: rgba(218, 226, 237, 0.11);
   --glass: rgba(29, 31, 46, 0.76);
   --section: #11121d;
@@ -177,6 +178,7 @@
   --gaze-accent: #6a72c9;
   --status-success: #24765c;
   --status-danger: #b33d4b;
+  --status-warning: #886021;
   --panel: #fff;
   --panel-hover: #eaf0f8;
   --text: #141521;
@@ -3005,6 +3007,10 @@ h1 > span {
   padding-left: var(--space-lg);
   transition: color 0.2s;
 }
+.footer-info > .footer-copyright {
+  border-left: 1px solid var(--border);
+  padding-left: var(--space-lg);
+}
 .footer-info > a:hover {
   color: var(--blue);
 }
@@ -3040,6 +3046,7 @@ h1 > span {
     width: auto;
     order: 0;
   }
+  .footer-info > .footer-copyright,
   .footer-info > a {
     padding-left: var(--space-sm);
   }
@@ -7383,6 +7390,15 @@ h1 > span {
   width: clamp(var(--game-fit-min), calc(100vw - 16px), var(--game-fit-max));
   transform: translate(-50%, -50%) scale(var(--game-fit-scale, 1));
 }
+.is-fullscreen:has(.room-layout) .game-fit-content {
+  position: static;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+.is-fullscreen:has(.room-layout) .game-play-content {
+  overflow: auto;
+}
 .is-fullscreen .game-guide {
   display: none;
 }
@@ -7527,6 +7543,115 @@ h1 > span {
 .is-fullscreen .game-mode-control {
   display: none;
 }
+.room-layout.has-game {
+  max-width: 1100px;
+}
+.room-dock {
+  position: sticky;
+  top: 110px;
+  z-index: 5;
+  padding-block: var(--space-xs);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.room-toolbar {
+  gap: var(--space-sm);
+  margin-bottom: 0;
+}
+.room-toolbar .game-stats {
+  flex: 1;
+  gap: var(--space-md);
+  min-width: 0;
+  align-items: center;
+}
+.room-dock .room-toolbar .strategy-turn {
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+.room-dock .room-toolbar {
+  margin-bottom: 0;
+}
+.room-turn.is-mine .strategy-turn {
+  color: var(--blue);
+}
+.room-clock strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+.room-clock[data-tone='warning'] strong {
+  color: var(--status-warning);
+}
+.room-clock[data-tone='danger'] strong {
+  color: var(--status-danger);
+}
+.room-layout .game-button {
+  font-size: 14px;
+}
+.room-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-areas: 'play sidebar';
+  gap: var(--space-lg);
+  align-items: start;
+}
+.room-play-area {
+  grid-area: play;
+  min-width: 0;
+}
+.room-play-area:empty {
+  display: none;
+}
+.room-sidebar {
+  grid-area: sidebar;
+  min-width: 0;
+}
+.room-layout:not(.has-game) .room-content {
+  display: block;
+}
+.room-layout.has-game .room-seats {
+  grid-template-columns: minmax(0, 1fr);
+}
+.room-start-hint {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.is-fullscreen .room-layout {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+}
+.is-fullscreen .room-surface {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.is-fullscreen .room-dock {
+  position: relative;
+  top: auto;
+  flex-shrink: 0;
+  padding-top: 0;
+}
+.is-fullscreen .room-content {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.is-fullscreen .room-play-area,
+.is-fullscreen .room-sidebar {
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+}
 .room-entry-heading {
   display: flex;
   align-items: center;
@@ -7641,9 +7766,86 @@ h1 > span {
   border-radius: var(--radius-md);
   color: var(--text);
   background: var(--bg);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   overflow-wrap: anywhere;
+}
+.room-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block: var(--space-xs) 0;
+  border-inline-start: 4px solid var(--blue);
+  background: color-mix(in srgb, var(--blue) 6%, var(--panel));
+}
+.room-banner p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.room-banner > svg {
+  flex-shrink: 0;
+}
+.room-banner[data-tone='warning'] {
+  border-inline-start-color: var(--status-warning);
+  background: color-mix(in srgb, var(--status-warning) 8%, var(--panel));
+}
+.room-banner[data-tone='danger'],
+.room-entry-error {
+  border-inline-start: 4px solid var(--status-danger);
+  background: color-mix(in srgb, var(--status-danger) 8%, var(--panel));
+}
+.room-banner[data-tone='success'] {
+  border-inline-start-color: var(--status-success);
+}
+.room-banner .room-banner-dismiss {
+  padding: var(--space-xs);
+}
+.room-chat-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+}
+.room-chat-preview > svg,
+.room-chat-preview small {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.room-chat-preview strong {
+  max-width: 100px;
+}
+.room-chat-preview span {
+  flex: 1;
+  min-width: 0;
+}
+.room-chat-preview strong,
+.room-chat-preview span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.room-unread {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  min-height: 22px;
+  padding-inline: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--primary-action);
+  color: var(--primary-action-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .room-feedback .game-button {
   margin-left: var(--space-xs);
@@ -7652,25 +7854,19 @@ h1 > span {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: 0;
+  padding-inline: var(--space-xs);
   min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--blue);
   font: inherit;
-  font-size: 30px;
+  font-size: 18px;
   font-weight: 650;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   font-variant-numeric: tabular-nums;
 }
 .room-number svg {
   flex-shrink: 0;
-}
-.room-toolbar .strategy-turn {
-  font-size: 16px;
-  line-height: 1.5;
-  max-width: 260px;
-  overflow-wrap: anywhere;
 }
 .room-seats {
   display: grid;
@@ -7753,13 +7949,34 @@ h1 > span {
   margin: var(--space-lg) 0;
 }
 .room-proposal {
-  margin-block: var(--space-md);
-  padding: var(--space-md);
+  margin-block: var(--space-xs) 0;
+  padding: var(--space-sm);
   border: 1px solid var(--blue);
   border-radius: var(--radius-md);
   background: var(--bg);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.room-proposal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-md);
+}
+.room-proposal-heading p {
+  flex: 1;
+  min-width: 160px;
+  overflow-wrap: anywhere;
+}
+.room-proposal-clock {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.room-proposal-hint {
+  flex: 1 1 150px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .room-proposal p {
   margin: 0 0 var(--space-sm);
@@ -7870,6 +8087,10 @@ h1 > span {
 .room-chat-content {
   padding-top: var(--space-md);
 }
+.room-chat-content h3 {
+  margin: 0 0 var(--space-sm);
+  font-size: 14px;
+}
 .room-chat-log {
   max-height: 220px;
   overflow-y: auto;
@@ -7882,7 +8103,7 @@ h1 > span {
   display: grid;
   grid-template-columns: minmax(50px, 90px) minmax(0, 1fr);
   gap: var(--space-sm);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -7900,7 +8121,36 @@ h1 > span {
 }
 .room-chat-form input {
   flex: 1;
-  font-size: 12px;
+  font-size: 16px;
+}
+.room-chat-latest {
+  margin-top: var(--space-xs);
+}
+.room-events {
+  margin-top: var(--space-md);
+}
+.room-event-log {
+  list-style: none;
+  padding: 0;
+  max-height: 260px;
+  overflow: auto;
+}
+.room-event-log li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.room-event-log time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.room-event-log [data-tone='warning'] span {
+  color: var(--status-warning);
 }
 .room-hand {
   padding-top: var(--space-lg);
@@ -7913,6 +8163,21 @@ h1 > span {
   pointer-events: none;
 }
 @media (max-width: 760px) {
+  .room-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'play' 'sidebar';
+  }
+  .room-toolbar .game-actions {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: var(--space-2xs);
+  }
+  .room-toolbar .game-actions > * {
+    flex-shrink: 0;
+  }
   .room-entry-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -7946,11 +8211,22 @@ h1 > span {
   .room-toolbar {
     gap: var(--space-md);
   }
-  .room-number {
-    font-size: 26px;
-  }
   .room-toolbar .game-actions {
     width: 100%;
+  }
+}
+@media (min-width: 640px) and (orientation: landscape) {
+  .is-fullscreen .room-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-areas: 'play sidebar';
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .is-fullscreen .room-play-area .strategy-board {
+    max-width: min(100%, max(180px, calc(100dvh - var(--room-dock-height, 120px) - 110px)));
+  }
+  .is-fullscreen .room-play-area .xiangqi-board {
+    max-width: min(100%, max(180px, calc((100dvh - var(--room-dock-height, 120px) - 110px) * 0.9)));
   }
 }
 /* Three seats, one shared table. Colors follow the site's palette and theme tokens. */
@@ -9900,6 +10176,13 @@ h1 > span {
 .billiard-canvas[aria-busy='true'] {
   cursor: wait;
 }
+.is-fullscreen .billiard-online .billiard-stage {
+  width: min(
+    100%,
+    max(180px, calc((100dvh - var(--room-dock-height, 120px) - 80px) * 1272 / 675.1875))
+  );
+  margin-inline: auto;
+}
 .billiard-targets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -9985,6 +10268,12 @@ h1 > span {
   text-wrap: pretty;
 }
 @media (max-width: 600px) {
+  .is-fullscreen .billiard-online .billiard-stage {
+    width: min(
+      100%,
+      max(100px, calc((100dvh - var(--room-dock-height, 120px) - 80px) * 675.1875 / 1272))
+    );
+  }
   .billiard-canvas {
     aspect-ratio: 675.1875 / 1272;
   }

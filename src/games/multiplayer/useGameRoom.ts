@@ -17,7 +17,7 @@ export function useGameRoom(kind: OnlineKind) {
   const router = useRouter()
   const room = ref<RoomSnapshot | null>(null),
     error = ref(''),
-    status = ref<'idle' | 'connecting' | 'online' | 'retrying'>('idle'),
+    status = ref<'idle' | 'connecting' | 'online' | 'retrying' | 'replaced'>('idle'),
     pending = ref(false)
   const session = ref<RoomSession | null>(savedRoom()?.kind === kind ? savedRoom() : null)
   const self = computed(() => room.value?.players.find((p) => p.id === room.value?.selfId))
@@ -29,7 +29,14 @@ export function useGameRoom(kind: OnlineKind) {
     leaving = false,
     disposed = false,
     failures = 0,
-    controller: AbortController | undefined
+    controller: AbortController | undefined,
+    awaiting: string | undefined,
+    sequence = 0
+  function acknowledged() {
+    awaiting = undefined
+    pending.value = false
+    if (watch) clearTimeout(watch)
+  }
   function remember(value: RoomSession | null) {
     session.value = value
     try {
@@ -52,6 +59,7 @@ export function useGameRoom(kind: OnlineKind) {
     socket = undefined
     status.value = 'idle'
     pending.value = false
+    awaiting = undefined
   }
   function connect() {
     if (!session.value || disposed || leaving) return
@@ -77,19 +85,22 @@ export function useGameRoom(kind: OnlineKind) {
           room?: RoomSnapshot
           message?: string
           fatal?: boolean
+          commandId?: string
         }
         if (message.type === 'state' && message.room) {
           room.value = message.room
           status.value = 'online'
-          pending.value = false
           failures = 0
-          if (watch) clearTimeout(watch)
+          if (!awaiting) acknowledged()
+        } else if (message.type === 'ack') {
+          if (message.commandId === awaiting) acknowledged()
         } else if (message.type === 'replaced') {
           close()
+          status.value = 'replaced'
           error.value = message.message ?? '席位已在其他标签页打开。'
         } else if (message.type === 'error') {
           error.value = message.message ?? '操作未能完成。'
-          pending.value = false
+          if (!awaiting || message.commandId === awaiting) acknowledged()
           if (message.fatal) {
             remember(null)
             room.value = null
@@ -107,7 +118,7 @@ export function useGameRoom(kind: OnlineKind) {
     }
     ws.onclose = () => {
       if (generation !== current || disposed || leaving || !session.value) return
-      pending.value = false
+      acknowledged()
       status.value = 'retrying'
       failures++
       if (failures > 8) {
@@ -167,15 +178,19 @@ export function useGameRoom(kind: OnlineKind) {
     const racing = kind === 'twenty48' && value.type === 'move'
     if (pending.value && !racing && value.type !== 'chat' && value.type !== 'leave') return false
     error.value = ''
-    socket.send(JSON.stringify({ ...value, revision: room.value.revision }))
-    if (value.type !== 'chat' && value.type !== 'sync' && !racing) {
+    const blocking = value.type !== 'chat' && value.type !== 'sync' && !racing
+    const commandId = blocking ? `${generation}:${++sequence}` : undefined
+    if (blocking) {
+      awaiting = commandId
       pending.value = true
       if (watch) clearTimeout(watch)
       watch = setTimeout(() => {
-        pending.value = false
+        acknowledged()
+        error.value = '操作确认较慢，正在同步最新局面。请查看棋盘后再操作。'
         if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'sync' }))
       }, 5000)
     }
+    socket.send(JSON.stringify({ ...value, commandId, revision: room.value.revision }))
     return true
   }
   function leave() {

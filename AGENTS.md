@@ -123,7 +123,7 @@ PDF 转 Word、Excel、PowerPoint 与 Markdown 位于 `src/tools/pdfconvert/`，
 
 游戏目录为 `/game`，游戏地址为 `/games/*`。名称与说明维护在 `src/games/catalog.ts`，游戏组件及纯规则逻辑位于 `src/games/`，样式在 `src/style.css`。
 
-单机游戏状态仅在页面内保留。七款联机游戏在 `src/games/multiplayer/` 维护适配和界面，房间服务位于 `worker/`，规则与部署见 [docs/game-rooms.md](docs/game-rooms.md)。联机变更运行 `npm run check:rooms` 和 `python3 scripts/check-game-rooms-browser.py`，保留服务端合法性与轮次校验、私有信息隔离、Turnstile、重连、同意流程和房间清理。通用外壳由 `src/games/GamePage.vue` 提供教程、结算与网页全屏；`GameGuide.vue`、`GameFullscreenButton.vue`、`GameResult.vue` 供各游戏复用；`useGameMotion.ts` 统一处理动画完成、取消及减少动态效果，`useSolitaireDrag.ts` 管理指针手势，`useGameFit.ts` 计算全屏缩放，`SolitaireCelebration.vue` 管理庆祝绘制与清理。
+单机游戏状态仅在页面内保留。九款联机游戏在 `src/games/multiplayer/` 维护适配和界面，房间服务位于 `worker/`，规则与部署见 [docs/game-rooms.md](docs/game-rooms.md)。联机变更运行 `npm run check:rooms`、`python3 scripts/check-game-rooms-browser.py` 和 `python3 scripts/check-game-rooms-feedback.py`，保留服务端合法性与轮次校验、私有信息隔离、Turnstile、重连、同意流程和房间清理。通用外壳由 `src/games/GamePage.vue` 提供教程、结算与网页全屏；`GameGuide.vue`、`GameFullscreenButton.vue`、`GameResult.vue` 供各游戏复用；`useGameMotion.ts` 统一处理动画完成、取消及减少动态效果，`useSolitaireDrag.ts` 管理指针手势，`useGameFit.ts` 计算全屏缩放，`SolitaireCelebration.vue` 管理庆祝绘制与清理。
 
 各游戏的组件与纯规则逻辑成对维护，新增游戏时沿用同样的拆分：
 

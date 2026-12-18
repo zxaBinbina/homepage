@@ -9,9 +9,14 @@ export function useComputer<T, State = number[]>(
 ) {
   const thinking = ref(false),
     error = ref('')
-  let worker: Worker | undefined, watchdog: ReturnType<typeof setTimeout> | undefined
+  let worker: Worker | undefined,
+    watchdog: ReturnType<typeof setTimeout> | undefined,
+    experienceRequest: AbortController | undefined
   function cancel() {
     if (watchdog) clearTimeout(watchdog)
+    watchdog = undefined
+    experienceRequest?.abort()
+    experienceRequest = undefined
     worker?.terminate()
     worker = undefined
     thinking.value = false
@@ -20,12 +25,15 @@ export function useComputer<T, State = number[]>(
     cancel()
     error.value = ''
     thinking.value = true
+    let active: Worker | undefined
     const fail = () => {
+      if (worker !== active) return
       cancel()
       error.value = '电脑暂时没能完成思考，请重试或悔棋。'
     }
     try {
       const current = new ComputerWorker()
+      active = current
       worker = current
       current.onmessage = (event: MessageEvent<T | null>) => {
         if (worker !== current) return
@@ -41,8 +49,20 @@ export function useComputer<T, State = number[]>(
       }
       watchdog = setTimeout(fail, 8000)
       // Vue state may contain proxies; send a detached, serializable turn snapshot.
-      const collectiveMove =
-        kind === 'billiards' ? undefined : await sharedLearnedMove(kind, board, side)
+      // Shared experience is optional; a slow lookup must not hold up local play.
+      const request = new AbortController()
+      experienceRequest = request
+      const lookupTimeout = setTimeout(() => request.abort(), 500)
+      let collectiveMove
+      try {
+        collectiveMove =
+          kind === 'billiards'
+            ? undefined
+            : await sharedLearnedMove(kind, board, side, request.signal)
+      } finally {
+        clearTimeout(lookupTimeout)
+        if (experienceRequest === request) experienceRequest = undefined
+      }
       if (worker !== current) return
       current.postMessage({
         kind,

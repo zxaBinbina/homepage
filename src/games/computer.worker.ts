@@ -64,14 +64,9 @@ self.onmessage = (
       return
     }
   }
-  if (typeof learnedMove === 'number') {
+  if (kind === 'gomoku' && typeof learnedMove === 'number') {
     const valid =
-      kind === 'gomoku'
-        ? Number.isInteger(learnedMove) &&
-          learnedMove >= 0 &&
-          learnedMove < 225 &&
-          !board[learnedMove]
-        : kind === 'xiangqi' && legalChessMoves(board, side).some((move) => move.to === learnedMove)
+      Number.isInteger(learnedMove) && learnedMove >= 0 && learnedMove < 225 && !board[learnedMove]
     if (valid) {
       self.postMessage(learnedMove)
       return

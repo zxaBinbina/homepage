@@ -299,6 +299,9 @@ with sync_playwright() as p:
         for page in trio:
             expect(page.locator('.dd-played .playing-card')).to_have_count(0)
             expect(page.locator('.dd-trick-0 .dd-trick-label')).to_have_text('等待领出')
+        # Check every view before leaving: a departing landlord is immediately
+        # replaced by a bot, which can start the next trick during cleanup.
+        for page in trio:
             leave(page)
 
     code = create(host, 'gomoku', '气泡验证')

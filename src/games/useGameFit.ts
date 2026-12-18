@@ -12,7 +12,8 @@ export function useGameFit(
     const area = frame.value
     const game = content.value
     if (!area || !game) return
-    if (!active.value) {
+    // Online controls and chat stay at their native size, in a responsive room layout.
+    if (!active.value || game.querySelector('.room-layout')) {
       scale.value = 1
       game.style.removeProperty('--game-fit-scale')
       game.style.removeProperty('--game-fit-left')

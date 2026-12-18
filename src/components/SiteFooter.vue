@@ -13,7 +13,7 @@ const { visitor, loading, failed, refresh } = useVisitorInfo()
       <p class="footer-visitor" aria-live="polite" :aria-busy="loading">
         <template v-if="visitor">
           <span class="footer-visitor-ip">{{ visitor.ip }}</span>
-          <span aria-hidden="true"> | </span>
+          <span aria-hidden="true"> · </span>
           <span>{{ visitor.location ? `来自 ${visitor.location}` : '归属地未知' }}</span>
         </template>
         <template v-else-if="failed">
@@ -22,8 +22,8 @@ const { visitor, loading, failed, refresh } = useVisitorInfo()
         </template>
         <span v-else>正在获取访问 IP…</span>
       </p>
-      <p>© {{ new Date().getFullYear() }} zxabinbina · 用代码与热爱构筑</p>
-      <a href="https://icp.gov.moe/?keyword=20264016" target="_blank" rel="noopener noreferrer"
+      <p class="footer-copyright">© {{ new Date().getFullYear() }} zxabinbina · 用代码与热爱构筑</p>
+      <a href="https://icp.gov.moe/20264016.html" target="_blank" rel="noopener noreferrer"
         ><GovBadge />萌ICP备20264016号</a
       >
     </div>

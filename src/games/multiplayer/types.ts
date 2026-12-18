@@ -83,6 +83,12 @@ export type GameView = {
   race: RaceView | null
   uno: UnoView | null
 }
+export type RoomEvent = {
+  id: string
+  at: number
+  text: string
+  tone: 'info' | 'success' | 'warning'
+}
 export type RoomSnapshot = {
   code: string
   kind: OnlineKind
@@ -105,8 +111,10 @@ export type RoomSnapshot = {
   deadline: number | null
   pauseUntil: number | null
   notice: string
+  events: RoomEvent[]
 }
 export type RoomCommand = {
+  commandId?: string
   type:
     | 'ready'
     | 'start'

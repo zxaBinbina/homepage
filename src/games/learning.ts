@@ -96,10 +96,11 @@ export async function sharedLearnedMove(
   kind: string,
   board: unknown,
   side: number,
+  signal?: AbortSignal,
 ): Promise<LearnedMove | null> {
   try {
     const query = new URLSearchParams({ kind, key: experienceKey(kind, board, side) })
-    const response = await fetch(`/api/games/experience?${query}`)
+    const response = await fetch(`/api/games/experience?${query}`, { signal })
     if (!response.ok) return null
     const data = (await response.json()) as { move?: LearnedMove | null; samples?: number }
     return (data.samples || 0) >= 20 ? data.move || null : null

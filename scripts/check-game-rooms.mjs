@@ -107,8 +107,13 @@ assert.throws(
   () => engine.actOnlineGame(race, settings, 0, { type: 'move', direction: 'diagonal' }),
   /移动方向/,
 )
-assert.throws(() => engine.actOnlineGame(race, settings, 0, { type: 'chat', text: 'hi' }), /移动方向/)
-engine.actOnlineGame(race, settings, 1, { type: 'move', direction: 'down' })
+assert.throws(
+  () => engine.actOnlineGame(race, settings, 0, { type: 'chat', text: 'hi' }),
+  /移动方向/,
+)
+// A random opening can already sit against the bottom edge. Use a changing
+// move so this assertion checks gameplay rather than the random tile positions.
+engine.actOnlineGame(race, settings, 1, engine.automaticAction(race, settings, 1))
 assert.equal(race.ply, 1)
 const botMove = engine.automaticAction(race, settings, 0)
 assert.ok(['left', 'up', 'right', 'down'].includes(botMove.direction))
@@ -117,12 +122,7 @@ assert.equal(raceView.race.boards[1].length, 16)
 assert.equal(typeof raceView.race.endsAt, 'number')
 // A fixed board where sliding left merges into 2048 wins immediately.
 const winning = engine.newOnlineGame('twenty48')
-winning.position.boards[0] = [
-  1024, 1024, 2, 4,
-  0, 0, 0, 0,
-  0, 0, 0, 0,
-  0, 0, 0, 0,
-]
+winning.position.boards[0] = [1024, 1024, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 engine.actOnlineGame(winning, settings, 0, { type: 'move', direction: 'left' })
 assert.deepEqual(winning.result?.winners, [0])
 assert.equal(engine.gameStatus(winning), 'finished')
@@ -153,7 +153,10 @@ console.log(
 // UNO: three bot seats play a full round through the shared engine.
 const unoGame = engine.newOnlineGame('uno', 3)
 assert.equal(unoGame.position.hands.length, 3)
-assert.equal(unoGame.position.hands.every((hand) => hand.length === 7), true)
+assert.equal(
+  unoGame.position.hands.every((hand) => hand.length === 7),
+  true,
+)
 assert.equal(engine.undoAllowed(unoGame, settings, 0), false)
 const unoView = engine.projectGame(unoGame, settings, 0)
 assert.equal(unoView.uno.hand.length, 7)
@@ -719,6 +722,13 @@ try {
       await b.send({ type: 'setup-ready' })
     }
     await until(() => a.room.game.ply >= 1, kind + ' timed computer move')
+    const timeoutEvent = a.room.events.find((event) => event.text.includes('本步超时'))
+    assert.ok(timeoutEvent, kind + ' timeout must be recorded')
+    await a.send({ type: 'chat', text: '超时后仍可聊天' })
+    assert.ok(
+      a.room.events.some((event) => event.id === timeoutEvent.id),
+      'Later updates must retain timeout history',
+    )
     assert.equal(
       a.room.players.filter((p) => !p.bot).every((p) => !p.auto),
       true,
@@ -727,6 +737,29 @@ try {
     await a.send({ type: 'leave' })
     await b.send({ type: 'leave' })
   }
+  const messagingSession = await create('gomoku', '消息回归'),
+    messaging = await connect(messagingSession)
+  for (let index = 0; index < 35; index++) {
+    await messaging.send({ type: 'settings', settings })
+    await new Promise((resolve) => setTimeout(resolve, 80))
+  }
+  assert.equal(messaging.room.events.length, 30, 'Public history must stay bounded')
+  const eventIds = messaging.room.events.map((event) => event.id)
+  for (let index = 0; index < 26; index++) {
+    await messaging.send({ type: 'chat', text: '连续消息 ' + index })
+    await new Promise((resolve) => setTimeout(resolve, 80))
+  }
+  assert.equal(
+    messaging.room.chat.length,
+    26,
+    'Sustained chat below 20 messages per second must not be rejected',
+  )
+  assert.deepEqual(
+    messaging.room.events.map((event) => event.id),
+    eventIds,
+    'Chat must not erase or flood the event log',
+  )
+  await messaging.send({ type: 'leave' })
   const lostSession = await create('chess'),
     lostHost = await connect(lostSession),
     survivor = await connect(await joinRoom(lostSession, '朋友'))
@@ -771,6 +804,12 @@ try {
   assert.equal(afterRestartA.room.game.ply, 1)
   assert.equal(afterRestartA.room.game.board[112].side, 1)
   assert.ok(afterRestartA.room.chat.some((m) => m.text === '重启后仍应保留'))
+  for (const event of beforeRestartA.room.events)
+    assert.deepEqual(
+      afterRestartA.room.events.find((saved) => saved.id === event.id),
+      event,
+      'Public event history must survive runtime restart',
+    )
   await afterRestartA.send({ type: 'leave' })
   await afterRestartB.send({ type: 'leave' })
   assert.equal((await mf.dispatchFetch(root + '/api/music/lyrics?id=2613484729')).status, 200)
