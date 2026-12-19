@@ -145,7 +145,7 @@ export const projects: Project[] = [
     id: 'myriad',
     repository: 'zxaBinbina/myriad',
     role: '个人项目',
-    featured: true,
+    featured: false,
     image: myriadLogo,
     number: '05',
     title: '万象 · Myriad',
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     id: 'sptl',
     repository: 'zxaBinbina/SplayerPlasmaTaskbarLyrics',
     role: '个人项目',
-    featured: true,
+    featured: false,
     image: { file: 'sptl.png', width: 833, height: 833 },
     number: '06',
     title: 'SPTL · SPlayer 任务栏歌词',
@@ -272,4 +272,5 @@ export const projects: Project[] = [
   },
 ]
 
+/* 首页精选：只展示前四项，其余项目在 /project 目录中查看。 */
 export const featuredProjects = projects.filter((project) => project.featured)

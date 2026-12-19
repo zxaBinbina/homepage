@@ -12,7 +12,6 @@ import {
   Heart,
   Mountain,
   Sparkles,
-  Users,
 } from 'lucide-vue-next'
 import { profile, featuredProjects, partners, aiAssistants } from './content'
 import ProjectCard from './components/ProjectCard.vue'
@@ -104,7 +103,7 @@ onBeforeUnmount(() => {
           }}
         </p>
         <div class="hero-buttons">
-          <a class="button primary button-glow" href="#projects">{{
+          <a class="button primary button-glow" href="/project">{{
             t('看看我的作品', 'Explore my work')
           }}</a
           ><a class="button secondary" href="#world"
@@ -401,7 +400,7 @@ onBeforeUnmount(() => {
     <section id="company" class="company-section" aria-labelledby="company-title">
       <div class="shell">
         <div class="section-label reveal">
-          <span>04 / GOOD COMPANY</span><span class="line"></span>
+          <span>04 / FRIENDS &amp; AI</span><span class="line"></span>
         </div>
         <div class="section-heading reveal">
           <div>
@@ -416,98 +415,83 @@ onBeforeUnmount(() => {
             </p>
           </div>
         </div>
-        <div class="company-grid">
-          <div class="company-group">
-            <h3 class="company-group-title reveal">
-              <Users :size="18" aria-hidden="true" />{{ t('伙伴', 'Friends') }}
-            </h3>
-            <ul class="company-list partner-list">
-              <li v-for="partner in partners" :key="partner.id" class="reveal">
-                <a
-                  class="companion-card partner-card"
-                  :href="partner.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="
-                    t(
-                      `${partner.name} 的个人主页（在新标签页打开）`,
-                      `${partner.name}'s homepage (opens in a new tab)`,
-                    )
-                  "
-                  :aria-describedby="`partner-${partner.id}-description`"
-                >
-                  <span class="company-kicker">{{
-                    t('一起创造的伙伴', 'A friend to create with')
-                  }}</span>
-                  <div class="partner-profile">
-                    <img
-                      :src="asset(partner.image)"
-                      :alt="t(`${partner.name} 的头像`, `Avatar of ${partner.name}`)"
-                      width="64"
-                      height="64"
-                      loading="lazy"
-                    />
-                    <div>
-                      <h4>{{ partner.name }}</h4>
-                      <span class="partner-domain">{{ partner.domain }}</span>
-                    </div>
-                  </div>
-                  <p :id="`partner-${partner.id}-description`">
-                    {{ t(partner.description, partner.englishDescription) }}
-                  </p>
-                  <span class="companion-link"
-                    >{{ t('去主页坐坐', 'Visit their homepage')
-                    }}<ArrowUpRight :size="18" aria-hidden="true"
-                  /></span>
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div class="company-group">
-            <h3 class="company-group-title reveal">
-              <Sparkles :size="18" aria-hidden="true" />{{ t('AI 助手', 'AI assistants') }}
-            </h3>
-            <ul class="company-list assistant-list">
-              <li
-                v-for="(assistant, index) in aiAssistants"
-                :key="assistant.id"
-                class="reveal"
-                :style="{ '--reveal-delay': `${(index % 2) * 90}ms` }"
-              >
-                <a
-                  class="companion-card assistant-card"
-                  :href="assistant.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="
-                    t(
-                      `${assistant.name} 官方入口（在新标签页打开）`,
-                      `${assistant.name} official website (opens in a new tab)`,
-                    )
-                  "
-                  :aria-describedby="`assistant-${assistant.id}-description`"
-                >
-                  <span class="assistant-icon" aria-hidden="true">
-                    <img
-                      :src="asset(assistant.image)"
-                      alt=""
-                      width="32"
-                      height="32"
-                      loading="lazy"
-                    />
-                  </span>
-                  <div class="assistant-copy">
-                    <h4>{{ assistant.name }}</h4>
-                    <p :id="`assistant-${assistant.id}-description`">
-                      {{ t(assistant.description, assistant.englishDescription) }}
-                    </p>
-                  </div>
-                  <ArrowUpRight class="companion-arrow" :size="18" aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <!-- 伙伴与 AI 助手合并为同一组等宽卡片：只有一项伙伴时，两栏布局会左重右轻。 -->
+        <ul class="company-grid">
+          <li v-for="partner in partners" :key="partner.id" class="reveal">
+            <a
+              class="companion-card"
+              :href="partner.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="
+                t(
+                  `${partner.name} 的个人主页（在新标签页打开）`,
+                  `${partner.name}'s homepage (opens in a new tab)`,
+                )
+              "
+              :aria-describedby="`partner-${partner.id}-description`"
+            >
+              <span class="company-kicker">{{ t('伙伴', 'Friend') }}</span>
+              <div class="companion-profile">
+                <img
+                  class="companion-avatar"
+                  :src="asset(partner.image)"
+                  :alt="t(`${partner.name} 的头像`, `Avatar of ${partner.name}`)"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+                <div>
+                  <h4>{{ partner.name }}</h4>
+                  <span class="companion-domain">{{ partner.domain }}</span>
+                </div>
+              </div>
+              <p :id="`partner-${partner.id}-description`">
+                {{ t(partner.description, partner.englishDescription) }}
+              </p>
+              <span class="companion-link"
+                >{{ t('去主页坐坐', 'Visit their homepage')
+                }}<ArrowUpRight :size="18" aria-hidden="true"
+              /></span>
+            </a>
+          </li>
+          <li
+            v-for="(assistant, index) in aiAssistants"
+            :key="assistant.id"
+            class="reveal"
+            :style="{ '--reveal-delay': `${((index + 1) % 3) * 90}ms` }"
+          >
+            <a
+              class="companion-card"
+              :href="assistant.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="
+                t(
+                  `${assistant.name} 官方入口（在新标签页打开）`,
+                  `${assistant.name} official website (opens in a new tab)`,
+                )
+              "
+              :aria-describedby="`assistant-${assistant.id}-description`"
+            >
+              <span class="company-kicker">{{ t('AI 助手', 'AI assistant') }}</span>
+              <div class="companion-profile">
+                <span class="assistant-icon" aria-hidden="true">
+                  <img :src="asset(assistant.image)" alt="" width="32" height="32" loading="lazy" />
+                </span>
+                <div>
+                  <h4>{{ assistant.name }}</h4>
+                </div>
+              </div>
+              <p :id="`assistant-${assistant.id}-description`">
+                {{ t(assistant.description, assistant.englishDescription) }}
+              </p>
+              <span class="companion-link"
+                >{{ t('打开官网', 'Visit website') }}<ArrowUpRight :size="18" aria-hidden="true"
+              /></span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 

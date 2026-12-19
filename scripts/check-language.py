@@ -57,7 +57,7 @@ with sync_playwright() as p:
     assert page.url == original
     assert page.locator('link[rel="canonical"]').get_attribute('href') == canonical
     assert page.evaluate("window.homeBeforeLanguage === document.querySelector('.home-main')")
-    assert page.locator('#projects .project-card').count() == 6
+    assert page.locator('#projects .project-card').count() == 4
     assert 'Team project' in page.locator('.project-core').inner_text()
     assert 'Friends & AI assistants' in page.locator('#company').inner_text()
     assert 'Built with code and love' in page.locator('.footer').inner_text()
