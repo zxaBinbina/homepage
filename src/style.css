@@ -744,7 +744,7 @@ button:disabled {
   position: fixed;
   top: 22px;
   left: 50%;
-  width: min(1020px, calc(100% - 48px));
+  width: min(1100px, calc(100% - 48px));
   min-height: 64px;
   transform: translateX(-50%);
   z-index: 100;
@@ -881,9 +881,6 @@ button:disabled {
   }
 }
 @media (max-width: 480px) {
-  .header[lang='en'] .nav-travel {
-    display: none;
-  }
   .app-header-transition {
     width: calc(100% - 24px);
     border-radius: var(--radius-xl);
@@ -915,8 +912,7 @@ button:disabled {
   margin-left: var(--space-sm);
 }
 .desktop-nav a {
-  /* UI-FIX NAV-1 · 水平内边距由 16px 收到 12px：完整导航（7 项 + 异次元之旅 + CTA）
-     实测需 1046px，而 header 上限仅 1018px；收紧后省 56px，任何视口都不再顶穿右边界。 */
+  /* UI-FIX NAV-1 · 水平内边距由 16px 收到 12px，避免完整导航顶穿右边界。 */
   padding: var(--space-sm) var(--space-sm);
   white-space: nowrap;
   color: var(--muted);
@@ -931,50 +927,6 @@ button:disabled {
   color: var(--text);
   background: var(--interactive-hover);
 }
-.nav-travel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  gap: var(--space-2xs);
-  min-height: 44px;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-2xl);
-  font-size: 13px;
-  white-space: nowrap;
-  color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent);
-  transition:
-    background 0.25s var(--motion-ease),
-    border-color 0.25s var(--motion-ease),
-    transform 0.25s var(--motion-ease);
-}
-.nav-travel:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--blue) 15%, transparent);
-  border-color: color-mix(in srgb, var(--blue) 42%, transparent);
-}
-.nav-travel-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  overflow: hidden;
-}
-.nav-travel-icon::after {
-  content: '';
-  position: absolute;
-  left: 2px;
-  bottom: 5px;
-  width: 11px;
-  height: 2px;
-  border-radius: var(--radius-2xs);
-  background: currentColor;
-  opacity: 0;
-  transform-origin: right center;
-  transform: rotate(-45deg) scaleX(0.3);
-}
 .header-actions {
   display: flex;
   align-items: center;
@@ -984,28 +936,27 @@ button:disabled {
   position: relative;
   display: grid;
   place-items: center;
+  flex: 0 0 auto;
   background: transparent;
   border-radius: 50%;
-  width: 34px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   color: var(--muted);
   transition:
     background-color 220ms var(--motion-ease),
     color 220ms var(--motion-ease);
 }
 .language-toggle.icon-button {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
   font-size: 13px;
   font-weight: 600;
 }
-.header .nav-travel {
+.language-picker {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 44px;
-  padding: var(--space-xs);
-}
-.header .nav-travel-label {
-  display: none;
+  height: 44px;
+  flex: 0 0 auto;
 }
 .header[lang='en'] .desktop-nav a {
   padding-inline: var(--space-xs);
@@ -1028,10 +979,6 @@ button:disabled {
   height: 44px;
   flex: 0 0 auto;
 }
-.palette-toggle.icon-button {
-  width: 44px;
-  height: 44px;
-}
 .palette-popover {
   position: absolute;
   z-index: 120;
@@ -1044,6 +991,47 @@ button:disabled {
   background: var(--glass);
   box-shadow: 0 14px 36px var(--shadow);
   backdrop-filter: blur(22px) saturate(150%);
+}
+/* 语言气泡：与主题面板同一套毛玻璃外观，只是更窄，只放一组语言选项。 */
+.language-popover {
+  position: absolute;
+  z-index: 120;
+  top: calc(100% + 12px);
+  right: -4px;
+  width: min(200px, calc(100vw - 32px));
+  padding: var(--space-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  box-shadow: 0 14px 36px var(--shadow);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.language-popover .seg {
+  width: 100%;
+}
+.language-popover-error {
+  margin-top: var(--space-xs);
+  padding-inline: var(--space-2xs);
+  color: var(--muted);
+  font-size: 12px;
+}
+/* 两个气泡都从尖角处展开，尖角跟随入口中心并接住浮层上边框。 */
+.palette-popover,
+.language-popover {
+  transform-origin: var(--arrow-left, calc(100% - 26px)) top;
+}
+.palette-popover::before,
+.language-popover::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(var(--arrow-left, calc(100% - 26px)) - 6px);
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background-color: inherit;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
 .palette-popover-title {
   padding: var(--space-2xs) var(--space-xs) var(--space-xs);
@@ -1092,7 +1080,6 @@ button:disabled {
 .palette-popover-leave-to {
   opacity: 0;
   transform: translateY(-5px) scale(0.98);
-  transform-origin: top right;
 }
 @media (prefers-reduced-motion: reduce) {
   .palette-popover-enter-active,
@@ -2383,13 +2370,6 @@ h1 > span {
   .header {
     gap: var(--space-xs);
   }
-  .header .nav-travel {
-    width: 44px;
-    padding: var(--space-xs);
-  }
-  .header .nav-travel-label {
-    display: none;
-  }
   .shell {
     width: calc(100% - 56px);
   }
@@ -2460,23 +2440,10 @@ h1 > span {
   .header-actions {
     gap: var(--space-xs);
   }
-  /* 移动端把图标按钮的触摸命中区扩展到至少 44px，不改变视觉尺寸。 */
-  .icon-button::before {
-    content: '';
-    position: absolute;
-    inset: -5px;
-  }
   /* 窄屏降低常驻导航的背景滤镜半径，减少滚动时的 GPU 合成开销。 */
   .header,
   .app-header-transition {
     backdrop-filter: blur(16px) saturate(140%);
-  }
-  .nav-travel {
-    width: 44px;
-    padding: var(--space-xs);
-  }
-  .nav-travel-label {
-    display: none;
   }
   .nav-divider {
     margin: 0 var(--space-2xs);
@@ -3196,15 +3163,6 @@ h1 > span {
     margin-top: var(--space-2xs);
   }
 
-  /* UI-FIX P2-3 · 移动端图标按钮直接满足 44x44，不再依赖 ::before 扩区。 */
-  .icon-button {
-    width: 44px;
-    height: 44px;
-  }
-  .icon-button::before {
-    display: none;
-  }
-
   /* UI-FIX P0-1 · 窄屏正文不小于 15px，信息性文字不小于 12px。 */
   .hero-description,
   .project-content > p,
@@ -3257,10 +3215,7 @@ h1 > span {
   .header .header-actions {
     gap: var(--space-2xs);
   }
-  /* UI-FIX P1-5 · 320px 收纳纯装饰的外链入口、压缩英文标语间距，避免导航拥挤与折行。 */
-  .nav-travel {
-    display: none;
-  }
+  /* UI-FIX P1-5 · 320px 压缩英文标语间距，避免导航拥挤与折行。 */
   .eyebrow {
     font-size: 11px;
     letter-spacing: 0.4px;
@@ -3339,15 +3294,6 @@ h1 > span {
 
 /* Short, staggered entrances keep the first screen readable while it settles. */
 @media (prefers-reduced-motion: no-preference) {
-  .nav-travel:is(:hover, :focus-visible) .nav-travel-icon svg {
-    animation: travel-takeoff 0.85s var(--motion-ease);
-  }
-  .nav-travel:is(:hover, :focus-visible) .nav-travel-icon::after {
-    animation: travel-trail 0.85s var(--motion-ease);
-  }
-  .nav-travel:active {
-    transform: scale(0.96);
-  }
   .header {
     animation: header-enter 0.55s var(--motion-ease) both;
   }
@@ -3375,43 +3321,6 @@ h1 > span {
   }
   .landscape-wrap {
     animation-delay: 180ms;
-  }
-}
-@keyframes travel-takeoff {
-  0%,
-  100% {
-    transform: translate(0, 0);
-    opacity: 1;
-  }
-  18% {
-    transform: translate(-2px, 2px);
-    opacity: 1;
-  }
-  48% {
-    transform: translate(18px, -18px);
-    opacity: 0;
-  }
-  49% {
-    transform: translate(-14px, 14px);
-    opacity: 0;
-  }
-  72% {
-    opacity: 1;
-  }
-}
-@keyframes travel-trail {
-  0%,
-  100% {
-    transform: rotate(-45deg) scaleX(0.3);
-    opacity: 0;
-  }
-  22% {
-    transform: rotate(-45deg) scaleX(0.5);
-    opacity: 0.7;
-  }
-  45% {
-    transform: rotate(-45deg) scaleX(1);
-    opacity: 0;
   }
 }
 @keyframes page-enter {

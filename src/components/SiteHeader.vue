@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { Github, Menu, Rocket, X } from 'lucide-vue-next'
+import { Github, Menu, X } from 'lucide-vue-next'
 import { profile } from '../content'
 import ThemePanel from './ThemePanel.vue'
 import MusicDialog from './MusicDialog.vue'
@@ -109,22 +109,6 @@ onBeforeUnmount(() => {
       >
     </nav>
     <div class="header-actions">
-      <a
-        class="nav-travel"
-        href="https://travel.moe/go.html?travel=on"
-        target="_blank"
-        rel="noopener noreferrer"
-        :aria-label="
-          t('异次元之旅（在新标签页打开）', 'Discover a random site (opens in a new tab)')
-        "
-        :title="
-          t('去萌友的星球逛逛（在新标签页打开）', 'Visit a fellow creator (opens in a new tab)')
-        "
-        @click="menuOpen = false"
-      >
-        <span class="nav-travel-icon" aria-hidden="true"><Rocket :size="16" /></span>
-        <span class="nav-travel-label">{{ t('异次元之旅', 'Site hop') }}</span>
-      </a>
       <LanguageToggle />
       <ThemePanel />
       <button

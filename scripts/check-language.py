@@ -36,6 +36,16 @@ def layout(page, width):
     assert page.locator('.language-toggle').bounding_box()['width'] >= 44
 
 
+def switch_language(page, toggle='.language-toggle'):
+    """Open the language bubble, pick the other language and wait for the bubble to close."""
+    page.locator(toggle).click()
+    popover = page.locator('.language-popover')
+    expect(popover).to_be_visible()
+    target = '中文' if page.locator('html').get_attribute('lang') == 'en' else 'English'
+    popover.get_by_role('button', name=target, exact=True).click()
+    expect(popover).to_have_count(0)
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(
         executable_path=os.environ.get('HOMEPAGE_BROWSER', '/usr/bin/google-chrome'),
@@ -52,7 +62,7 @@ with sync_playwright() as p:
     original = page.url
     canonical = page.locator('link[rel="canonical"]').get_attribute('href')
     page.evaluate("window.homeBeforeLanguage = document.querySelector('.home-main')")
-    page.get_by_role('button', name='Switch to English', exact=True).click()
+    switch_language(page)
     english(page)
     assert page.url == original
     assert page.locator('link[rel="canonical"]').get_attribute('href') == canonical
@@ -64,11 +74,11 @@ with sync_playwright() as p:
     page.locator('.address-button').click()
     expect(page.locator('.toast-message')).to_have_text('Server address copied')
     assert page.evaluate('navigator.clipboard.readText()') == 'play.mcyzw.top'
-    page.get_by_role('button', name='切换为中文', exact=True).click()
+    switch_language(page)
     expect(page.locator('.toast-message')).to_have_text('服务器地址已复制')
     expect(page).to_have_title('a彬彬a · 在代码与方块之间')
     assert page.url == original
-    page.get_by_role('button', name='Switch to English', exact=True).click()
+    switch_language(page)
     page.reload()
     english(page)
     assert page.url == original
@@ -131,10 +141,12 @@ with sync_playwright() as p:
     expect(page.get_by_role('button', name='Close music player', exact=True)).to_be_visible()
     expect(page.get_by_role('button', name='Play music', exact=True)).to_be_visible(timeout=15000)
     page.evaluate("window.playerBeforeLanguage = document.querySelector('.music-player'); window.audioBeforeLanguage = document.querySelector('audio')")
-    page.locator('.language-toggle').click()
+    switch_language(page)
+    # 点击语言气泡属于浮层外操作，会先收起音乐浮层；重新打开后播放器实例必须保持不变。
+    page.get_by_role('button', name='打开网易云音乐播放器', exact=True).click()
     expect(page.get_by_role('button', name='关闭音乐播放器', exact=True)).to_be_visible()
     assert page.evaluate("window.playerBeforeLanguage === document.querySelector('.music-player') && window.audioBeforeLanguage === document.querySelector('audio')")
-    page.locator('.language-toggle').click()
+    switch_language(page)
     page.get_by_role('button', name='Open NetEase Cloud Music player', exact=True).click()
     page.get_by_role('button', name='Show or hide playlist', exact=True).click()
     page.get_by_role('searchbox', name='Search playlist', exact=True).fill('no-track-matches-this-123')
@@ -150,9 +162,9 @@ with sync_playwright() as p:
     goto(page, BASE + '/tools/json-formatter')
     page.locator('textarea').first.fill('{"message":"首页"}')
     expect(page.locator('textarea[readonly]')).to_have_value('{\n  "message": "首页"\n}')
-    page.locator('.language-toggle').click()
+    switch_language(page)
     expect(page.locator('textarea[readonly]')).to_have_value('{\n  "message": "首页"\n}')
-    page.locator('.language-toggle').click()
+    switch_language(page)
 
     goto(page, BASE + '/games/2048')
     page.locator('.number-board').click()
@@ -160,10 +172,10 @@ with sync_playwright() as p:
     page.wait_for_timeout(500)
     tiles = page.locator('.number-tile').all_text_contents()
     page.evaluate("window.boardBeforeLanguage = document.querySelector('.number-board')")
-    page.locator('.language-toggle').click()
+    switch_language(page)
     assert page.locator('.number-tile').all_text_contents() == tiles
     assert page.evaluate("window.boardBeforeLanguage === document.querySelector('.number-board')")
-    page.locator('.language-toggle').click()
+    switch_language(page)
 
     book = json.loads((OUT.parents[1] / 'src/books/library.json').read_text())[0]
     goto(page, BASE + '/books/' + book['id'])
@@ -171,10 +183,10 @@ with sync_playwright() as p:
     expect(page.locator('.reader-identity strong')).to_have_text(book['title'])
     paragraph = page.locator('.reader-paragraph').first.text_content()
     page.evaluate("window.readerBeforeLanguage = document.querySelector('.reader-root')")
-    page.locator('.reader-top-actions .language-toggle').click()
+    switch_language(page, '.reader-top-actions .language-toggle')
     assert page.locator('.reader-paragraph').first.text_content() == paragraph
     assert page.evaluate("window.readerBeforeLanguage === document.querySelector('.reader-root')")
-    page.locator('.reader-top-actions .language-toggle').click()
+    switch_language(page, '.reader-top-actions .language-toggle')
     goto(page, BASE + '/book')
     original_card = page.locator('.book-card').filter(has=page.get_by_text(book['title'], exact=True)).first
     assert book['title'] in original_card.locator('.book-card-details').get_attribute('aria-label')
@@ -191,7 +203,7 @@ with sync_playwright() as p:
     frame = page.frame_locator('.xcpdf-tool iframe')
     expect(frame.locator('html')).to_have_attribute('lang', 'en', timeout=20000)
     page.evaluate("window.pdfFrameBeforeLanguage = document.querySelector('.xcpdf-tool iframe')")
-    page.locator('.language-toggle').click()
+    switch_language(page)
     expect(frame.locator('html')).to_have_attribute('lang', 'zh-CN')
     assert page.evaluate("window.pdfFrameBeforeLanguage === document.querySelector('.xcpdf-tool iframe')")
 
@@ -201,7 +213,7 @@ with sync_playwright() as p:
     denied.route('**/api/visitor', lambda route: route.fulfill(status=503, json={'error': 'offline'}))
     denied_page = denied.new_page()
     goto(denied_page, BASE)
-    denied_page.get_by_role('button', name='Switch to English', exact=True).click()
+    switch_language(denied_page)
     english(denied_page)
     expect(denied_page.get_by_role('button', name='Retry', exact=True)).to_be_visible()
     denied_page.evaluate("Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } })")

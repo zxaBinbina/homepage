@@ -14,6 +14,7 @@ const root = ref<HTMLElement>()
 const trigger = ref<HTMLButtonElement>()
 const popover = ref<HTMLElement>()
 const popoverRight = ref<string>()
+const popoverArrow = ref<string>()
 let alignmentFrame = 0
 let alignmentObserver: ResizeObserver | undefined
 const panelId = useId()
@@ -58,6 +59,9 @@ function alignPopover() {
   const width = popover.value.offsetWidth
   const left = Math.max(16, Math.min(anchor.right + 4 - width, innerWidth - width - 16))
   popoverRight.value = `${anchor.right - left - width}px`
+  const center = anchor.left + anchor.width / 2
+  /* 尖角定位相对浮层内边距框，需扣除左侧边框宽度才能对准入口中心。 */
+  popoverArrow.value = `${Math.max(20, Math.min(width - 20, center - left - popover.value.clientLeft))}px`
 }
 function scheduleAlignment() {
   if (!open.value) return
@@ -121,7 +125,7 @@ onBeforeUnmount(() => {
         ref="popover"
         :id="panelId"
         class="palette-popover theme-panel-popover"
-        :style="{ right: popoverRight }"
+        :style="{ right: popoverRight, '--arrow-left': popoverArrow }"
         role="dialog"
         :aria-label="t('主题设置', 'Theme settings')"
       >
