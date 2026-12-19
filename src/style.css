@@ -3287,6 +3287,56 @@ h1 > span {
   }
 }
 
+/* 手机首屏重新排布（2026-12-19）：
+   贴纸原先用 -12px 负边距夹在标语与标题之间并压住两者；导语末行只剩「者。」；
+   邮件入口与横幅之间没有任何间距；标签行与导语内容重复。 */
+@media (max-width: 760px) {
+  .hero-title {
+    gap: var(--space-sm);
+  }
+  .hero-title h1 {
+    margin-top: 0;
+  }
+  .hero-sticker,
+  .home-main[lang='en'] .hero-sticker {
+    width: 56px;
+    margin: var(--space-sm) 0 0;
+  }
+  .hero-description {
+    line-height: 1.75;
+    /* 平衡各行长度，避免中文末行只剩一两个字。 */
+    text-wrap: balance;
+  }
+}
+@media (max-width: 480px) {
+  .hero-notes {
+    display: none;
+  }
+  .hero-email {
+    min-height: 44px;
+    margin-bottom: var(--space-lg);
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  .image-label {
+    padding: var(--space-2xs) var(--space-xs);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+}
+@media (max-width: 360px) {
+  /* 320px 横幅宽度不足以容纳整行英文标签，交给下方图注说明。 */
+  .image-label {
+    display: none;
+  }
+  /* 320px 下第二句被强制换行后末行只剩「实。」，去掉断行让整段一起平衡。 */
+  .hero-description .desktop-break {
+    display: none;
+  }
+}
+
 /* Short, staggered entrances keep the first screen readable while it settles. */
 @media (prefers-reduced-motion: no-preference) {
   .nav-travel:is(:hover, :focus-visible) .nav-travel-icon svg {

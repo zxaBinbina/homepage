@@ -99,7 +99,15 @@ with sync_playwright() as p:
     page.wait_for_timeout(350)
     assert page.locator('body').evaluate('(e) => getComputedStyle(e).backgroundColor') == 'rgb(58, 27, 25)'
     assert page.locator('.primary').evaluate('(e) => getComputedStyle(e).backgroundColor') == 'rgb(201, 71, 55)'
-    assert page.locator('.browser-art').evaluate('(e) => getComputedStyle(e).backgroundColor') == 'rgb(41, 27, 27)'
+    # 首页精选不再包含 web 卡片，改用探针元素验证胡桃红配色下的 browser-art 底色
+    assert page.evaluate("""() => {
+      const probe = document.createElement('div')
+      probe.style.background = 'var(--browser-art-bg)'
+      document.body.append(probe)
+      const value = getComputedStyle(probe).backgroundColor
+      probe.remove()
+      return value
+    }""") == 'rgb(41, 27, 27)'
     assert page.locator('html').evaluate('(e) => getComputedStyle(e).getPropertyValue("--number-level-5").trim()') == 'rgb(123, 89, 94)'
     set_theme_mode(page, 'light')
     assert page.locator('html').get_attribute('data-theme') == 'light'

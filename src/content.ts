@@ -99,7 +99,7 @@ export const projects: Project[] = [
     id: 'web',
     repository: 'Youzai-World-Team/YouzaiWorldWebNew',
     role: '团队项目',
-    featured: true,
+    featured: false,
     image: { file: 'youzaiworld-web.webp', width: 1200, height: 612 },
     number: '02',
     title: 'Youzai World Web',
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     id: 'rdp',
     repository: 'zxaBinbina/rdp-access-auth',
     role: '个人项目',
-    featured: true,
+    featured: false,
     image: { file: 'rdp-access-auth.png', width: 512, height: 394 },
     number: '04',
     title: 'RDP Access Auth',
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     id: 'myriad',
     repository: 'zxaBinbina/myriad',
     role: '个人项目',
-    featured: false,
+    featured: true,
     image: myriadLogo,
     number: '05',
     title: '万象 · Myriad',
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     id: 'sptl',
     repository: 'zxaBinbina/SplayerPlasmaTaskbarLyrics',
     role: '个人项目',
-    featured: false,
+    featured: true,
     image: { file: 'sptl.png', width: 833, height: 833 },
     number: '06',
     title: 'SPTL · SPlayer 任务栏歌词',
@@ -272,5 +272,5 @@ export const projects: Project[] = [
   },
 ]
 
-/* 首页精选：只展示前四项，其余项目在 /project 目录中查看。 */
+/* 首页精选：只展示标记为 featured 的四项（核心模组、Gaze、万象、SPTL），其余项目在 /project 目录中查看。 */
 export const featuredProjects = projects.filter((project) => project.featured)

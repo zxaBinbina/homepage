@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
           <ProjectCard
             v-for="(project, index) in featuredProjects"
             :key="project.id"
-            :project="project"
+            :project="{ ...project, number: String(index + 1).padStart(2, '0') }"
             localized
             class="reveal"
             :style="{ '--reveal-delay': `${(index % 2) * 90}ms` }"
