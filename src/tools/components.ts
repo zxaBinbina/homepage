@@ -15,7 +15,6 @@ export const toolComponents = {
   'pdf-to-excel': pdfConvertComponent,
   'pdf-to-powerpoint': pdfConvertComponent,
   'pdf-to-markdown': pdfConvertComponent,
-  'web-browser': defineAsyncComponent(() => import('./browser/BrowserTool.vue')),
   'codex-jsonl-cleaner': defineAsyncComponent(() => import('./codex/CodexJsonlCleaner.vue')),
   'json-formatter': defineAsyncComponent(() => import('./freemium/pages/tools/JsonFormatter.vue')),
   'html-beautify': defineAsyncComponent(() => import('./freemium/pages/tools/HtmlBeautify.vue')),

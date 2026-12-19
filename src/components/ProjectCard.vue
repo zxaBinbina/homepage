@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowUpRight, Database, Server, ShieldCheck } from 'lucide-vue-next'
+import { ArrowUpRight, Database, ShieldCheck } from 'lucide-vue-next'
 import type { Project } from '../content'
 import { useLanguage } from '../composables/useLanguage'
 import { localizeProject } from '../i18n/projects'
@@ -14,7 +14,7 @@ const props = withDefaults(
   { heading: 'h3', localized: true },
 )
 
-const icons = { database: Database, server: Server, shield: ShieldCheck }
+const icons = { database: Database, shield: ShieldCheck }
 const { language } = useLanguage()
 const project = computed(() =>
   localizeProject(props.project, props.localized ? language.value : 'zh-CN'),

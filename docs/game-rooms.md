@@ -43,7 +43,7 @@ npm run build
 npm run dev:worker
 ```
 
-Workers 预览为 `http://127.0.0.1:8788`，启动命令通过 `--infer-origin-from-routes=false` 保留本地来源，避免把请求地址替换成正式域名。需要 Vite 热更新时另运行 `npm run dev`，房间 HTTP / WebSocket 代理到 8788，与私人网页浏览器后端的 8787 分开。
+Workers 预览为 `http://127.0.0.1:8788`，启动命令通过 `--infer-origin-from-routes=false` 保留本地来源，避免把请求地址替换成正式域名。需要 Vite 热更新时另运行 `npm run dev`，房间 HTTP / WebSocket 代理到 8788。
 
 本地 `.dev.vars` 使用 Cloudflare 官方测试密钥对，覆盖正式 Site Key，避免正式小组件的域名限制阻止本机开发；该文件被 Git 忽略，且不会随 Workers 部署发布。没有配置密钥时，只有本机地址 `localhost` / `127.0.0.1` 可以自动使用官方测试密钥。正式域名未配置真实密钥时，常规验证拒绝建房和入房，不使用测试密钥放行；显式使用 `bypassver()` 的手动跳过仍可进入。已有席位的刷新与重连通过原凭据处理，无需再次 Turnstile。
 

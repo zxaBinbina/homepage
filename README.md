@@ -46,7 +46,7 @@
 
 共享页脚在版权声明左侧显示当前访客的公网 IP 与归属地，例如 `192.0.2.1 · 来自 中国 Fujian Sanming`，中点前后各保留一个空格。访客信息与版权声明之间、版权声明与备案之间均使用细竖线分隔，萌备案链接使用新版静态地址 [萌ICP备20264016号](https://icp.gov.moe/20264016.html)。`/api/visitor` 直接读取 Cloudflare 提供的连接地址与国家、省份、城市信息，国家名称使用中文，不调用额外的 IP 查询服务，也不保存访客地址；站内切换复用本次查询结果，刷新页面重新读取。归属地缺失时显示「归属地未知」，请求失败时可重试。本地开发与构建预览显示实际连接地址，不模拟地区。
 
-访问 `https://zxabinbina.cc.cd/project`（规范地址 `/project`）可查看全部已公开项目，支持按名称、简介、仓库原名、所属账号或技术栈搜索。列表与个人主页复用 `src/content.ts` 的项目数据和 `src/components/ProjectCard.vue` 卡片组件，统一图标、透视图片、文字标签与悬停效果；目录展示完整列表，首页通过 `featured` 标记展示六个精选项目。2026-11-26 核对了 [个人仓库](https://github.com/zxaBinbina?tab=repositories) 和 [组织仓库](https://github.com/orgs/Youzai-World-Team/repositories)，补入万象浏览器扩展、万象同步服务和私人网页浏览器后端，共收录 13 个项目（个人 6 个、组织 7 个）。万象卡片使用 [项目官方图标](https://github.com/zxaBinbina/myriad/blob/main/docs/logo.svg)。保留开发分支，排除本站 `homepage` 项目、个人自我介绍与组织 `.github` 等资料仓库。列表为本地维护快照，不在访客打开页面时请求 GitHub；更新时同时维护 `repository`、用途说明和 `projectCatalog.checkedAt`。页面模板位于 `src/ProjectDirectory.vue`，沿用个人主页主题、图标和萌备页脚；从主页导航「项目」或项目区「查看全部项目」进入。主页与目录页共用 `src/components/SiteHeader.vue` 完整导航，包含主题、音乐、GitHub、联系与移动菜单；桌面与移动导航均提供「首页」（`/`）、「项目」（`/project`）、「工具」（`/tool`）、「游戏」（`/game`）、「书架」（`/book`）、「悠哉世界」（`https://mcyzw.top`）和联系入口（保留主页锚点）。发布完整构建产物即可上线。
+访问 `https://zxabinbina.cc.cd/project`（规范地址 `/project`）可查看全部已公开项目，支持按名称、简介、仓库原名、所属账号或技术栈搜索。列表与个人主页复用 `src/content.ts` 的项目数据和 `src/components/ProjectCard.vue` 卡片组件，统一图标、透视图片、文字标签与悬停效果；目录展示完整列表，首页通过 `featured` 标记展示六个精选项目。2026-11-26 核对了 [个人仓库](https://github.com/zxaBinbina?tab=repositories) 和 [组织仓库](https://github.com/orgs/Youzai-World-Team/repositories)，补入万象浏览器扩展和万象同步服务，共收录 12 个项目（个人 5 个、组织 7 个）。万象卡片使用 [项目官方图标](https://github.com/zxaBinbina/myriad/blob/main/docs/logo.svg)。保留开发分支，排除本站 `homepage` 项目、个人自我介绍与组织 `.github` 等资料仓库。列表为本地维护快照，不在访客打开页面时请求 GitHub；更新时同时维护 `repository`、用途说明和 `projectCatalog.checkedAt`。页面模板位于 `src/ProjectDirectory.vue`，沿用个人主页主题、图标和萌备页脚；从主页导航「项目」或项目区「查看全部项目」进入。主页与目录页共用 `src/components/SiteHeader.vue` 完整导航，包含主题、音乐、GitHub、联系与移动菜单；桌面与移动导航均提供「首页」（`/`）、「项目」（`/project`）、「工具」（`/tool`）、「游戏」（`/game`）、「书架」（`/book`）、「悠哉世界」（`https://mcyzw.top`）和联系入口（保留主页锚点）。发布完整构建产物即可上线。
 
 ## SPTL 任务栏歌词
 
@@ -87,9 +87,7 @@
 
 本站自制的 **Codex 对话加密字段清理**（`/tools/codex-jsonl-cleaner`）支持导入或粘贴 JSONL，以精确、宽泛或只删字段三种模式处理加密字段与推理内容；提供逐行校验、原始错误行号、前后行数统计、可选预览和 `.jsonl` 下载。「选择文件」旁的「导入教程」按钮可展开文件查找与导入步骤，按访问设备预选 Windows、macOS 或 Linux，无法判断时默认 Windows，也可手动切换。默认保留推理参数与用量元数据，非法行修正前不生成下载文件；规则与边界见 [工具说明](docs/tools.md#codex-对话加密字段清理)。
 
-本站自制的 **网页浏览器**（`/tools/web-browser`）提供密码保护的临时中转会话、网址导航、Bing / 云原神 / 抖音快捷入口及设备尺寸、横竖屏、缩放与 User-Agent 模拟。仅支持 Windows / Linux 上的 Chrome、Edge，移动设备显示说明页面。独立后端位于同级 `../bin-api/`，使用 Cloudflare Worker；接口与浏览内容分别使用 `api.zxabinbina.cc.cd` 和 `browse.zxabinbina.cc.cd`。网页请求和表单数据会经中转发送至目标网站，网站兼容性与云游戏实时链路需实际验证，详见 [工具说明](docs/tools.md#私人网页浏览器)。
-
-其余工具的输入在浏览器内处理，不持久保存；徽章引用本地生成，主动打开远程徽章链接时会向对应服务发送项目名或徽章文字。需要的库随工具按需加载，PDF 字体、CMap 与 WASM 资源随站点发布。个人主页使用 Cloudflare Workers 静态资源与 API，网页浏览器的 Worker 继续独立部署。
+其余工具的输入在浏览器内处理，不持久保存；徽章引用本地生成，主动打开远程徽章链接时会向对应服务发送项目名或徽章文字。需要的库随工具按需加载，PDF 字体、CMap 与 WASM 资源随站点发布。个人主页使用 Cloudflare Workers 静态资源与 API。
 
 目录、中文操作界面、Lucide 图标、深浅主题与芙芙蓝 / 胡桃红配色保持一致；保留共享播放器与页脚，加入卡片错峰进入、筛选退出 / 重排和页面切换动画。完整地址、使用限制与维护说明见 [网页工具说明](docs/tools.md)。
 
@@ -245,7 +243,7 @@ npm run preview
 
 源码、文档、锁文件、第三方源码归档与许可证保留在仓库中。依赖、构建产物、Wrangler 本地状态、Python 缓存、日志、测试截图和浏览器会话数据由 [.gitignore](.gitignore) 排除；本地协作工具的状态目录也不提交。
 
-本地环境文件 `.env`、`.env.*`、`.dev.vars*` 和 `.secrets/` 不提交，只有不含凭据的 `.example` 示例保留。与 `../bin-api` 联调时，可把 [.env.example](.env.example) 复制为 `.env.local`；使用线上中转时无需创建此文件。`VITE_*` 会进入浏览器代码，不能放密码、签名密钥或 Cloudflare API Token。中转密码及 Worker 密钥由 `bin-api` 管理，不复制到本仓库。
+本地环境文件 `.env`、`.env.*`、`.dev.vars*` 和 `.secrets/` 不提交，只有不含凭据的 `.example` 示例保留。`VITE_*` 会进入浏览器代码，不能放密码、签名密钥或 Cloudflare API Token。
 
 `wrangler.toml` 中的 KV namespace ID 与站点域名属于部署标识，不是访问凭据，保留它们以维持现有棋类经验绑定。使用自己的 Cloudflare 项目时替换为自己的 namespace ID。Cloudflare 登录凭据使用 Wrangler 登录或部署环境的 Secret 配置。
 

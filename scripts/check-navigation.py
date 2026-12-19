@@ -13,7 +13,7 @@ collections = json.loads(Path('src/books/collections.json').read_text())
 grouped_ids = {id for collection in collections for id in collection['volumes']}
 shelf_count = sum(b['id'] not in grouped_ids for b in books) + len(collections)
 tool_count = len(json.loads(subprocess.check_output(['node', 'scripts/list-tools.mjs'])))
-project_count = 13
+project_count = 12
 audio = io.BytesIO()
 with wave.open(audio, 'wb') as wav:
     wav.setnchannels(1)

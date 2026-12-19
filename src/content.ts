@@ -73,7 +73,7 @@ export type Project = {
   tags: string[]
   url: string
   link: string
-  icon?: 'youzai' | 'shield' | 'database' | 'server'
+  icon?: 'youzai' | 'shield' | 'database'
 }
 
 const myriadLogo = { file: 'myriad.svg', width: 180, height: 180 }
@@ -255,20 +255,6 @@ export const projects: Project[] = [
     url: 'https://github.com/zxaBinbina/myriad_api',
     link: '源码与部署说明',
     icon: 'database',
-  },
-  {
-    id: 'browser-api',
-    repository: 'zxaBinbina/homepage-browser-api',
-    role: '个人项目',
-    featured: false,
-    number: '13',
-    title: '私人网页浏览器后端',
-    subtitle: '为临时浏览会话提供服务。',
-    description: '为本站的私人网页浏览器提供密码认证和网页中转，让访客在临时会话中打开网页。',
-    tags: ['TypeScript', 'Cloudflare Workers', 'Scramjet'],
-    url: 'https://github.com/zxaBinbina/homepage-browser-api',
-    link: '源码与部署说明',
-    icon: 'server',
   },
 ]
 

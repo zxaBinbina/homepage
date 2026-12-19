@@ -2,11 +2,10 @@ import os
 base = os.environ.get("HOMEPAGE_TEST_URL", "http://127.0.0.1:5173").rstrip("/")
 from playwright.sync_api import sync_playwright,expect
 
-project_count = 13
+project_count = 12
 github_projects = {
  'myriad': 'myriad',
  'myriad-api': 'myriad_api',
- 'browser-api': 'homepage-browser-api',
 }
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -52,10 +51,10 @@ with sync_playwright() as p:
  expect(sptl).to_have_attribute('href', '/projects/SPTL')
  expect(sptl.locator('.project-logo-art img')).to_have_attribute('src', '/images/sptl.png')
  for term, count in [
-  ('zxaBinbina', 6), ('Youzai-World-Team', 7), ('SPTL', 1),
+  ('zxaBinbina', 5), ('Youzai-World-Team', 7), ('SPTL', 1),
   ('SplayerPlasmaTaskbarLyrics', 1), ('YouzaiWorldWebNew', 1),
   ('YouzaiWorldDonaimEmailWorker', 1), ('myriad', 2), ('myriad_api', 1),
-  ('homepage-browser-api', 1), ('homepage', 1), ('.github', 0), ('自我介绍', 0),
+  ('homepage', 0), ('.github', 0), ('自我介绍', 0),
  ]:
   page.get_by_role('searchbox',name='搜索项目').fill(term)
   expect(page.locator('.project-card')).to_have_count(count)

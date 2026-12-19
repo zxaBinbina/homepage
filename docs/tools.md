@@ -1,6 +1,6 @@
 # 网页工具
 
-本站收录 **106 个工具**：[Freemium](https://github.com/incentius-foss/freemium)（MIT）的全部 41 个工具、[jaywcjlove/tools](https://github.com/jaywcjlove/tools)（MIT）的 15 个新增工具、[XCPDF V7.3](https://github.com/wallechfox/offline-pdf-tools/tree/98424086829730f3dd7313a8871bbbbb49e80cd8)（固定 MIT 发布版）的全部 43 项功能，另有 PDF 转办公格式与 Markdown 四个工具，另有在线 Office 编辑，以及本站自制的 Codex 对话加密字段清理与私人网页浏览器。Web Tools 固定版本共有 31 个实际工具页面，其余 16 个与本站重复，已逐项映射到已有功能。入口 `/tool`，工具均使用站内页面与延迟加载组件，本地工具源码随本站构建；私人网页浏览器使用独立中转与隔离浏览环境。
+本站收录 **105 个工具**：[Freemium](https://github.com/incentius-foss/freemium)（MIT）的全部 41 个工具、[jaywcjlove/tools](https://github.com/jaywcjlove/tools)（MIT）的 15 个新增工具、[XCPDF V7.3](https://github.com/wallechfox/offline-pdf-tools/tree/98424086829730f3dd7313a8871bbbbb49e80cd8)（固定 MIT 发布版）的全部 43 项功能，另有 PDF 转办公格式与 Markdown 四个工具，另有在线 Office 编辑，以及本站自制的 Codex 对话加密字段清理。Web Tools 固定版本共有 31 个实际工具页面，其余 16 个与本站重复，已逐项映射到已有功能。入口 `/tool`，工具均使用站内页面与延迟加载组件，本地工具源码随本站构建。
 
 ## 工具清单
 
@@ -167,22 +167,6 @@ Markdown 支持阅读预览和源码切换，最多预览 5 万字符；复制�
 
 修改后运行 `node scripts/check-tools.mjs` 与 `python3 scripts/check-office-editor-browser.py`，后者验证真实文字 / 公式 / 幻灯片修改、图片保存、文件重开、退出提示、取消、主题、窄屏、只读预览和本地处理；截图和下载位于 `artifacts/office-editor/`。
 
-## 私人网页浏览器
-
-地址 `/tools/web-browser`，分类「检查调试」。主页只提供中文操作界面，中转后端独立维护在同级 `../bin-api/`。`api.zxabinbina.cc.cd` 提供 `/v1/auth/*` 与 `/v1/proxy/*` 模块，`browse.zxabinbina.cc.cd` 承载隔离浏览环境；目标网页不能直接访问主页界面的 DOM。
-
-- 仅支持 Windows / Linux 上的 Chrome 和 Edge，移动设备显示抱歉与返回工具集入口。桌面设备模拟仍可选择手机和平板尺寸，并可修改宽高、旋转、缩放及 User-Agent；无法完整复现其他浏览器内核、操作系统、真实触摸或 DevTools 的全部功能。
-- 使用随机访问密码解锁，每次凭据有效期一小时。密码只提交到认证接口，凭据只保存在运行中的页面与浏览器工作线程中，不写入 URL 或浏览器持久存储。退出、到期或离开工具会关闭浏览环境，清理代理源站的 IndexedDB、网站存储和缓存；新会话开始前再次清理。异常关闭、浏览器崩溃等情况下，可能直到下次进入时才完成清理，不能将其视为浏览器原生无痕模式的完整替代。下载到电脑的文件不自动删除。
-- 网页、图片、脚本、接口、Cookie、表单与文件上传会通过 Worker 发送至目标网站，属于本站本地计算工具之外的明确例外。后端不建立浏览历史、Cookie 数据库或应用访问日志，不缓存私人页面；平台本身的网络和安全处理不属于应用清理范围。
-- 「Bing 简洁搜索」是独立的备用入口，读取 Bing 公开 RSS 结果，供个人非商业阅读。搜索和打开结果继续经过中转，保留原版 Bing 入口；结果数量和排序可能与原版不同。
-- 新会话默认进入 Bing 简洁搜索。启动时先在独立导航页清理旧会话，再启动新的浏览服务；卡住时显示具体启动阶段及超时信息，可使用「清理并重建」清空当前浏览数据并重新进入，无需在凭据有效期内重复输入密码。
-- 支持普通 HTTP/HTTPS 和 WebSocket 中转，视频采用流式转发与 Range 请求；表单和文件上传在浏览器内最多暂存 32 MiB，下载交由浏览器处理。Bing 搜索、米哈游登录、抖音视频分别需要实测；验证码、目标站限制和跨域机制可能影响兼容性。云原神的 WebRTC 音视频连接无法仅凭普通 HTTP/WebSocket 转发保证可用，设备模拟也不会改变这一限制。
-- 浏览器运行库使用 Scramjet 1.1.0（MIT）及其 bare-mux 2.1.9 接口，所有运行资源由浏览子域名本地提供，无外部 CDN 依赖。bare-mux 上游已标记弃用，当前固定版本用于匹配 Scramjet 的已发布接口；升级时应同步验证整个运行库。许可证随 `browse` 的 `/vendor/scramjet/LICENSE.txt`、`/vendor/bare-mux/LICENSE.txt` 发布。
-
-前端实现位于 `src/tools/browser/BrowserTool.vue`，样式以 `.browser-*` 限定。开发联调可通过 `VITE_BIN_API_ORIGIN` 和 `VITE_BIN_BROWSE_ORIGIN` 指定本地 Worker，生产默认使用上述域名。部署、免费配额、密钥轮换和后端测试命令见 `../bin-api/README.md`。
-
-2026-11-07 线上实测已验证 Bing 简洁搜索返回结果并打开 MDN，以及一条抖音公开视频的实际播放。原版 Bing 仍有结果区域不可见的问题，米哈游登录子页面为空，云原神登录与实际游玩未通过验收；完整记录在同级项目 `../bin-api/VERIFICATION.md`。
-
 ## Codex 对话加密字段清理
 
 地址 `/tools/codex-jsonl-cleaner`，分类「格式整理」。导入 UTF-8 JSONL 或粘贴 Codex / Codex CLI 导出的事件，每行必须是一个 JSON 对象；文件与文本上限均为 20 MB。支持 UTF-8 BOM、LF 与 CRLF，文件末尾单个换行不增加行数，内部空行会作为非法行报告。
@@ -201,7 +185,7 @@ Markdown 支持阅读预览和源码切换，最多预览 5 万字符；复制�
 
 ## 输入与使用范围
 
-- 除私人网页浏览器外，输入和选项只在当前组件内保留，不写入浏览器存储。工具计算不上传输入；徽章链接仅在主动打开时向对应服务发送项目名或自定义徽章内容。离开工具页或刷新会清空。网页浏览器的 Service Worker 仅注册在独立浏览子域名，个人主页与其他工具不注册离线缓存服务。
+- 输入和选项只在当前组件内保留，不写入浏览器存储。工具计算不上传输入；徽章链接仅在主动打开时向对应服务发送项目名或自定义徽章内容。离开工具页或刷新会清空。个人主页与其他工具不注册离线缓存服务。
 - 通用文本转换上限为 100 万字符，文本文件导入上限 5 MB；哈希文件上限 20 MB。较大的 Excel 文件、图片和复杂文档仍可能占用较多内存。
 - JSON 与相关格式转换沿用上游 JavaScript 解析规则；超过安全整数范围的编号应使用字符串，重复对象键会按解析结果合并。原工具的无损 JSON 排版实现已移除。
 - HTML 在不具备同源权限的沙盒中预览，默认关闭脚本；预览内容配置 CSP，阻止网络资源和连接，图片可用 Data URI。Markdown 预览净化 HTML，不自动加载外部图片。预览是本地查看工具，不是完整网站运行环境。

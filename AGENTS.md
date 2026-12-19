@@ -113,8 +113,6 @@ PDF 转 Word、Excel、PowerPoint 与 Markdown 位于 `src/tools/pdfconvert/`，
 
 在线 Office 编辑位于 `src/tools/office/OfficeEditorTool.vue`，清单为 `office/catalog.ts`，新建生成器为 `documents.ts`，与只读预览共用 `OfficeWorkspace.vue`；不得将 PDF 默认预览改为可编辑。编辑、图片与导出使用独立引擎的本地消息桥，不上传或持久保存输入；保留未下载修改提示、生成中的输入隔离和卸载清理。变更运行 `node scripts/check-tools.mjs`，构建后运行 `python3 scripts/check-office-editor-browser.py`，检查三种真实格式、图片与公式导出、重开、取消、退出、全屏和主题；共享组件变化还需运行 PDF 转换浏览器回归。
 
-私人网页浏览器是本地工具规则的例外：前端位于 `src/tools/browser/`，后端独立维护在同级 `../bin-api/`，通过密码保护的 Cloudflare Worker 访问目标网站。代理运行环境仅注册在 `browse.zxabinbina.cc.cd`，不能把其 Service Worker 注册到个人主页或 API 域名。保留临时会话、关闭与到期清理、来源校验、私网地址阻止及密钥不落前端的边界。新增后端 API 按 `src/modules/` 分模块维护；后端检查、联调与部署命令见该项目 README。不要将实际无法验证的第三方登录、视频或云游戏报告为通过。
-
 ### 小说书架
 
 书架路径为 `/book`，阅读地址为 `/books/*`，书目从 `src/books/library.json` 派生。页面、封面组件、浏览器进度、书签、排版设置和搜索在 `src/books/`，样式在 `src/style.css`；来源核对、导入与封面替换流程见 [docs/books.md](docs/books.md)。使用 `node scripts/import-books.mjs <TXT目录或文件> ...` 导入，不直接编辑正文分块，也不修改原始 TXT；人工书名别名、作者、简介和封面维护在 `src/books/overrides.json`。原文标题与位置保留在目录数据中；正文、番外和附记按组生成统一显示编号，独立标题的附加内容可以拆成目录项。损坏文本显式标记，不补写；调整分组保留旧进度和书签迁移。
