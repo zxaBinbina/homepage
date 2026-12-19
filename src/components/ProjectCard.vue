@@ -2,16 +2,23 @@
 import { computed } from 'vue'
 import { ArrowUpRight, Database, Server, ShieldCheck } from 'lucide-vue-next'
 import type { Project } from '../content'
+import { useLanguage } from '../composables/useLanguage'
+import { localizeProject } from '../i18n/projects'
 
 const props = withDefaults(
   defineProps<{
     project: Project
     heading?: 'h2' | 'h3'
+    localized?: boolean
   }>(),
-  { heading: 'h3' },
+  { heading: 'h3', localized: true },
 )
 
 const icons = { database: Database, server: Server, shield: ShieldCheck }
+const { language } = useLanguage()
+const project = computed(() =>
+  localizeProject(props.project, props.localized ? language.value : 'zh-CN'),
+)
 const youzaiLogo = { file: 'logocircle.webp', width: 800, height: 800 }
 const art = computed(
   () => props.project.image ?? (props.project.icon === 'youzai' ? youzaiLogo : undefined),
@@ -31,7 +38,11 @@ const asset = (name: string) => `/images/${name}`
     rel="noopener noreferrer"
     class="project-card"
     :class="`project-${project.id}`"
-    :aria-label="`${project.title}，${project.role}，${project.link}${project.url.startsWith('/') ? '' : '（在新标签页打开）'}`"
+    :aria-label="
+      props.localized && language === 'en'
+        ? `${project.title}, ${project.role}, ${project.link}${project.url.startsWith('/') ? '' : ' (opens in a new tab)'}`
+        : `${project.title}，${project.role}，${project.link}${project.url.startsWith('/') ? '' : '（在新标签页打开）'}`
+    "
     :aria-describedby="`project-desc-${project.id}`"
   >
     <div class="project-top">

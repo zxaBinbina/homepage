@@ -704,7 +704,7 @@ onBeforeUnmount(() => {
                     },
                   ]"
                   :data-piece-id="game.board[at - 1]!.id"
-                  ><b>{{ cardName(game.board[at - 1]!) }}</b
+                  ><b data-no-translate>{{ cardName(game.board[at - 1]!) }}</b
                   ><small>{{ cardCaption(game.board[at - 1]!) }}</small></span
                 >
                 <span v-else-if="camps.has(at - 1)" class="junqi-terrain" aria-hidden="true"
@@ -732,7 +732,7 @@ onBeforeUnmount(() => {
                 ]"
                 :style="flightStyle"
                 aria-hidden="true"
-                ><b>{{ flight.name }}</b
+                ><b data-no-translate>{{ flight.name }}</b
                 ><small>{{ flight.caption }}</small></span
               >
               <GameResult

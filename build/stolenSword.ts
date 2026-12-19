@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { build } from 'esbuild'
 import type { Plugin } from 'vite'
+import { withFrameLanguage } from './frameLanguage'
 
 const runtimePath = '/game-assets/stolen-sword/runtime.html'
 const licensePaths = ['public/licenses/stolen-sword.txt', 'public/licenses/zzfx.txt']
@@ -74,7 +75,7 @@ async function runtimeDocument(watch: (path: string) => void) {
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
-  return `<!doctype html>
+  return withFrameLanguage(`<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -95,7 +96,7 @@ window.addEventListener('error', () => parent.postMessage({ channel: 'homepage-s
 </script>
 <script>${result.outputFiles[0].text}</script>
 </body>
-</html>`
+</html>`)
 }
 
 export function stolenSwordAssets(): Plugin {

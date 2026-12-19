@@ -12,6 +12,10 @@ import { isProjectPage, isGazePage } from './pages'
 import { isGameId } from './games/catalog'
 import { isToolId } from './tools/catalog'
 import { isBookPage } from './books/catalog'
+import { useLanguage } from './composables/useLanguage'
+import { useFrameLanguage } from './i18n/useFrameLanguage'
+useFrameLanguage()
+const { language, t } = useLanguage()
 const route = useRoute()
 const myriad = computed(() => route.name === 'myriad')
 const header = ref<HTMLElement>()
@@ -65,7 +69,7 @@ function releasePageHeight() {
 </script>
 <template>
   <AnimatedCursor />
-  <a class="skip-link" href="#main">跳至内容</a>
+  <a class="skip-link" href="#main" :lang="language">{{ t('跳至内容', 'Skip to content') }}</a>
   <div
     ref="header"
     class="app-header-transition"

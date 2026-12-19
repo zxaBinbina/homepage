@@ -5,6 +5,9 @@ import ProjectCard from './components/ProjectCard.vue'
 import { profile, projects, projectCatalog } from './content'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteSticker from './components/SiteSticker.vue'
+import { translateUi, useLanguage } from './composables/useLanguage'
+import { localizeProject } from './i18n/projects'
+const { language } = useLanguage()
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const animations = new Map<Element, Animation>()
@@ -68,12 +71,21 @@ onBeforeUnmount(() => {
 const query = ref('')
 const matches = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
-  return projects.filter((project) =>
-    [project.title, project.description, project.repository, project.role, ...project.tags]
+  return projects.filter((project) => {
+    const localized = localizeProject(project, language.value)
+    return [
+      project.title,
+      project.description,
+      translateUi(localized.title),
+      translateUi(localized.description),
+      project.repository,
+      project.role,
+      ...project.tags,
+    ]
       .join(' ')
       .toLocaleLowerCase()
-      .includes(term),
-  )
+      .includes(term)
+  })
 })
 </script>
 

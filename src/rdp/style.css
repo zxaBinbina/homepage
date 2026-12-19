@@ -94,6 +94,12 @@
   align-items: center;
   padding-block: clamp(20px, 4vh, 44px) 36px;
 }
+.rdp-hero-copy {
+  min-width: 0;
+}
+html[lang='en'] .rdp-page h1 {
+  overflow-wrap: anywhere;
+}
 .rdp-page h1 {
   font-size: clamp(38px, 4.4vw, 64px);
   line-height: 1.22;
@@ -396,6 +402,13 @@
     width: 100%;
     justify-content: space-between;
     gap: var(--space-sm);
+  }
+  html[lang='en'] .rdp-header nav,
+  html[lang='en'] .rdp-nav-tools {
+    gap: var(--space-2xs);
+  }
+  html[lang='en'] .rdp-nav-tools > a {
+    display: none;
   }
   .rdp-deploy-card {
     padding: var(--space-xl);

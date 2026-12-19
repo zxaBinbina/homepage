@@ -262,7 +262,7 @@ function mountEditor(mode) {
     },
     editorConfig: {
       mode: edit ? 'edit' : 'view',
-      lang: 'zh',
+      lang: new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh',
       user: { id: 'viewer', name: '访客' },
       coEditing: { mode: 'fast', change: false },
       customization: { compactHeader: true, uiTheme, features: { featuresTips: false }, comments: false, help: false, plugins: false, feedback: false, autosave: false },

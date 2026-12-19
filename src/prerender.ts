@@ -9,10 +9,13 @@ import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import App from './App.vue'
 import { routes } from './router'
+import { translateUi, translateProjectHtml } from './composables/useLanguage'
 
 export async function render(path: string): Promise<string> {
   const router = createRouter({ history: createMemoryHistory(), routes })
   const app = createSSRApp(App)
+  app.config.globalProperties.$t = translateUi
+  app.config.globalProperties.$translateHtml = translateProjectHtml
   app.use(router)
   await router.push(path)
   await router.isReady()

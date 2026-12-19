@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-vue-next'
 import SegmentedControl from '../components/SegmentedControl.vue'
+import LanguageToggle from '../components/LanguageToggle.vue'
 import CollapsePanel from '../components/CollapsePanel.vue'
 import BookCover from './BookCover.vue'
 import ReaderParagraph from './ReaderParagraph.vue'
@@ -823,6 +824,7 @@ onBeforeUnmount(() => {
         ><span>{{ book.author }}</span>
       </div>
       <div class="reader-top-actions">
+        <LanguageToggle />
         <button
           class="reader-control reader-mobile-tools"
           type="button"

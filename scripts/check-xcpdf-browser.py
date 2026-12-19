@@ -32,10 +32,12 @@ with sync_playwright() as p:
         page.goto(base + '/tools/' + item['id'])
         expect(page.locator('.xcpdf-frame-wrap')).to_have_attribute('aria-busy','false', timeout=25000)
         expect(page.locator('main h1')).to_have_text(item['name'])
-        expect(page.get_by_role('link', name='MIT 开源许可', exact=True)).to_be_visible()
         f = page.frames[-1]
         expect(f.locator('[data-current]')).to_have_attribute('id',item['panel'])
         return f
+    page.goto(base + '/tool')
+    expect(page.locator('a[href="/licenses/xcpdf.txt"]')).to_be_visible()
+    assert page.request.get(base + '/licenses/xcpdf.txt').ok
     frame = open_tool(manifest['tools'][19])
     # Independent known fixture: two named pages around one blank page, embedded image and outline.
     data = bytes(frame.evaluate('''async image => {

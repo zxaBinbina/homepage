@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { build } from 'esbuild'
 import type { Plugin } from 'vite'
+import { withFrameLanguage } from './frameLanguage'
 import { localizeDriftMarkup, localizeDriftScript } from './driftDockChinese'
 
 const ids = ['drift-dock', 'elematter'] as const
@@ -149,7 +150,7 @@ async function arcadeDocument(id: ArcadeGameId, watch: (path: string) => void) {
       read(`${adapterRoot}/elematter.js`)
   }
   const notice = licenses.join('\n\n').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-  return `<!doctype html>
+  return withFrameLanguage(`<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -165,7 +166,7 @@ ${body}
 <script>${bridge}</script>
 <script>${script.replaceAll('</script', '<\\/script')}</script>
 </body>
-</html>`
+</html>`)
 }
 
 export function arcadeGameAssets(): Plugin {

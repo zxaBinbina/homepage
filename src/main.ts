@@ -3,8 +3,11 @@ import App from './App.vue'
 import { router } from './router'
 import './style.css'
 import { finishInitialLoading, failInitialLoading, waitForInitialStyles } from './loading/state'
+import { initializeLanguage, translateUi, translateProjectHtml } from './composables/useLanguage'
 const app = createApp(App).use(router)
-Promise.all([router.isReady(), waitForInitialStyles()])
+app.config.globalProperties.$t = translateUi
+app.config.globalProperties.$translateHtml = translateProjectHtml
+Promise.all([router.isReady(), waitForInitialStyles(), initializeLanguage()])
   .then(async () => {
     app.mount('#app')
     await nextTick()

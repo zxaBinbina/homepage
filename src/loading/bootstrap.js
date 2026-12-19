@@ -7,13 +7,30 @@
   const description = screen.querySelector('.site-loading-description')
   const retry = screen.querySelector('.site-loading-retry')
   const tasks = new Set(['boot'])
+  document.documentElement.dataset.siteBoot = 'pending'
   let initial = true
   let showTimer
   let slowTimer
   let hideTimer
   let failed = null
+  function english() {
+    if (location.pathname.startsWith('/projects/gaze')) return false
+    if (document.documentElement.lang === 'en') return true
+    try {
+      return localStorage.getItem('homepage-language') === 'en'
+    } catch {
+      return false
+    }
+  }
+  const text = (chinese, englishText) => (english() ? englishText : chinese)
 
   function showRetry(visible) {
+    screen.lang = english() ? 'en' : 'zh-CN'
+    retry.textContent = text('重新加载', 'Reload')
+    screen.querySelector('.site-loading-label').textContent = text(
+      'a彬彬a · 在代码与方块之间',
+      'zxabinbina · Between code and blocks',
+    )
     screen.dataset.retry = String(visible)
     retry.inert = !visible
     retry.setAttribute('aria-hidden', String(!visible))
@@ -36,15 +53,22 @@
     failed = null
     screen.dataset.mode = initial ? 'initial' : 'navigation'
     screen.dataset.state = 'waiting'
-    title.textContent = initial ? '正在搭建这一页' : '正在打开下一页'
-    description.textContent = initial ? '一点点准备，马上见面。' : '页面正在准备，请稍等片刻。'
+    title.textContent = initial
+      ? text('正在搭建这一页', 'Getting this page ready')
+      : text('正在打开下一页', 'Opening the next page')
+    description.textContent = initial
+      ? text('一点点准备，马上见面。', 'Just a few finishing touches. See you soon.')
+      : text('页面正在准备，请稍等片刻。', 'The page is loading. Please wait a moment.')
     showRetry(false)
     if (!screen.hidden) show()
     else showTimer = setTimeout(show, 500)
     slowTimer = setTimeout(() => {
       description.textContent = initial
-        ? '加载比平时久一些，可以继续等待或重新加载。'
-        : '加载较慢，可稍等或重试。'
+        ? text(
+            '加载比平时久一些，可以继续等待或重新加载。',
+            'This is taking longer than usual. You can wait or reload.',
+          )
+        : text('加载较慢，可稍等或重试。', 'Loading is slow. You can wait or try again.')
       showRetry(true)
     }, 10000)
   }
@@ -52,6 +76,7 @@
   function settle() {
     if (tasks.size || failed) return
     initial = false
+    delete document.documentElement.dataset.siteBoot
     clearTimeout(showTimer)
     clearTimeout(slowTimer)
     screen.dataset.visible = 'false'
@@ -80,10 +105,13 @@
     clearTimeout(slowTimer)
     clearTimeout(hideTimer)
     screen.dataset.state = 'error'
-    title.textContent = '这一页暂时没能加载'
+    title.textContent = text('这一页暂时没能加载', 'This page could not load')
     description.textContent = initial
-      ? '请检查网络后重新加载，也可以稍后再来。'
-      : '请检查网络后重新加载。'
+      ? text(
+          '请检查网络后重新加载，也可以稍后再来。',
+          'Check your connection and reload, or come back later.',
+        )
+      : text('请检查网络后重新加载。', 'Check your connection and reload.')
     showRetry(true)
     show()
   }

@@ -6,21 +6,29 @@ import SiteSticker from '../components/SiteSticker.vue'
 import SegmentedControl from '../components/SegmentedControl.vue'
 import AppIcon from './freemium/components/AppIcon.vue'
 import { toolCatalog, toolIds } from './catalog'
+import { useLanguage, translateUi } from '../composables/useLanguage'
+const { language } = useLanguage()
 const query = ref('')
 const category = ref('全部')
 const categories = ['全部', ...new Set(toolIds.map((id) => toolCatalog[id].category))]
-const sortedToolIds = [...toolIds].sort((a, b) =>
-  toolCatalog[a].name.localeCompare(toolCatalog[b].name, 'zh-CN', {
-    numeric: true,
-    sensitivity: 'base',
-  }),
+const sortedToolIds = computed(() =>
+  [...toolIds].sort((a, b) =>
+    translateUi(toolCatalog[a].name).localeCompare(
+      translateUi(toolCatalog[b].name),
+      language.value,
+      {
+        numeric: true,
+        sensitivity: 'base',
+      },
+    ),
+  ),
 )
 /* UI-FIX P2-8 · 长列表之外补一组常用入口，减少翻找成本。从 toolIds 过滤以保留键类型。 */
 const quickToolIds = toolIds.filter((id) =>
   ['json-formatter', 'qr-code', 'color-converter', 'regex-tester', 'base64'].includes(id),
 )
 const matches = computed(() =>
-  sortedToolIds.filter((id) => {
+  sortedToolIds.value.filter((id) => {
     const tool = toolCatalog[id]
     return (
       (category.value === '全部' || tool.category === category.value) &&
@@ -29,7 +37,9 @@ const matches = computed(() =>
         .toLowerCase()
         .split(/\s+/)
         .every((word) =>
-          `${tool.name} ${tool.description} ${tool.keywords}`.toLowerCase().includes(word),
+          `${tool.name} ${tool.description} ${tool.keywords} ${translateUi(tool.name)} ${translateUi(tool.description)}`
+            .toLowerCase()
+            .includes(word),
         )
     )
   }),

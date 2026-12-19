@@ -49,6 +49,8 @@
 | [src/router.ts](src/router.ts)                                             | 站内无刷新导航、历史滚动恢复、运行时元信息         |
 | [src/pages.ts](src/pages.ts)                                               | 页面路径表，工具路径由工具目录自动派生             |
 | [src/content.ts](src/content.ts)                                           | 个人资料、项目文案和链接                           |
+| [src/i18n/](src/i18n/)                                                     | 本地英文词典、人工校正与沙盒语言同步               |
+| [src/composables/useLanguage.ts](src/composables/useLanguage.ts)           | 语言偏好、原址切换与 Gaze 中文隔离                 |
 | [src/composables/useTheme.ts](src/composables/useTheme.ts)                 | 主题与配色状态：三种模式、持久化与跟随系统         |
 | [src/utils/themeTransition.ts](src/utils/themeTransition.ts)               | 全局颜色过渡、连续切换与减少动态效果清理           |
 | [src/utils/motion.ts](src/utils/motion.ts)                                 | 统一 JS 动效曲线常量与运行时 token 读取            |
@@ -84,6 +86,8 @@
 不要直接编辑 `dist/`、`node_modules/`、`*.tsbuildinfo` 或测试生成的截图来实现修改。样式调整不需要刷新 `src/data/music.json`；只有任务涉及歌单更新时才运行同步。格式化仅覆盖本次修改的文件。
 
 ### 站内路由
+
+中英文界面保持原 URL，由 `useLanguage.ts` 与 `build/localization.ts` 处理显示文字，维护方式见 [语言说明](docs/language.md)。Gaze 中文站点不翻译，小说原文与用户输入 / 导出内容不参与翻译。新增原样展示区域使用 `data-no-translate`，不要将翻译应用到 `v-model`、规则标识、路由或组件键。语言变更构建后运行 `python3 scripts/check-language.py`，并按受影响范围运行共享检查。
 
 `src/App.vue` 通过 `RouterView` 展示页面，主页和目录共用持久挂载的 `SiteHeader.vue`。`src/router.ts` 处理同源已注册页面的普通点击、历史记录与滚动恢复，保留原生链接和新标签页操作。跨页导航后将焦点移到正文，锚点定位继续预留 `110px`；前进 / 后退优先恢复原阅读位置。RDP 概览与 Wiki 切换时复用 `src/rdp/App.vue`，保留导航与页脚，只重新挂载正文；导航不重复播放入场动画。正文切换后重新观察滚动显现元素，目录监听和认证演示随正文挂载、卸载而初始化或清理。页面切换同步更新标题、分享元信息、favicon 和 `rdp-site` 正文样式标记。非根页面使用不带末尾斜线的路径；构建生成同名 `.html` 供无扩展名地址访问，并生成旧地址的 301 重定向。开发与构建预览服务采用相同的地址规范。
 

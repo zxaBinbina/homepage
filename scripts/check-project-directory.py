@@ -68,6 +68,7 @@ with sync_playwright() as p:
   for theme in ['dark','light']:
    page.evaluate('([palette, theme]) => { localStorage.setItem("homepage-palette", palette); localStorage.setItem("homepage-theme", theme); }', [palette, theme])
    page.reload()
+   expect(page.locator('.directory-main')).to_be_visible()
    expect(page.locator('html')).to_have_attribute('data-theme', theme)
    expect(page.locator('html')).to_have_attribute('data-palette', palette)
    expect(page.locator('.project-card')).to_have_count(project_count)
@@ -80,9 +81,9 @@ with sync_playwright() as p:
     assert columns == (1 if w <= 480 else 2), (palette,theme,w,columns)
     for card_id in ['sptl', *github_projects]:
      card = page.locator(f'.project-{card_id}')
-     art = card.locator('.project-logo-art').bounding_box()
-     title = card.locator('h2').bounding_box()
-     assert art['y'] + art['height'] < title['y'], (palette,theme,w,card_id)
+     # Read both bounds in one frame while resize/scroll restoration may still run.
+     art, title = card.evaluate("card => [card.querySelector('.project-logo-art'), card.querySelector('h2')].map(el => el.getBoundingClientRect().toJSON())")
+     assert art['y'] + art['height'] < title['y'], (palette,theme,w,card_id,art,title)
     if palette == 'fufu-blue' and w in [390,1440]:
      page.screenshot(path=f'artifacts/project-directory-{theme}-{w}.png',full_page=True)
  page.goto(base+'/')

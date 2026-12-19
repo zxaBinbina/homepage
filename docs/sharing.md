@@ -51,6 +51,8 @@ RDP Access Auth 官网和 Wiki 的标题与简介由 `site.config.ts` 的 `proje
 
 站内无刷新切换时，`src/router.ts` 复用 `createSiteMeta` 更新浏览器标题、description、canonical、Open Graph、QQ 标签及 favicon。`vite.config.ts` 将同一 `SITE_URL` 注入客户端，确保运行时与 EJS 构建结果一致。分享平台直接请求各页面时仍可从 HTML 源码获取完整标签。
 
+中英文切换沿用同一 URL 和 canonical，不生成 `/en` 页面或语言查询参数。英文选择保存在访客浏览器的 `homepage-language` 中，运行时同步更新各页面标题、简介、Open Graph 语言与图片说明、QQ 名称及 JSON-LD 语言，英文品牌名为 `zxabinbina`；Gaze 保持中文，小说书名、简介与小说实体保持原文。构建预渲染与分享平台直接抓取使用默认中文，无法读取访客的本地语言选择。范围与维护方式见 [语言说明](language.md)。
+
 页面路径统一不带末尾斜线，canonical 与 `og:url` 直接复用 `src/pages.ts` 的路径。构建输出为根 `index.html`、`project.html`、`projects/rdp-access-auth.html`、`projects/rdp-access-auth/wiki.html`；Workers 静态资源以无 `.html` 的地址提供页面，自动生成的 `_redirects` 将旧的带斜线与 `/index.html` 地址转到规范地址。部署时保留该文件。
 
 SPTL 子页 `/projects/SPTL` 的标题、简介和分享封面由 `site.config.ts` 提供，浏览器图标为

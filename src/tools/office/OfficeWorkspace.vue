@@ -3,6 +3,8 @@ import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { Maximize, Minimize } from 'lucide-vue-next'
 import { useTheme } from '../../composables/useTheme'
 import { OfficeViewer } from './office-viewer.mjs'
+import { useLanguage } from '../../composables/useLanguage'
+const { language, t } = useLanguage()
 
 const props = defineProps<{ name: string; bytes: Uint8Array; editable?: boolean }>()
 const emit = defineEmits<{
@@ -64,9 +66,16 @@ async function open() {
     sourceHref.value = new URL('source/index.html', url).href
     const active = new OfficeViewer(container.value, {
       url,
-      title: `${props.name} · Office ${props.editable ? '文档编辑' : '文件预览'}`,
+      title: t(
+        `${props.name} · Office ${props.editable ? '文档编辑' : '文件预览'}`,
+        `${props.name} · Office ${props.editable ? 'editor' : 'preview'}`,
+      ),
       timeoutMs: 90000,
-      params: { x2t: 'prebuilt', theme: light.value ? 'light' : 'dark' },
+      params: {
+        x2t: 'prebuilt',
+        theme: light.value ? 'light' : 'dark',
+        lang: language.value === 'en' ? 'en' : 'zh',
+      },
     })
     viewer = active
     timer = setTimeout(() => {

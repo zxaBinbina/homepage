@@ -1,4 +1,7 @@
 /* Inlined into every HTML shell: available even when the app's JS or CSS is delayed. */
+html[data-site-boot='pending'] #app {
+  display: none;
+}
 :root {
   --loading-bg: #141521;
   --loading-panel: #1b1d2b;

@@ -186,7 +186,10 @@
           const button = panel.querySelector('#unlock-btn')
           const status = panel.querySelector('#unlock-status')
           const guard = () => {
-            if (status.textContent.startsWith('正在检测') && !button.disabled)
+            if (
+              (window.siteOriginalText?.(status) ?? status.textContent).startsWith('正在检测') &&
+              !button.disabled
+            )
               button.disabled = true
           }
           new MutationObserver(guard).observe(panel, {

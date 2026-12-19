@@ -4,6 +4,7 @@ import { isGameId, gameCatalog } from './src/games/catalog'
 import { gazeGuide } from './src/gaze/catalog'
 import { errorCatalog, isErrorPage } from './src/errors/catalog'
 import { isBookPage, bookForPage } from './src/books/catalog'
+import { translateEnglish } from './src/i18n/translate'
 export const siteContent = {
   title: 'a彬彬a · 在代码与方块之间',
   description:
@@ -79,7 +80,11 @@ function gazePageMeta(page: PageName) {
   }
 }
 
-export function createSiteMeta(baseUrl = siteContent.url, page: PageName = 'home') {
+export function createSiteMeta(
+  baseUrl = siteContent.url,
+  page: PageName = 'home',
+  language: 'zh-CN' | 'en' = 'zh-CN',
+) {
   const url = new URL(baseUrl)
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
     throw new Error('SITE_URL 必须是不包含登录信息、查询参数和锚点的 HTTPS 网站地址')
@@ -111,6 +116,7 @@ export function createSiteMeta(baseUrl = siteContent.url, page: PageName = 'home
               : isGazePage(page)
                 ? gazePageMeta(page)
                 : projectPages[page]
+  const english = language === 'en' && !isGazePage(page)
   const image =
     page === 'sptl'
       ? {
@@ -139,27 +145,49 @@ export function createSiteMeta(baseUrl = siteContent.url, page: PageName = 'home
           : siteContent
   return {
     ...siteContent,
-    imageAlt: image.imageAlt,
+    imageAlt: english
+      ? image === siteContent
+        ? 'zxabinbina · Between code and blocks, create something different'
+        : translateEnglish(image.imageAlt)
+      : image.imageAlt,
     imageType: image.imageType,
     imageWidth: image.imageWidth,
     imageHeight: image.imageHeight,
-    title: content.title,
+    title: english
+      ? page === 'home'
+        ? 'zxabinbina · Between Code and Blocks'
+        : isBookPage(page)
+          ? `${bookForPage(page).title} · Books · zxabinbina`
+          : translateEnglish(content.title)
+      : content.title,
     robots: isErrorPage(page) ? 'noindex' : 'index, follow, max-image-preview:large',
-    description: content.description,
+    description: english
+      ? page === 'home'
+        ? "Hi, I'm zxabinbina. Between code and blocks, I create something different. Explore my development projects and the Youzai World Minecraft server."
+        : isBookPage(page)
+          ? content.description
+          : translateEnglish(content.description)
+      : content.description,
+    language: english ? 'en' : 'zh-CN',
+    name: english ? 'zxabinbina · Personal Website' : siteContent.name,
     url: page === 'home' ? url.href : new URL(pages[page].slice(1), url).href,
     image: new URL(image.image, url).href,
   }
 }
 
-export function createStructuredData(baseUrl = siteContent.url, page: PageName = 'home') {
-  const home = createSiteMeta(baseUrl)
-  const meta = createSiteMeta(baseUrl, page)
+export function createStructuredData(
+  baseUrl = siteContent.url,
+  page: PageName = 'home',
+  language: 'zh-CN' | 'en' = 'zh-CN',
+) {
+  const home = createSiteMeta(baseUrl, 'home', language)
+  const meta = createSiteMeta(baseUrl, page, language)
   const website = {
     '@type': 'WebSite',
     '@id': `${home.url}#website`,
     url: home.url,
     name: home.name,
-    inLanguage: 'zh-CN',
+    inLanguage: home.language,
   }
   const webpage = {
     '@type':
@@ -170,7 +198,7 @@ export function createStructuredData(baseUrl = siteContent.url, page: PageName =
     url: meta.url,
     name: meta.title,
     description: meta.description,
-    inLanguage: 'zh-CN',
+    inLanguage: meta.language,
     isPartOf: { '@id': `${home.url}#website` },
     primaryImageOfPage: { '@type': 'ImageObject', url: meta.image },
   }
@@ -178,22 +206,28 @@ export function createStructuredData(baseUrl = siteContent.url, page: PageName =
   const entity = isToolId(page)
     ? {
         '@type': 'SoftwareApplication',
-        name: toolCatalog[page].name,
+        name:
+          meta.language === 'en'
+            ? translateEnglish(toolCatalog[page].name)
+            : toolCatalog[page].name,
         url: meta.url,
         description: meta.description,
         applicationCategory: 'WebApplication',
         operatingSystem: 'Any',
-        inLanguage: 'zh-CN',
+        inLanguage: meta.language,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
       }
     : isGameId(page)
       ? {
           '@type': 'VideoGame',
-          name: gameCatalog[page].name,
+          name:
+            meta.language === 'en'
+              ? translateEnglish(gameCatalog[page].name)
+              : gameCatalog[page].name,
           url: meta.url,
           description: meta.description,
           applicationCategory: 'GameApplication',
-          inLanguage: 'zh-CN',
+          inLanguage: meta.language,
           playMode: 'SinglePlayer',
         }
       : isBookPage(page)

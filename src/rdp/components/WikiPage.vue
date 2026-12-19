@@ -20,6 +20,7 @@ import WikiCodeBlock from './WikiCodeBlock.vue'
 import CollapsePanel from '../../components/CollapsePanel.vue'
 import AnimatedDetails from '../../components/AnimatedDetails.vue'
 import '../wiki.css'
+import { translateUi } from '../../composables/useLanguage'
 const article = ref<HTMLElement>()
 const toc = ref<HTMLElement>()
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -33,7 +34,9 @@ const tocVisible = computed(() => wide.value || menuOpen.value)
 const groups = ['开始部署', '使用与维护', '了解项目']
 const results = computed(() =>
   content.sections.filter((section) =>
-    section.search.toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase()),
+    `${section.search} ${translateUi(section.search)}`
+      .toLocaleLowerCase()
+      .includes(query.value.trim().toLocaleLowerCase()),
   ),
 )
 function keepActiveVisible() {

@@ -16,6 +16,7 @@ export const partners = [
     url: 'https://csituka.top',
     domain: 'csituka.top',
     description: '去伙伴的个人空间坐坐，打个招呼。',
+    englishDescription: 'Drop by a friend’s personal space and say hello.',
   },
 ]
 
@@ -26,6 +27,7 @@ export const aiAssistants = [
     image: 'company/chatgpt.svg',
     url: 'https://chatgpt.com',
     description: '聊想法，找灵感',
+    englishDescription: 'Discuss ideas and find inspiration',
   },
   {
     id: 'claude',
@@ -33,6 +35,7 @@ export const aiAssistants = [
     image: 'company/claude.svg',
     url: 'https://claude.ai',
     description: '推敲文字，梳理思路',
+    englishDescription: 'Refine writing and organize thoughts',
   },
   {
     id: 'deepseek',
@@ -40,6 +43,7 @@ export const aiAssistants = [
     image: 'company/deepseek.svg',
     url: 'https://chat.deepseek.com',
     description: '拆解问题，探索解法',
+    englishDescription: 'Break down problems and explore solutions',
   },
   {
     id: 'glm',
@@ -47,6 +51,7 @@ export const aiAssistants = [
     image: 'company/glm.svg',
     url: 'https://chatglm.cn',
     description: '中文交流，代码协作',
+    englishDescription: 'Chat in Chinese and collaborate on code',
   },
 ]
 

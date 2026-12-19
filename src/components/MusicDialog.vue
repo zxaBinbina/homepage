@@ -2,6 +2,8 @@
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { X } from 'lucide-vue-next'
 import NeteaseIcon from './NeteaseIcon.vue'
+import { useLanguage } from '../composables/useLanguage'
+const { language, t } = useLanguage()
 
 // The player (and its 81KB playlist snapshot) loads on the first popover open
 // instead of travelling inside the entry bundle for every visitor.
@@ -103,13 +105,21 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-labelledby="music-popover-title"
       class="music-popover"
+      :lang="language"
       :style="panelStyle"
       @beforetoggle="beforeToggle"
     >
       <div class="music-popover-surface">
         <div class="music-popover-header">
-          <h2 id="music-popover-title"><NeteaseIcon />网易云音乐</h2>
-          <button class="icon-button" aria-label="关闭音乐播放器" autofocus @click="close">
+          <h2 id="music-popover-title">
+            <NeteaseIcon />{{ t('网易云音乐', 'NetEase Cloud Music') }}
+          </h2>
+          <button
+            class="icon-button"
+            :aria-label="t('关闭音乐播放器', 'Close music player')"
+            autofocus
+            @click="close"
+          >
             <X :size="17" />
           </button>
         </div>

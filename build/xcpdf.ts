@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import { xcpdfUiColors, xcpdfUiValue } from './xcpdfUiTheme'
+import { withFrameLanguage } from './frameLanguage'
 
 const sourcePath = 'third_party/xcpdf/upstream.html'
 const runtimePath = '/tool-assets/xcpdf/runtime.html'
@@ -45,7 +46,7 @@ export function xcpdfDocument(): string {
   css = css.replace(/var\(--shadow\)/g, 'var(--xcpdf-shadow)')
   const bridge = readFileSync('src/tools/xcpdf/bridge.js', 'utf8')
   const overrides = readFileSync('src/tools/xcpdf/frame.css', 'utf8')
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+  return withFrameLanguage(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; worker-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -58,7 +59,7 @@ ${scripts
   .filter((_, i) => i !== decoder)
   .map((script) => `<script>${script}</script>`)
   .join('\n')}
-</body></html>`
+</body></html>`)
 }
 
 export function xcpdfAssets(): Plugin {

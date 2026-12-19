@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
+import { withFrameLanguage } from './frameLanguage'
 
 const sourcePath = 'third_party/saltline/saltline-cn.html'
 const runtimePath = '/game-assets/saltline/runtime.html'
@@ -27,8 +28,8 @@ export function saltlineDocument(): string {
 <meta http-equiv="Content-Security-Policy" content="${policy}">`,
   )
   const bridge = readFileSync('src/games/saltline/bridge.js', 'utf8')
-  return `${source}\n<pre hidden id="third-party-notices">${notice}</pre>
-<script>${bridge}</script>`
+  return withFrameLanguage(`${source}\n<pre hidden id="third-party-notices">${notice}</pre>
+<script>${bridge}</script>`)
 }
 
 export function saltlineAssets(): Plugin {

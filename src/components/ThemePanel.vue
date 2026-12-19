@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, useId, watch } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, useId, watch } from 'vue'
 import { Palette, Moon, Sun, Monitor } from 'lucide-vue-next'
 import SegmentedControl from './SegmentedControl.vue'
 import { useTheme, type ColorPalette, type ThemeMode } from '../composables/useTheme'
+import { useLanguage } from '../composables/useLanguage'
+const { language, t } = useLanguage()
 
 /* 明暗模式与配色方案合并为一个入口：点击打开统一面板，面板内两组分段控件分别选择。
    配色组在前沿用原配色弹窗的视觉位置，明暗组作为新增分组置于其下并以细线分隔。 */
@@ -16,15 +18,21 @@ let alignmentFrame = 0
 let alignmentObserver: ResizeObserver | undefined
 const panelId = useId()
 
-const modes = [
-  { value: 'dark', label: '深色', id: 'theme-mode-dark' },
-  { value: 'light', label: '浅色', id: 'theme-mode-light' },
-  { value: 'auto', label: '自动', id: 'theme-mode-auto' },
-] as const
-const palettes = [
-  { value: 'fufu-blue', label: '芙芙蓝' },
-  { value: 'hutao-red', label: '胡桃红' },
-] as const
+const modes = computed(
+  () =>
+    [
+      { value: 'dark', label: t('深色', 'Dark'), id: 'theme-mode-dark' },
+      { value: 'light', label: t('浅色', 'Light'), id: 'theme-mode-light' },
+      { value: 'auto', label: t('自动', 'System'), id: 'theme-mode-auto' },
+    ] as const,
+)
+const palettes = computed(
+  () =>
+    [
+      { value: 'fufu-blue', label: t('芙芙蓝', 'Furina Blue') },
+      { value: 'hutao-red', label: t('胡桃红', 'Hu Tao Red') },
+    ] as const,
+)
 
 function chooseMode(next: ThemeMode) {
   setThemeMode(next)
@@ -87,15 +95,15 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="palette-picker theme-panel">
+  <div ref="root" class="palette-picker theme-panel" :lang="language">
     <button
       ref="trigger"
       class="icon-button palette-toggle theme-toggle"
       type="button"
       :data-mode="mode"
       :data-palette="palette"
-      aria-label="主题设置"
-      title="主题设置"
+      :aria-label="t('主题设置', 'Theme settings')"
+      :title="t('主题设置', 'Theme settings')"
       aria-haspopup="dialog"
       :aria-controls="open ? panelId : undefined"
       :aria-expanded="open"
@@ -115,13 +123,13 @@ onBeforeUnmount(() => {
         class="palette-popover theme-panel-popover"
         :style="{ right: popoverRight }"
         role="dialog"
-        aria-label="主题设置"
+        :aria-label="t('主题设置', 'Theme settings')"
       >
-        <p class="palette-popover-title">配色方案</p>
+        <p class="palette-popover-title">{{ t('配色方案', 'Color palette') }}</p>
         <SegmentedControl
           :model-value="palette"
           :options="palettes"
-          label="配色方案"
+          :label="t('配色方案', 'Color palette')"
           class="palette-options"
           item-class="palette-option"
           semantics="buttons"
@@ -136,11 +144,11 @@ onBeforeUnmount(() => {
             <span>{{ option.label }}</span>
           </template>
         </SegmentedControl>
-        <p class="palette-popover-title theme-panel-title">明暗模式</p>
+        <p class="palette-popover-title theme-panel-title">{{ t('明暗模式', 'Appearance') }}</p>
         <SegmentedControl
           :model-value="mode"
           :options="modes"
-          label="明暗模式"
+          :label="t('明暗模式', 'Appearance')"
           class="theme-mode-options"
           item-class="theme-mode-option"
           semantics="buttons"

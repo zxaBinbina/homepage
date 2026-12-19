@@ -45,6 +45,9 @@ try:
         context = browser.new_context(color_scheme='dark',viewport={'width':1440,'height':1000})
         def site(route):
             parsed = urlparse(route.request.url)
+            if parsed.path == '/api/visitor':
+                route.fulfill(json={'ip': '192.0.2.1', 'location': None})
+                return
             if parsed.path == '/api/music/lyrics':
                 response = route.fetch(url=f'http://127.0.0.1:{PORT}{parsed.path}?{parsed.query}')
                 route.fulfill(response=response)
@@ -89,7 +92,7 @@ try:
         names=page.locator('.music-track-name>span:first-child').all_text_contents()
         assert names==[track['title'] for track in MUSIC['tracks']]
         assert page.locator('.music-track[aria-pressed=true] .music-track-name').inner_text().startswith('飞鼠')
-        assert page.locator('.music-track').first.locator('.music-vip').inner_text()=='VIP'
+        assert page.locator('.music-track').first.locator('.music-vip').count() == int(MUSIC['tracks'][0]['vip'])
         page.get_by_role('button',name='展开或收起歌单',exact=True).click()
         page.wait_for_timeout(250)
         page.wait_for_function('document.querySelector(".music-popover").getBoundingClientRect().width <= 380', timeout=2000)

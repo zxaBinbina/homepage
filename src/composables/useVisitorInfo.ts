@@ -36,7 +36,12 @@ export function useVisitorInfo() {
       )
         throw new Error('Invalid visitor response')
       if (active && !current.signal.aborted) {
-        cachedVisitor = { ip: data.ip, location: data.location }
+        cachedVisitor = {
+          ip: data.ip,
+          location: data.location,
+          locationEn:
+            'locationEn' in data && typeof data.locationEn === 'string' ? data.locationEn : null,
+        }
         visitor.value = cachedVisitor
       }
     } catch {

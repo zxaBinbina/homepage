@@ -1,4 +1,4 @@
-import { nextTick } from 'vue'
+import { nextTick, watch } from 'vue'
 import {
   createRouter,
   createWebHistory,
@@ -16,6 +16,9 @@ import { isErrorPage } from './errors/catalog'
 import { isBookPage } from './books/catalog'
 import { waitForReaderNavigation } from './books/readingNavigation'
 import { createSiteMeta, createStructuredData, serializeStructuredData } from '../site.config'
+import { useLanguage, setChineseOnlyPage } from './composables/useLanguage'
+import { englishCatalog } from './i18n/translate'
+const { language } = useLanguage()
 
 const components = {
   home: () => import('./HomePage.vue'),
@@ -69,6 +72,21 @@ function hashTarget(hash: string) {
   } catch {
     return null
   }
+}
+
+function waitForInitialRender() {
+  if (document.documentElement.dataset.siteBoot !== 'pending') return Promise.resolve()
+  return new Promise<void>((resolve) => {
+    const observer = new MutationObserver(() => {
+      if (document.documentElement.dataset.siteBoot === 'pending') return
+      observer.disconnect()
+      resolve()
+    })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-site-boot'],
+    })
+  })
 }
 
 async function waitForHashTarget(hash: string) {
@@ -148,6 +166,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes,
   async scrollBehavior(to, from, savedPosition) {
+    await waitForInitialRender()
     await nextTick()
     const changedPage = to.name !== from.name
     if (changedPage && from.matched.length) {
@@ -219,24 +238,27 @@ router.afterEach(async (to, _from, failure) => {
 })
 router.onError((_error, to) => navigationLoads.get(to)?.fail())
 
-router.afterEach((to, _from, failure) => {
-  if (failure) return
+function updatePageMeta(to: RouteLocationNormalized) {
+  if (!to.name) return
   const page = to.name === 'unknown' ? 'error404' : (to.name as PageName)
-  const meta = createSiteMeta(import.meta.env.SITE_URL, page)
+  const meta = createSiteMeta(import.meta.env.SITE_URL, page, language.value)
   const project = isProjectPage(page)
   const gaze = isGazePage(page)
   document.title = meta.title
+  document.documentElement.lang = meta.language
   const structuredData = document.getElementById('site-structured-data')
   if (structuredData)
     structuredData.textContent = serializeStructuredData(
-      createStructuredData(import.meta.env.SITE_URL, page),
+      createStructuredData(import.meta.env.SITE_URL, page, language.value),
     )
   document.body.classList.toggle('rdp-site', project)
   const values = {
     'meta[name="robots"]': meta.robots,
     'meta[name="description"]': meta.description,
     'meta[property="og:title"]': meta.title,
+    'meta[property="og:site_name"]': meta.name,
     'meta[property="og:description"]': meta.description,
+    'meta[property="og:locale"]': meta.language === 'en' ? 'en_US' : 'zh_CN',
     'meta[property="og:url"]': meta.url,
     'meta[property="og:image"]': meta.image,
     'meta[property="og:image:secure_url"]': meta.image,
@@ -263,6 +285,15 @@ router.afterEach((to, _from, failure) => {
           : '/favicon.svg',
   )
   favicon?.setAttribute('type', project || page === 'sptl' ? 'image/png' : 'image/svg+xml')
+}
+router.afterEach((to, _from, failure) => {
+  if (!failure) {
+    setChineseOnlyPage(isGazePage(to.name))
+    updatePageMeta(to)
+  }
+})
+watch([language, englishCatalog], () => updatePageMeta(router.currentRoute.value), {
+  flush: 'sync',
 })
 
 /** Enhance regular links, including rendered Wiki content, without changing native link gestures. */

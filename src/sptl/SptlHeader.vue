@@ -1,18 +1,22 @@
 <script setup lang="ts">
 import { Github } from 'lucide-vue-next'
 import ThemePanel from '../components/ThemePanel.vue'
+import LanguageToggle from '../components/LanguageToggle.vue'
 import { sptlProject } from './content'
+import { useLanguage } from '../composables/useLanguage'
+const { language, t } = useLanguage()
 </script>
 
 <template>
-  <header class="sptl-header shell">
+  <header class="sptl-header shell" :lang="language">
     <a class="sptl-brand" href="/projects/SPTL" aria-label="SPTL 官网首页">
       <img src="/images/sptl.png" alt="" width="38" height="38" />
       <span>SPTL</span>
     </a>
     <nav aria-label="SPTL 导航">
-      <a class="sptl-install-link" href="/projects/SPTL#install">安装指南</a>
+      <a class="sptl-install-link" href="/projects/SPTL#install">{{ t('安装指南', 'Install') }}</a>
       <div class="sptl-nav-tools">
+        <LanguageToggle />
         <ThemePanel />
         <a
           class="icon-button"
@@ -109,6 +113,17 @@ nav > a {
   }
   nav {
     gap: var(--space-xs);
+  }
+}
+@media (max-width: 480px) {
+  .sptl-header .sptl-nav-tools > a {
+    display: none;
+  }
+  .sptl-header .sptl-install-link {
+    padding-inline: var(--space-xs);
+  }
+  .sptl-header .sptl-nav-tools {
+    gap: var(--space-2xs);
   }
 }
 </style>

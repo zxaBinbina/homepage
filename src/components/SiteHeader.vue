@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { Github, Menu, Rocket, X } from 'lucide-vue-next'
 import { profile } from '../content'
 import ThemePanel from './ThemePanel.vue'
 import MusicDialog from './MusicDialog.vue'
 import NeteaseIcon from './NeteaseIcon.vue'
+import LanguageToggle from './LanguageToggle.vue'
+import { useLanguage } from '../composables/useLanguage'
+const { language, t } = useLanguage()
 const props = withDefaults(
   defineProps<{
     home?: boolean
@@ -24,22 +27,22 @@ const musicOpen = ref(false)
 const musicPlaying = ref(false)
 const musicTrack = ref('')
 /* UI-FIX P0-4 · 站内核心栏目在前，聚合入口「万象导航」置末并由 CSS 弱化。 */
-const nav = [
-  { id: 'home', label: '首页' },
-  { id: 'projects', label: '项目' },
-  { id: 'tools', label: '工具' },
-  { id: 'games', label: '游戏' },
-  { id: 'books', label: '书架' },
-  { id: 'world', label: '悠哉世界' },
-  { id: 'myriad', label: '万象导航' },
-]
+const nav = computed(() => [
+  { id: 'home', label: t('首页', 'Home') },
+  { id: 'projects', label: t('项目', 'Projects') },
+  { id: 'tools', label: t('工具', 'Tools') },
+  { id: 'games', label: t('游戏', 'Games') },
+  { id: 'books', label: t('书架', 'Books') },
+  { id: 'world', label: t('悠哉世界', 'Youzai World') },
+  { id: 'myriad', label: t('万象导航', 'Myriad') },
+])
 /* UI-FIX P0-4 · 移动菜单补回「关于」，保持与首屏编号栏目的对应。 */
-const mobileItems = [
-  nav[0],
-  { id: 'about', label: '关于' },
-  ...nav.slice(1),
-  { id: 'contact', label: '联系我' },
-]
+const mobileItems = computed(() => [
+  nav.value[0]!,
+  { id: 'about', label: t('关于', 'About') },
+  ...nav.value.slice(1),
+  { id: 'contact', label: t('联系我', 'Contact') },
+])
 function navHref(id: string) {
   if (id === 'home') return '/'
   /* UI-FIX P0-4 · 「悠哉世界」统一指向站内介绍区块，官网入口留在该区块内。 */
@@ -85,13 +88,17 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <header class="header">
-    <a href="/" class="brand" :aria-label="`${profile.name}的首页`" @click="menuOpen = false"
+  <header class="header" :lang="language">
+    <a
+      href="/"
+      class="brand"
+      :aria-label="t(`${profile.name}的首页`, `zxabinbina's homepage`)"
+      @click="menuOpen = false"
       ><img :src="asset('avatar.png')" alt="" width="30" height="30" decoding="async" /><span
-        >{{ profile.name }}<span class="brand-dot">.</span></span
+        >{{ t(profile.name, 'zxabinbina') }}<span class="brand-dot">.</span></span
       ></a
     >
-    <nav class="desktop-nav" aria-label="主导航">
+    <nav class="desktop-nav" :aria-label="t('主导航', 'Main navigation')">
       <a
         v-for="item in nav"
         :key="item.id"
@@ -107,24 +114,33 @@ onBeforeUnmount(() => {
         href="https://travel.moe/go.html?travel=on"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="异次元之旅（在新标签页打开）"
-        title="去萌友的星球逛逛（在新标签页打开）"
+        :aria-label="
+          t('异次元之旅（在新标签页打开）', 'Discover a random site (opens in a new tab)')
+        "
+        :title="
+          t('去萌友的星球逛逛（在新标签页打开）', 'Visit a fellow creator (opens in a new tab)')
+        "
         @click="menuOpen = false"
       >
         <span class="nav-travel-icon" aria-hidden="true"><Rocket :size="16" /></span>
-        <span class="nav-travel-label">异次元之旅</span>
+        <span class="nav-travel-label">{{ t('异次元之旅', 'Site hop') }}</span>
       </a>
+      <LanguageToggle />
       <ThemePanel />
       <button
         ref="musicTrigger"
         class="icon-button music-toggle"
         :class="{ 'is-playing': musicPlaying }"
-        aria-label="打开网易云音乐播放器"
+        :aria-label="t('打开网易云音乐播放器', 'Open NetEase Cloud Music player')"
         aria-haspopup="dialog"
         :aria-expanded="musicOpen"
         aria-controls="music-popover"
         popovertarget="music-popover"
-        :title="musicPlaying && musicTrack ? `正在播放：${musicTrack}` : '网易云音乐'"
+        :title="
+          musicPlaying && musicTrack
+            ? t(`正在播放：${musicTrack}`, `Now playing: ${musicTrack}`)
+            : t('网易云音乐', 'NetEase Cloud Music')
+        "
         @click="openMusic"
       >
         <NeteaseIcon /></button
@@ -137,14 +153,16 @@ onBeforeUnmount(() => {
         title="GitHub"
         ><Github :size="19" /></a
       ><span class="nav-divider"></span
-      ><a :href="navHref('contact')" class="nav-contact button-glow">打个招呼</a
+      ><a :href="navHref('contact')" class="nav-contact button-glow">{{
+        t('打个招呼', 'Say hello')
+      }}</a
       ><button
         ref="menuToggle"
         class="icon-button mobile-toggle"
         :aria-expanded="menuOpen"
         aria-controls="mobile-nav"
-        :aria-label="menuOpen ? '关闭菜单' : '打开菜单'"
-        :title="menuOpen ? '关闭菜单' : '打开菜单'"
+        :aria-label="menuOpen ? t('关闭菜单', 'Close menu') : t('打开菜单', 'Open menu')"
+        :title="menuOpen ? t('关闭菜单', 'Close menu') : t('打开菜单', 'Open menu')"
         @click="toggleMenu"
       >
         <X v-if="menuOpen" :size="21" /><Menu v-else :size="21" />
@@ -161,7 +179,7 @@ onBeforeUnmount(() => {
         :inert="!menuOpen"
         id="mobile-nav"
         class="mobile-nav"
-        aria-label="移动导航"
+        :aria-label="t('移动导航', 'Mobile navigation')"
       >
         <!-- UI-FIX P0-4 · 移动菜单补回「关于」；打开时焦点由脚本送入首项。 -->
         <a

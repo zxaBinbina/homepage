@@ -5,6 +5,7 @@ import { compileRdpWiki } from './build/rdpWiki'
 import { gazeGuideIds } from './src/gaze/catalog'
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { localization } from './build/localization'
 import { pageTemplates } from './build/pageTemplates'
 import { toolAssets } from './build/toolAssets'
 import { xcpdfAssets } from './build/xcpdf'
@@ -117,6 +118,7 @@ export default defineConfig(({ mode, command }) => {
       stolenSwordAssets(),
       arcadeGameAssets(),
       officeViewerAssets(env.SITE_URL || siteContent.url),
+      localization(),
       vue(),
     ],
     base: './',

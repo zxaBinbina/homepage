@@ -881,6 +881,9 @@ button:disabled {
   }
 }
 @media (max-width: 480px) {
+  .header[lang='en'] .nav-travel {
+    display: none;
+  }
   .app-header-transition {
     width: calc(100% - 24px);
     border-radius: var(--radius-xl);
@@ -989,6 +992,33 @@ button:disabled {
   transition:
     background-color 220ms var(--motion-ease),
     color 220ms var(--motion-ease);
+}
+.language-toggle.icon-button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.header .nav-travel {
+  width: 44px;
+  padding: var(--space-xs);
+}
+.header .nav-travel-label {
+  display: none;
+}
+.header[lang='en'] .desktop-nav a {
+  padding-inline: var(--space-xs);
+}
+.header[lang='en'] {
+  gap: var(--space-xs);
+}
+.header[lang='en'] .desktop-nav {
+  gap: 0;
+  margin-left: 0;
+}
+.header[lang='en'] .header-actions {
+  gap: var(--space-2xs);
 }
 .palette-picker {
   position: relative;
@@ -1181,6 +1211,14 @@ button:disabled {
   top: 0;
   right: -136px;
 }
+.home-main[lang='en'] .hero-title {
+  width: min(100%, 1000px);
+}
+.home-main[lang='en'] .hero-sticker {
+  right: -32px;
+  top: -76px;
+  width: 96px;
+}
 .sticker-heading,
 .directory-heading {
   display: flex;
@@ -1216,6 +1254,9 @@ button:disabled {
     position: static;
     width: 72px;
     margin-bottom: -12px;
+  }
+  .home-main[lang='en'] .hero-sticker {
+    width: 72px;
   }
   .sticker-heading,
   .directory-heading {
@@ -2785,7 +2826,8 @@ h1 > span {
 /* 481–560px：桌面导航已隐藏，但 480px 的精简规则尚未生效。
    延续同一精简集合（GitHub / 分隔线 / CTA），避免 header 内容顶穿右边界。 */
 @media (min-width: 481px) and (max-width: 560px) {
-  .header-actions > .icon-button:not(.theme-toggle):not(.music-toggle):not(.mobile-toggle),
+  .header-actions
+    > .icon-button:not(.theme-toggle):not(.music-toggle):not(.mobile-toggle):not(.language-toggle),
   .header-actions .nav-contact,
   .nav-divider {
     display: none;
@@ -2801,7 +2843,8 @@ h1 > span {
   .assistant-list {
     grid-template-columns: minmax(0, 1fr);
   }
-  .header-actions > .icon-button:not(.theme-toggle):not(.music-toggle):not(.mobile-toggle),
+  .header-actions
+    > .icon-button:not(.theme-toggle):not(.music-toggle):not(.mobile-toggle):not(.language-toggle),
   .nav-divider {
     display: none;
   }
@@ -3259,6 +3302,12 @@ h1 > span {
 }
 
 @media (max-width: 360px) {
+  .header .brand img {
+    display: none;
+  }
+  .header .header-actions {
+    gap: var(--space-2xs);
+  }
   /* UI-FIX P1-5 · 320px 收纳纯装饰的外链入口、压缩英文标语间距，避免导航拥挤与折行。 */
   .nav-travel {
     display: none;
@@ -3919,15 +3968,20 @@ h1 > span {
   }
 }
 
-/* The book link needs a little more room before the shared navigation collapses. */
-/* UI-FIX NAV-3 · 折叠边界统一为 900px：桌面导航隐藏、汉堡按钮出现的同时，
-   移动菜单布局也必须在此断点生效。此前 .mobile-nav 样式只写在 ≤760px，
-   导致 761–900px 汉堡可点、9 个链接也已渲染，却被基础 display:none 藏起来。 */
+/* Chinese navigation collapses at 900px; longer English labels need 1100px. */
 @media (max-width: 900px) {
   .header .desktop-nav {
     display: none;
   }
   .header .mobile-toggle {
+    display: grid;
+  }
+}
+@media (max-width: 1100px) {
+  .header[lang='en'] .desktop-nav {
+    display: none;
+  }
+  .header[lang='en'] .mobile-toggle {
     display: grid;
   }
   .mobile-nav {
@@ -5369,6 +5423,8 @@ h1 > span {
   border: 1px solid var(--border);
 }
 .jay-characters :is(span, small) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: var(--muted);
   font-size: 11px;
   overflow-wrap: anywhere;
@@ -8294,7 +8350,7 @@ h1 > span {
   font-variant-numeric: tabular-nums;
 }
 .dd-toolbar-end .game-actions {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 .dd-arena {
   position: relative;
@@ -8922,6 +8978,7 @@ h1 > span {
   .dd-toolbar-end {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
   }
   .dd-multiplier {
     flex-direction: row;
@@ -12215,6 +12272,7 @@ h1 > span {
 }
 .library-heading h1 {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md);
   font-size: clamp(30px, 4vw, 42px);
@@ -12235,6 +12293,10 @@ h1 > span {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
+}
+.library-heading > div {
+  min-width: 0;
+  max-width: 100%;
 }
 .library-local {
   display: inline-flex;
@@ -12280,6 +12342,9 @@ h1 > span {
 .library-continue > a {
   margin-left: auto;
   flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 .book-read-button {
   display: inline-flex;

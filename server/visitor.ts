@@ -11,10 +11,10 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
 }
 
-function countryName(value: unknown): string {
+function countryName(value: unknown, language = 'zh-CN'): string {
   const code = text(value).toUpperCase()
   if (!/^[A-Z]{2}$/.test(code) || code === 'XX') return ''
-  return new Intl.DisplayNames(['zh-CN'], { type: 'region', fallback: 'none' }).of(code) || ''
+  return new Intl.DisplayNames([language], { type: 'region', fallback: 'none' }).of(code) || ''
 }
 
 export function visitorResponse(request: Request, connection: VisitorConnection): Response {
@@ -41,6 +41,16 @@ export function visitorResponse(request: Request, connection: VisitorConnection)
         ),
       ),
     ].join(' ') || null
-  const visitor: VisitorInfo = { ip, location }
+  const locationEn =
+    [
+      ...new Set(
+        [
+          countryName(connection.country, 'en'),
+          text(connection.region),
+          text(connection.city),
+        ].filter(Boolean),
+      ),
+    ].join(' ') || null
+  const visitor: VisitorInfo = { ip, location, locationEn }
   return Response.json(visitor, { headers })
 }

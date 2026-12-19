@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { Github } from 'lucide-vue-next'
 import ThemePanel from '../../components/ThemePanel.vue'
+import LanguageToggle from '../../components/LanguageToggle.vue'
 defineProps<{ view: 'rdp' | 'wiki' | 'downloads' }>()
 </script>
 <template>
   <header class="rdp-header shell">
     <a class="rdp-brand" href="/projects/rdp-access-auth"
-      ><img class="rdp-mark" src="/images/rdp-access-auth.png" alt="" width="38" height="38" decoding="async" />
+      ><img
+        class="rdp-mark"
+        src="/images/rdp-access-auth.png"
+        alt=""
+        width="38"
+        height="38"
+        decoding="async"
+      />
       <span>RDP <b>Access Auth</b></span></a
     >
     <nav aria-label="项目导航">
@@ -20,6 +28,7 @@ defineProps<{ view: 'rdp' | 'wiki' | 'downloads' }>()
         >下载</a
       >
       <div class="rdp-nav-tools">
+        <LanguageToggle />
         <ThemePanel class="rdp-theme" />
         <a
           class="icon-button"

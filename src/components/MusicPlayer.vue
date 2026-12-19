@@ -17,6 +17,8 @@ import {
 import music from '../data/music.json'
 import { mergeLyrics } from '../utils/lyrics'
 import type { LyricLine } from '../utils/lyrics'
+import { useLanguage } from '../composables/useLanguage'
+const { t } = useLanguage()
 
 const props = withDefaults(
   defineProps<{
@@ -50,7 +52,20 @@ const audio = ref<HTMLAudioElement>()
 const playing = ref(false)
 watch(playing, (value) => emit('playing', value))
 const loading = ref(false)
-const error = ref('')
+const errorKind = ref<'unavailable' | 'autoplay' | null>(null)
+const error = computed(() =>
+  errorKind.value === 'unavailable'
+    ? t(
+        '这首歌暂时无法在网页播放，可以试试下一首，或前往网易云收听。',
+        'This track is unavailable here. Try the next song or listen on NetEase Cloud Music.',
+      )
+    : errorKind.value === 'autoplay'
+      ? t(
+          '浏览器暂停了自动续播，请点击播放按钮继续。',
+          'Your browser paused automatic playback. Press play to continue.',
+        )
+      : '',
+)
 const position = ref(0)
 const duration = ref(0)
 const seekable = ref(false)
@@ -202,7 +217,11 @@ watch(
   { flush: 'post' },
 )
 const playLabel = computed(() =>
-  loading.value ? '取消加载' : playing.value ? '暂停音乐' : '播放音乐',
+  loading.value
+    ? t('取消加载', 'Cancel loading')
+    : playing.value
+      ? t('暂停音乐', 'Pause music')
+      : t('播放音乐', 'Play music'),
 )
 
 function formatTime(seconds: number) {
@@ -220,13 +239,13 @@ function onCoverError(event: Event) {
 function reportError() {
   loading.value = false
   playing.value = false
-  error.value = '这首歌暂时无法在网页播放，可以试试下一首，或前往网易云收听。'
+  errorKind.value = 'unavailable'
 }
 async function play() {
   const element = audio.value
   if (!element || props.suspended) return
   const request = ++playRequest
-  error.value = ''
+  errorKind.value = null
   loading.value = true
   if (element.error) element.load()
   try {
@@ -236,7 +255,7 @@ async function play() {
     loading.value = false
     if (cause instanceof DOMException && cause.name === 'AbortError') return
     if (cause instanceof DOMException && cause.name === 'NotAllowedError') {
-      error.value = '浏览器暂停了自动续播，请点击播放按钮继续。'
+      errorKind.value = 'autoplay'
     } else reportError()
   }
 }
@@ -264,7 +283,7 @@ async function selectTrack(nextIndex: number) {
   audio.value?.pause()
   playing.value = false
   loading.value = false
-  error.value = ''
+  errorKind.value = null
   position.value = 0
   duration.value = 0
   seekable.value = false
@@ -289,7 +308,7 @@ function onPlaying(event: Event) {
   if (!isCurrent(event)) return
   loading.value = false
   playing.value = true
-  error.value = ''
+  errorKind.value = null
 }
 function onPause(event: Event) {
   if (!isCurrent(event)) return
@@ -314,14 +333,17 @@ onBeforeUnmount(() => {
       'has-playlist': playlistVisible,
       'playlist-overlay': overlayPlaylist,
     }"
-    aria-label="网易云音乐播放器"
+    :aria-label="t('网易云音乐播放器', 'NetEase Cloud Music player')"
     :aria-busy="loading"
   >
     <div class="music-player-body" :inert="overlayPlaylist && listOpen">
       <div class="music-heading">
-        <span><Headphones :size="15" /> 听点音乐，慢慢逛。</span>
+        <span
+          ><Headphones :size="15" />
+          {{ t('听点音乐，慢慢逛。', 'Enjoy some music. Stay a while.') }}</span
+        >
         <a :href="music.url" target="_blank" rel="noopener noreferrer"
-          >我的网易云歌单 <ArrowUpRight :size="13"
+          >{{ t('我的网易云歌单', 'My NetEase playlist') }} <ArrowUpRight :size="13"
         /></a>
       </div>
       <div class="music-main">
@@ -332,7 +354,7 @@ onBeforeUnmount(() => {
               :key="current.id"
               :data-track-id="current.id"
               :src="cover"
-              :alt="`${current.album} 专辑封面`"
+              :alt="t(`${current.album} 专辑封面`, `Album cover for ${current.album}`)"
               width="76"
               height="76"
               loading="lazy"
@@ -347,16 +369,28 @@ onBeforeUnmount(() => {
           <span class="music-label"
             ><span class="music-equalizer" :class="{ 'is-playing': playing }" aria-hidden="true"
               ><i></i><i></i><i></i></span
-            >{{ playing ? '正在播放' : loading ? '正在加载' : '给此刻一点旋律' }}</span
+            >{{
+              playing
+                ? t('正在播放', 'Now playing')
+                : loading
+                  ? t('正在加载', 'Loading')
+                  : t('给此刻一点旋律', 'A melody for this moment')
+            }}</span
           >
           <div :key="`title-${current.id}`" class="music-title-row track-info-enter">
             <h3 :title="current.title">{{ current.title }}</h3>
-            <span v-if="current.vip" class="music-vip" aria-label="VIP 歌曲">VIP</span>
+            <span v-if="current.vip" class="music-vip" :aria-label="t('VIP 歌曲', 'VIP track')"
+              >VIP</span
+            >
           </div>
           <p :key="`artist-${current.id}`" class="track-info-enter">{{ current.artist }}</p>
         </div>
         <div class="music-controls">
-          <button class="music-icon-button" aria-label="上一首" @click="selectTrack(index - 1)">
+          <button
+            class="music-icon-button"
+            :aria-label="t('上一首', 'Previous track')"
+            @click="selectTrack(index - 1)"
+          >
             <SkipBack :size="19" />
           </button>
           <button class="music-play-button" :aria-label="playLabel" @click="togglePlay">
@@ -366,7 +400,11 @@ onBeforeUnmount(() => {
               fill="currentColor"
             /><Play v-else :size="20" fill="currentColor" />
           </button>
-          <button class="music-icon-button" aria-label="下一首" @click="selectTrack(index + 1)">
+          <button
+            class="music-icon-button"
+            :aria-label="t('下一首', 'Next track')"
+            @click="selectTrack(index + 1)"
+          >
             <SkipForward :size="19" />
           </button>
         </div>
@@ -374,7 +412,7 @@ onBeforeUnmount(() => {
           <div class="music-volume">
             <button
               class="music-icon-button"
-              :aria-label="muted ? '取消静音' : '静音'"
+              :aria-label="muted ? t('取消静音', 'Unmute') : t('静音', 'Mute')"
               @click="muted = !muted"
             >
               <VolumeX v-if="muted || volume === 0" :size="18" /><Volume2
@@ -387,7 +425,7 @@ onBeforeUnmount(() => {
               min="0"
               max="1"
               step="0.01"
-              aria-label="音量"
+              :aria-label="t('音量', 'Volume')"
             />
           </div>
           <button
@@ -396,7 +434,7 @@ onBeforeUnmount(() => {
             :class="{ selected: listOpen }"
             :aria-expanded="listOpen"
             aria-controls="music-playlist"
-            aria-label="展开或收起歌单"
+            :aria-label="t('展开或收起歌单', 'Show or hide playlist')"
             @click="listOpen = !listOpen"
           >
             <ListMusic :size="21" /><span>{{ tracks.length }}</span>
@@ -412,43 +450,52 @@ onBeforeUnmount(() => {
           step="0.1"
           :value="position"
           :disabled="!seekable"
-          :aria-valuetext="`${formatTime(position)}，共 ${formatTime(duration || current.duration)}`"
-          aria-label="播放进度"
+          :aria-valuetext="
+            t(
+              `${formatTime(position)}，共 ${formatTime(duration || current.duration)}`,
+              `${formatTime(position)} of ${formatTime(duration || current.duration)}`,
+            )
+          "
+          :aria-label="t('播放进度', 'Playback progress')"
           :style="{ '--progress': `${(position / (duration || current.duration || 1)) * 100}%` }"
           @input="seek"
         /><span>{{ formatTime(duration || current.duration) }}</span>
       </div>
       <section
         class="music-lyrics"
-        :aria-label="error ? '播放状态' : '歌词'"
+        :aria-label="error ? t('播放状态', 'Playback status') : t('歌词', 'Lyrics')"
         :aria-busy="lyricState === 'loading' && !error"
       >
         <div :key="`${current.id}-${lyricState}-${Boolean(error)}`" class="track-lyrics-enter">
           <div v-if="error" class="lyric-placeholder music-error" role="status">
             <span>{{ error }}</span>
             <a class="lyric-retry" :href="songUrl" target="_blank" rel="noopener noreferrer">
-              在网易云打开 <ArrowUpRight :size="13" />
+              {{ t('在网易云打开', 'Open in NetEase') }} <ArrowUpRight :size="13" />
             </a>
           </div>
           <div v-else-if="lyricState === 'loading'" class="lyric-placeholder" role="status">
-            <LoaderCircle class="music-spinner" :size="19" /><span>正在加载歌词…</span>
+            <LoaderCircle class="music-spinner" :size="19" /><span>{{
+              t('正在加载歌词…', 'Loading lyrics…')
+            }}</span>
           </div>
           <div v-else-if="lyricState === 'instrumental'" class="lyric-placeholder">
-            <Headphones :size="24" /><span>纯音乐，请欣赏</span>
+            <Headphones :size="24" /><span>{{
+              t('纯音乐，请欣赏', 'Instrumental — enjoy the music')
+            }}</span>
           </div>
           <div v-else-if="lyricState === 'error'" class="lyric-placeholder" role="status">
-            <span>歌词暂时无法加载</span
-            ><button class="lyric-retry" @click="loadLyrics">重试</button>
+            <span>{{ t('歌词暂时无法加载', 'Lyrics are unavailable right now') }}</span
+            ><button class="lyric-retry" @click="loadLyrics">{{ t('重试', 'Retry') }}</button>
           </div>
           <div v-else-if="lyricState === 'empty'" class="lyric-placeholder">
-            <span>暂无歌词，让旋律继续。</span>
+            <span>{{ t('暂无歌词，让旋律继续。', 'No lyrics. Let the music play.') }}</span>
           </div>
           <div
             v-else-if="lyricLines.length"
             ref="lyricsViewport"
             class="lyric-lines"
             tabindex="0"
-            aria-label="滚动歌词"
+            :aria-label="t('滚动歌词', 'Scrolling lyrics')"
           >
             <button
               v-for="(line, lineIndex) in lyricLines"
@@ -471,7 +518,7 @@ onBeforeUnmount(() => {
       <button
         v-if="listOpen && overlayPlaylist"
         class="playlist-scrim"
-        aria-label="关闭歌单侧栏"
+        :aria-label="t('关闭歌单侧栏', 'Close playlist sidebar')"
         @click="listOpen = false"
       ></button>
     </Transition>
@@ -487,7 +534,7 @@ onBeforeUnmount(() => {
         :inert="!listOpen"
         id="music-playlist"
         class="music-playlist"
-        aria-label="播放列表"
+        :aria-label="t('播放列表', 'Playlist')"
       >
         <div class="music-list-heading">
           <span>{{ music.name }}</span
@@ -496,11 +543,16 @@ onBeforeUnmount(() => {
               ref="searchInput"
               v-model="query"
               type="search"
-              placeholder="搜索歌曲 / 歌手"
-              aria-label="搜索歌单"
+              :placeholder="t('搜索歌曲 / 歌手', 'Search songs / artists')"
+              :aria-label="t('搜索歌单', 'Search playlist')"
           /></label>
         </div>
-        <div ref="playlistViewport" class="music-track-list" tabindex="0" aria-label="歌单曲目">
+        <div
+          ref="playlistViewport"
+          class="music-track-list"
+          tabindex="0"
+          :aria-label="t('歌单曲目', 'Playlist tracks')"
+        >
           <button
             v-for="track in filtered"
             :key="track.id"
@@ -516,11 +568,17 @@ onBeforeUnmount(() => {
             ><span class="music-track-title"
               ><span class="music-track-name"
                 ><span>{{ track.title }}</span
-                ><span v-if="track.vip" class="music-vip" aria-label="VIP 歌曲">VIP</span></span
+                ><span v-if="track.vip" class="music-vip" :aria-label="t('VIP 歌曲', 'VIP track')"
+                  >VIP</span
+                ></span
               ><small>{{ track.artist }}</small></span
             ><span class="music-track-duration">{{ formatTime(track.duration) }}</span>
           </button>
-          <p v-if="!filtered.length" class="music-empty">没有找到匹配的歌曲，换个关键词试试。</p>
+          <p v-if="!filtered.length" class="music-empty">
+            {{
+              t('没有找到匹配的歌曲，换个关键词试试。', 'No matching songs. Try another keyword.')
+            }}
+          </p>
         </div>
       </aside>
     </Transition>
