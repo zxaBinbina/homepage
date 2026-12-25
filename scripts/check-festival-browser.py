@@ -14,14 +14,16 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # 与 src/festival/config.ts 的 FESTIVAL_LOOKS.auto 保持一致：
 # 这些节日无需操作即自动播放效果，其余节日只有点击彩蛋才出现粒子。
-AUTO_FESTIVALS = {'new-year', 'spring-festival', 'qixi', 'mid-autumn', 'dongzhi'}
+AUTO_FESTIVALS = {'new-year', 'spring-festival', 'qixi', 'mid-autumn', 'national-day', 'dongzhi'}
 FESTIVALS = [
     'new-year',
     'spring-festival',
     'qingming',
+    'labor-day',
     'duanwu',
     'qixi',
     'mid-autumn',
+    'national-day',
     'chongyang',
     'dongzhi',
 ]
@@ -176,7 +178,7 @@ async def main():
 
         assert not errors, errors
         await browser.close()
-        print('节日装饰检查通过：八个节日窗口外静默、装饰不改变布局且位于正文之下、'
+        print('节日装饰检查通过：十个节日窗口外静默、装饰不改变布局且位于正文之下、'
               '氛围粒子与自动效果生效、彩蛋可触发、减少动态效果为静态帧。 截图：artifacts/festival/',
               flush=True)
 

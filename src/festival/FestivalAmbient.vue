@@ -5,6 +5,7 @@
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { FESTIVAL_EFFECTS, FESTIVAL_LOOKS, type AmbientKind, type FestivalId } from './config'
+import { gearPath } from './shapes'
 
 const props = defineProps<{ festival: FestivalId }>()
 
@@ -56,6 +57,8 @@ const MOTION: Record<
   star: { vy: [0.02, 0.12], vx: [0, 0], sway: [0.02, 0.12], spin: [0, 0] },
   osmanthus: { vy: [0.15, 0.6], vx: [0, 0], sway: [0.12, 0.4], spin: [-0.01, 0.01] },
   chrysanthemum: { vy: [0.2, 0.75], vx: [0, 0], sway: [0.15, 0.5], spin: [-0.015, 0.015] },
+  gear: { vy: [0.14, 0.62], vx: [0, 0], sway: [0.08, 0.3], spin: [-0.02, 0.02] },
+  confetti: { vy: [0.3, 1.05], vx: [0, 0], sway: [0.2, 0.6], spin: [-0.04, 0.04] },
 }
 
 let context: CanvasRenderingContext2D | null = null
@@ -70,6 +73,7 @@ let media: MediaQueryList | undefined
 let observer: MutationObserver | undefined
 let colors = { main: '#ffffff', alt: '#ffffff' }
 let snowflake: Path2D | null = null
+let gearShape: Path2D | null = null
 let kind: AmbientKind = 'snow'
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
@@ -213,6 +217,18 @@ function strokeSnowflake(flake: Flake) {
   context.restore()
 }
 
+/** 齿轮：实心齿形加中心孔，按粒子尺寸放大后旋转。 */
+function fillGear(flake: Flake) {
+  if (!context || !gearShape) return
+  context.save()
+  context.translate(flake.x, flake.y)
+  context.rotate(flake.rotation)
+  const scale = flake.size * 1.5
+  context.scale(scale, scale)
+  context.fill(gearShape, 'evenodd')
+  context.restore()
+}
+
 function draw(flake: Flake) {
   if (!context) return
   context.fillStyle = flake.alt ? colors.alt : colors.main
@@ -257,6 +273,29 @@ function draw(flake: Flake) {
       context.lineTo(flake.x, flake.y + flake.size * 1.8)
       context.stroke()
     }
+    return
+  }
+
+  if (kind === 'gear') {
+    // 齿轮：远层只画圆点，中近层画带中心孔的齿形并缓慢旋转。
+    if (far || !gearShape) {
+      context.beginPath()
+      context.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2)
+      context.fill()
+    } else {
+      fillGear(flake)
+    }
+    return
+  }
+
+  if (kind === 'confetti') {
+    // 彩纸屑：矩形纸片边转边翻面，翻面时纵向压缩，模拟飘落的翻转。
+    context.save()
+    context.translate(flake.x, flake.y)
+    context.rotate(flake.rotation)
+    context.scale(1, Math.max(0.28, Math.abs(Math.cos(flake.age * 0.05 + flake.phase))))
+    context.fillRect(-flake.size * 1.2, -flake.size * 0.6, flake.size * 2.4, flake.size * 1.2)
+    context.restore()
     return
   }
 
@@ -373,6 +412,7 @@ watch(
 
 onMounted(() => {
   snowflake = buildSnowflake()
+  gearShape = gearPath()
   media = window.matchMedia('(prefers-reduced-motion: reduce)')
   reduced = media.matches
   media.addEventListener('change', onMotionChange)

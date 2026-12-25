@@ -5,6 +5,7 @@
  * 主图形带轻微动效（旋转、摆动、闪烁），减少动态效果时保持静止。
  */
 import type { FestivalId } from './config'
+import { gearOutline, wheatEar } from './shapes'
 
 defineProps<{ festival: FestivalId }>()
 
@@ -13,6 +14,17 @@ const axes = 'M0-14V14M-12.12-7L12.12 7M-12.12 7L12.12-7'
 const branches =
   'M-3-13L0-10L3-13M-3 13L0 10L3 13M12.5-3L8.66-5L11.5-8.5M-12.5 3L-8.66 5L-11.5 8.5M11.5 8.5L8.66 5L12.5 3M-11.5-8.5L-8.66-5L-12.5-3'
 const cross = 'M0-9V9M-9 0H9'
+/** 劳动节齿轮：外径 24，与氛围粒子和彩蛋共用同一齿形。 */
+const gear = gearOutline(24)
+/** 劳动节麦穗：沿右缘伸入的茎上的成对麦粒，茎在模板里单独描边。 */
+const wheat = wheatEar([160, 34], [146, 42], [128, 76])
+/** 国庆礼花：十二道放射线，内径 9、外径 24。 */
+const rays = Array.from({ length: 12 }, (_, index) => {
+  const angle = (index * Math.PI) / 6
+  const cos = Math.cos(angle)
+  const sin = Math.sin(angle)
+  return `M${(cos * 9).toFixed(2)} ${(sin * 9).toFixed(2)}L${(cos * 24).toFixed(2)} ${(sin * 24).toFixed(2)}`
+}).join('')
 </script>
 
 <template>
@@ -78,6 +90,22 @@ const cross = 'M0-9V9M-9 0H9'
       <circle class="fest-dot fest-detail" cx="92" cy="140" r="1.6" />
     </g>
 
+    <!-- 劳动节：麦穗 + 齿轮 -->
+    <g v-else-if="festival === 'labor-day'">
+      <g class="fest-sway">
+        <path class="fest-stroke" d="M160 34Q146 42 128 76" />
+        <path class="fest-stroke fest-strong" :d="wheat" />
+      </g>
+      <g transform="translate(102 112)">
+        <g class="fest-stroke fest-strong fest-spin fest-spin--slow">
+          <path :d="gear" />
+        </g>
+        <circle class="fest-stroke fest-strong" r="8" />
+      </g>
+      <circle class="fest-dot" cx="140" cy="140" r="1.8" />
+      <circle class="fest-dot fest-detail" cx="60" cy="142" r="1.6" />
+    </g>
+
     <!-- 端午：粽叶 + 五彩绳 -->
     <g v-else-if="festival === 'duanwu'">
       <path class="fest-stroke" d="M160 52C138 56 122 70 112 92" />
@@ -120,6 +148,23 @@ const cross = 'M0-9V9M-9 0H9'
       <path class="fest-stroke fest-detail" d="M118 152c8-8 20-8 28 0" />
       <circle class="fest-dot" cx="140" cy="58" r="1.8" />
       <circle class="fest-dot fest-detail" cx="64" cy="108" r="1.6" />
+    </g>
+
+    <!-- 国庆：礼花 + 彩旗 -->
+    <g v-else-if="festival === 'national-day'">
+      <g transform="translate(104 106)">
+        <g class="fest-stroke fest-strong fest-breathe">
+          <path :d="rays" />
+        </g>
+        <circle class="fest-dot" r="3" />
+      </g>
+      <g class="fest-twinkle fest-twinkle--slow" transform="translate(136 50) scale(0.55)">
+        <path class="fest-stroke fest-strong" :d="rays" />
+      </g>
+      <path class="fest-stroke fest-detail" d="M28 138C52 150 76 150 100 138" />
+      <path class="fest-stroke fest-detail" d="M41 145h10l-5 9zM59 147h10l-5 9zM77 145h10l-5 9z" />
+      <circle class="fest-dot" cx="140" cy="140" r="1.8" />
+      <circle class="fest-dot fest-detail" cx="62" cy="112" r="1.6" />
     </g>
 
     <!-- 重阳：菊花 + 远山 -->

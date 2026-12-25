@@ -1,11 +1,13 @@
 <script setup lang="ts">
 /**
  * 自动效果与彩蛋层：按节日切换效果类型。
- * 烟花（升空火箭 + 爆炸）、孔明灯、流星、纸鸢、粽子雨、红包雨与菊花绽放共用一个 Canvas；
+ * 烟花（升空火箭 + 爆炸）、孔明灯、流星、纸鸢、粽子雨、红包雨、菊花绽放、
+ * 齿轮升起与礼花纸屑共用一个 Canvas；
  * 页面隐藏时暂停，减少动态效果时不播放任何粒子。
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { FESTIVAL_EFFECTS, FESTIVAL_LOOKS, type FestivalId } from './config'
+import { gearPath } from './shapes'
 
 const props = defineProps<{ festival: FestivalId; burst: number }>()
 
@@ -20,8 +22,8 @@ interface Rocket {
   alt: boolean
 }
 
-/** kind：0 火花，1 孔明灯，2 流星，3 纸鸢，4 粽子，5 红包，6 菊花瓣 */
-type ParticleKind = 0 | 1 | 2 | 3 | 4 | 5 | 6
+/** kind：0 火花，1 孔明灯，2 流星，3 纸鸢，4 粽子，5 红包，6 菊花瓣，7 齿轮，8 礼花纸屑 */
+type ParticleKind = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 
 interface Particle {
   kind: ParticleKind
@@ -60,6 +62,8 @@ const ADDITIVE: Record<ParticleKind, boolean> = {
   4: false,
   5: false,
   6: true,
+  7: false,
+  8: false,
 }
 
 let context: CanvasRenderingContext2D | null = null
@@ -76,6 +80,7 @@ let observer: MutationObserver | undefined
 let autoTimer: ReturnType<typeof setTimeout> | undefined
 let eggTimers: ReturnType<typeof setTimeout>[] = []
 let colors = { main: '#ffffff', alt: '#ffffff', accent: '#ffffff' }
+let gearShape: Path2D | null = null
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
@@ -292,6 +297,54 @@ function bloom(count: number) {
   trim()
 }
 
+/** 劳动节彩蛋：齿轮自底部升起，边转边淡出，停留在页面下半部不进入正文首屏。 */
+function spinGears(count: number) {
+  for (let index = 0; index < count; index++) {
+    particles.push({
+      kind: 7,
+      x: random(width * 0.1, width * 0.9),
+      y: height + random(10, 90),
+      vx: random(-0.3, 0.3),
+      vy: -random(1.1, 1.9),
+      alpha: 1,
+      decay: random(0.006, 0.01),
+      gravity: 0,
+      drag: 1,
+      size: random(9, 15),
+      flicker: random(0.03, 0.06),
+      age: 0,
+      rotation: random(0, Math.PI * 2),
+      spin: random(0.02, 0.05) * (Math.random() < 0.5 ? -1 : 1),
+      alt: Math.random() < 0.5,
+    })
+  }
+  trim()
+}
+
+/** 国庆彩蛋：礼花纸屑自顶部飘落，翻转并在中途淡出，不遮住正文。 */
+function sprinkleConfetti(count: number) {
+  for (let index = 0; index < count; index++) {
+    particles.push({
+      kind: 8,
+      x: random(0, width),
+      y: -random(10, 160),
+      vx: random(-0.6, 0.6),
+      vy: random(1.6, 3.2),
+      alpha: 0.95,
+      decay: random(0.004, 0.008),
+      gravity: 0,
+      drag: 1,
+      size: random(4, 7),
+      flicker: random(0.05, 0.11),
+      age: 0,
+      rotation: random(0, Math.PI * 2),
+      spin: random(-0.06, 0.06),
+      alt: Math.random() < 0.5,
+    })
+  }
+  trim()
+}
+
 /* ── 自动与彩蛋调度 ── */
 
 function playAuto() {
@@ -303,16 +356,18 @@ function playAuto() {
 
 function playEgg() {
   const egg = FESTIVAL_LOOKS[props.festival].egg
-  if (egg === 'fireworks' || egg === 'packets') {
+  if (egg === 'fireworks' || egg === 'packets' || egg === 'celebration') {
     for (let index = 0; index < FESTIVAL_EFFECTS.fireworkSalvo; index++) {
       eggTimers.push(setTimeout(launchRocket, index * 190))
     }
     if (egg === 'packets') dropItem(5, FESTIVAL_EFFECTS.redPacketCount)
+    if (egg === 'celebration') sprinkleConfetti(FESTIVAL_EFFECTS.confettiCount)
   } else if (egg === 'kite') flyKite(FESTIVAL_EFFECTS.kiteCount)
   else if (egg === 'zongzi') dropItem(4, FESTIVAL_EFFECTS.zongziCount)
   else if (egg === 'meteor') shootMeteor(FESTIVAL_EFFECTS.meteorCount)
   else if (egg === 'lantern') releaseLantern(FESTIVAL_EFFECTS.lanternCount)
   else if (egg === 'blossom') bloom(FESTIVAL_EFFECTS.blossomCount)
+  else if (egg === 'gear') spinGears(FESTIVAL_EFFECTS.gearCount)
 }
 
 function schedule() {
@@ -467,6 +522,32 @@ function drawPetal(particle: Particle) {
   context.restore()
 }
 
+/** 劳动节齿轮：与角饰、氛围粒子共用同一齿形，按粒子尺寸放大后旋转。 */
+function drawGear(particle: Particle) {
+  if (!context || !gearShape) return
+  context.save()
+  context.translate(particle.x, particle.y)
+  context.rotate(particle.rotation)
+  context.scale(particle.size, particle.size)
+  context.globalAlpha = Math.max(0, Math.min(1, particle.alpha)) * 0.92
+  context.fillStyle = particle.alt ? colors.alt : colors.main
+  context.fill(gearShape, 'evenodd')
+  context.restore()
+}
+
+/** 国庆礼花纸屑：矩形纸片翻转下落，翻面时纵向压缩。 */
+function drawConfetti(particle: Particle) {
+  if (!context) return
+  context.save()
+  context.translate(particle.x, particle.y)
+  context.rotate(particle.rotation)
+  context.scale(1, Math.max(0.3, Math.abs(Math.cos(particle.age * particle.flicker))))
+  context.globalAlpha = Math.max(0, Math.min(1, particle.alpha))
+  context.fillStyle = particle.alt ? colors.alt : colors.main
+  context.fillRect(-particle.size, -particle.size * 0.5, particle.size * 2, particle.size)
+  context.restore()
+}
+
 function drawFlash(flash: Flash) {
   if (!context) return
   const gradient = context.createRadialGradient(flash.x, flash.y, 0, flash.x, flash.y, flash.radius)
@@ -492,11 +573,24 @@ function step(particle: Particle) {
     particle.alpha -= particle.decay
   } else if (particle.kind === 4 || particle.kind === 5) {
     particle.rotation += particle.spin
+  } else if (particle.kind === 7 || particle.kind === 8) {
+    // 齿轮与礼花纸屑：自转并逐渐淡出，纸屑额外左右飘动。
+    particle.rotation += particle.spin
+    particle.alpha -= particle.decay
+    if (particle.kind === 8) particle.x += Math.sin(particle.age * particle.flicker) * 0.6
   }
 }
 
 function alive(particle: Particle): boolean {
-  if (particle.kind === 0 || particle.kind === 2 || particle.kind === 6) return particle.alpha > 0
+  if (
+    particle.kind === 0 ||
+    particle.kind === 2 ||
+    particle.kind === 6 ||
+    particle.kind === 7 ||
+    particle.kind === 8
+  ) {
+    return particle.alpha > 0
+  }
   if (particle.kind === 1 || particle.kind === 3) return particle.y > -80
   return particle.y < height + 40
 }
@@ -551,6 +645,8 @@ function render() {
   context.globalCompositeOperation = 'source-over'
   for (const particle of solid) {
     if (particle.kind === 3) drawKite(particle)
+    else if (particle.kind === 7) drawGear(particle)
+    else if (particle.kind === 8) drawConfetti(particle)
     else drawItem(particle)
   }
   context.globalAlpha = 1
@@ -623,6 +719,7 @@ watch(
 
 onMounted(() => {
   mounted = true
+  gearShape = gearPath()
   media = window.matchMedia('(prefers-reduced-motion: reduce)')
   reduced = media.matches
   media.addEventListener('change', onMotionChange)

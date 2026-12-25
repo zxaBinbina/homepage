@@ -9,20 +9,24 @@ export type FestivalId =
   | 'new-year'
   | 'spring-festival'
   | 'qingming'
+  | 'labor-day'
   | 'duanwu'
   | 'qixi'
   | 'mid-autumn'
+  | 'national-day'
   | 'chongyang'
   | 'dongzhi'
 
-/** 全部节日，按展示顺序排列；调试参数与文档共用。 */
+/** 全部节日，按全年展示顺序排列；调试参数与文档共用。 */
 export const FESTIVAL_IDS: readonly FestivalId[] = [
   'new-year',
   'spring-festival',
   'qingming',
+  'labor-day',
   'duanwu',
   'qixi',
   'mid-autumn',
+  'national-day',
   'chongyang',
   'dongzhi',
 ]
@@ -168,7 +172,7 @@ export type FestivalWindow = SolarWindow | DatedWindow
 
 /**
  * 各节日的展示窗口，首尾均包含。
- * 元旦用固定公历区间，其余节日用逐年日期表，便于按年核对。
+ * 元旦、劳动节与国庆节用固定公历区间，其余节日用逐年日期表，便于按年核对。
  */
 export const FESTIVAL_WINDOWS: Readonly<Record<FestivalId, FestivalWindow>> = {
   'new-year': { kind: 'solar', start: { month: 12, day: 29 }, end: { month: 1, day: 3 } },
@@ -179,9 +183,13 @@ export const FESTIVAL_WINDOWS: Readonly<Record<FestivalId, FestivalWindow>> = {
     daysAfter: 14,
   },
   qingming: { kind: 'dated', dates: QINGMING_DATES, daysBefore: 2, daysAfter: 2 },
+  // 劳动节：4 月 29 日起预热两天，覆盖 5 月 1 日至 5 月 5 日的假期。
+  'labor-day': { kind: 'solar', start: { month: 4, day: 29 }, end: { month: 5, day: 5 } },
   duanwu: { kind: 'dated', dates: DUANWU_DATES, daysBefore: 3, daysAfter: 2 },
   qixi: { kind: 'dated', dates: QIXI_DATES, daysBefore: 2, daysAfter: 2 },
   'mid-autumn': { kind: 'dated', dates: MID_AUTUMN_DATES, daysBefore: 3, daysAfter: 2 },
+  // 国庆节：9 月 29 日起预热两天，覆盖 10 月 1 日至 10 月 7 日的假期。
+  'national-day': { kind: 'solar', start: { month: 9, day: 29 }, end: { month: 10, day: 7 } },
   chongyang: { kind: 'dated', dates: CHONGYANG_DATES, daysBefore: 2, daysAfter: 2 },
   dongzhi: { kind: 'dated', dates: DONGZHI_DATES, daysBefore: 2, daysAfter: 2 },
 }
@@ -190,6 +198,8 @@ export const FESTIVAL_WINDOWS: Readonly<Record<FestivalId, FestivalWindow>> = {
 export const FESTIVAL_PRIORITY: readonly FestivalId[] = [
   'spring-festival',
   'new-year',
+  'national-day',
+  'labor-day',
   'mid-autumn',
   'duanwu',
   'qingming',
@@ -202,10 +212,19 @@ export const FESTIVAL_PRIORITY: readonly FestivalId[] = [
 
 /** 常驻氛围粒子类型。 */
 export type AmbientKind =
-  'snow' | 'petal' | 'rain' | 'leaf' | 'star' | 'osmanthus' | 'chrysanthemum'
+  'snow' | 'petal' | 'rain' | 'leaf' | 'star' | 'osmanthus' | 'chrysanthemum' | 'gear' | 'confetti'
 
 /** 彩蛋触发后的效果类型。 */
-export type EggKind = 'fireworks' | 'packets' | 'kite' | 'zongzi' | 'meteor' | 'lantern' | 'blossom'
+export type EggKind =
+  | 'fireworks'
+  | 'packets'
+  | 'kite'
+  | 'zongzi'
+  | 'meteor'
+  | 'lantern'
+  | 'blossom'
+  | 'gear'
+  | 'celebration'
 
 /** 无需操作即自动播放的效果类型；安静节日为 null。 */
 export type AutoKind = 'fireworks' | 'meteor' | 'lantern' | null
@@ -217,9 +236,11 @@ export const FESTIVAL_LOOKS: Readonly<
   'new-year': { ambient: 'snow', auto: 'fireworks', egg: 'fireworks' },
   'spring-festival': { ambient: 'petal', auto: 'fireworks', egg: 'packets' },
   qingming: { ambient: 'rain', auto: null, egg: 'kite' },
+  'labor-day': { ambient: 'gear', auto: null, egg: 'gear' },
   duanwu: { ambient: 'leaf', auto: null, egg: 'zongzi' },
   qixi: { ambient: 'star', auto: 'meteor', egg: 'meteor' },
   'mid-autumn': { ambient: 'osmanthus', auto: 'lantern', egg: 'lantern' },
+  'national-day': { ambient: 'confetti', auto: 'fireworks', egg: 'celebration' },
   chongyang: { ambient: 'chrysanthemum', auto: null, egg: 'blossom' },
   dongzhi: { ambient: 'snow', auto: 'fireworks', egg: 'fireworks' },
 }
@@ -264,6 +285,14 @@ export const FESTIVAL_TEXT: Readonly<
     eggLabel: '放飞纸鸢',
     eggLabelEn: 'Fly a kite',
   },
+  'labor-day': {
+    label: '劳动节',
+    labelEn: 'Labor Day',
+    greeting: '劳动最光荣',
+    greetingEn: 'Happy Labor Day',
+    eggLabel: '转动齿轮',
+    eggLabelEn: 'Turn the gears',
+  },
   duanwu: {
     label: '端午',
     labelEn: 'Dragon Boat Festival',
@@ -287,6 +316,14 @@ export const FESTIVAL_TEXT: Readonly<
     greetingEn: 'Happy Mid-Autumn Festival',
     eggLabel: '放飞孔明灯',
     eggLabelEn: 'Release a sky lantern',
+  },
+  'national-day': {
+    label: '国庆节',
+    labelEn: 'National Day',
+    greeting: '国庆快乐',
+    greetingEn: 'Happy National Day',
+    eggLabel: '点亮国庆礼花',
+    eggLabelEn: 'Light the National Day fireworks',
   },
   chongyang: {
     label: '重阳',
@@ -336,6 +373,10 @@ export const FESTIVAL_EFFECTS = {
   kiteCount: 5,
   /** 重阳菊花绽放簇数。 */
   blossomCount: 3,
+  /** 劳动节彩蛋升起的齿轮数量。 */
+  gearCount: 9,
+  /** 国庆礼花纸屑数量。 */
+  confettiCount: 48,
   /** 彩蛋与自动效果粒子硬上限，超出时丢弃最早的粒子。 */
   particleLimit: 420,
 } as const

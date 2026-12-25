@@ -1,7 +1,7 @@
 /**
  * 节日装饰层样式。
  *
- * 变量按「节日 × 主题」四组定义，装饰层与彩蛋共用同一套变量；
+ * 变量按「节日 × 明暗」成对定义，装饰层与彩蛋共用同一套变量；
  * 布局全部为 fixed + pointer-events: none，不进入文档流，不改变原有布局。
  */
 
@@ -155,6 +155,56 @@
   --fest-toast-border: rgba(46, 120, 104, 0.24);
 }
 
+/* ── 劳动节：钢蓝灰 + 工装橙 ── */
+[data-festival='labor-day'] {
+  --fest-line: rgba(158, 184, 214, 0.5);
+  --fest-line-strong: rgba(190, 210, 234, 0.84);
+  --fest-fill: rgba(120, 150, 190, 0.14);
+  --fest-accent: #f0913c;
+  --fest-particle: rgba(176, 200, 228, 0.8);
+  --fest-particle-alt: rgba(240, 145, 60, 0.86);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110, 140, 180, 0.58) 18%,
+    rgba(240, 145, 60, 0.78) 50%,
+    rgba(110, 140, 180, 0.58) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(110, 140, 180, 0.15),
+    rgba(110, 140, 180, 0) 62%
+  );
+  --fest-toast-bg: rgba(20, 26, 36, 0.9);
+  --fest-toast-text: #e8eef6;
+  --fest-toast-border: rgba(158, 184, 214, 0.32);
+}
+:root[data-theme='light'] [data-festival='labor-day'] {
+  --fest-line: rgba(60, 88, 122, 0.4);
+  --fest-line-strong: rgba(44, 68, 98, 0.66);
+  --fest-fill: rgba(120, 150, 190, 0.1);
+  --fest-accent: #b3560c;
+  --fest-particle: rgba(70, 100, 136, 0.55);
+  --fest-particle-alt: rgba(186, 92, 16, 0.62);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(70, 100, 136, 0.5) 18%,
+    rgba(186, 92, 16, 0.66) 50%,
+    rgba(70, 100, 136, 0.5) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(120, 150, 190, 0.12),
+    rgba(120, 150, 190, 0) 62%
+  );
+  --fest-toast-bg: rgba(248, 251, 255, 0.94);
+  --fest-toast-text: #1c2633;
+  --fest-toast-border: rgba(60, 88, 122, 0.24);
+}
+
 /* ── 端午：艾草绿 + 朱红 ── */
 [data-festival='duanwu'] {
   --fest-line: rgba(148, 200, 138, 0.52);
@@ -305,6 +355,56 @@
   --fest-toast-bg: rgba(255, 252, 244, 0.94);
   --fest-toast-text: #2c2414;
   --fest-toast-border: rgba(150, 108, 20, 0.24);
+}
+
+/* ── 国庆：正红 + 明金 ── */
+[data-festival='national-day'] {
+  --fest-line: rgba(244, 128, 116, 0.55);
+  --fest-line-strong: rgba(250, 198, 110, 0.88);
+  --fest-fill: rgba(214, 52, 44, 0.15);
+  --fest-accent: #f7c948;
+  --fest-particle: rgba(236, 84, 70, 0.9);
+  --fest-particle-alt: rgba(247, 201, 72, 0.92);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(214, 48, 40, 0.66) 18%,
+    rgba(247, 201, 72, 0.84) 50%,
+    rgba(214, 48, 40, 0.66) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(214, 52, 44, 0.16),
+    rgba(214, 52, 44, 0) 62%
+  );
+  --fest-toast-bg: rgba(40, 16, 16, 0.9);
+  --fest-toast-text: #fdf0e2;
+  --fest-toast-border: rgba(247, 201, 72, 0.34);
+}
+:root[data-theme='light'] [data-festival='national-day'] {
+  --fest-line: rgba(176, 38, 32, 0.42);
+  --fest-line-strong: rgba(150, 26, 22, 0.68);
+  --fest-fill: rgba(214, 52, 44, 0.08);
+  --fest-accent: #9a6200;
+  --fest-particle: rgba(190, 40, 32, 0.6);
+  --fest-particle-alt: rgba(176, 118, 10, 0.66);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(184, 40, 32, 0.54) 18%,
+    rgba(176, 118, 10, 0.68) 50%,
+    rgba(184, 40, 32, 0.54) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(214, 52, 44, 0.1),
+    rgba(214, 52, 44, 0) 62%
+  );
+  --fest-toast-bg: rgba(255, 250, 245, 0.94);
+  --fest-toast-text: #3a1512;
+  --fest-toast-border: rgba(176, 38, 32, 0.24);
 }
 
 /* ── 重阳：菊黄 + 暖橙 ── */
@@ -518,7 +618,7 @@ body:has(.festival) {
   fill: var(--fest-line-strong);
   stroke: none;
 }
-/* 元旦雪花缓慢旋转，春节灯笼绕提绳轻微摆动；线宽与配色不变。 */
+/* 元旦雪花与劳动节齿轮缓慢旋转，春节灯笼绕提绳轻微摆动；线宽与配色不变。 */
 .festival-corner .fest-spin {
   transform-box: fill-box;
   transform-origin: 50% 50%;

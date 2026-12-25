@@ -107,6 +107,20 @@ onBeforeUnmount(() => clearTimeout(toastTimer))
           <path d="M8 6.5h8l1.2 9.5H6.8z" />
           <path d="M12 16v3.2M9.6 19.4h4.8M12 19.4v2.4" />
         </template>
+        <!-- 劳动节：齿轮 -->
+        <template v-else-if="festival === 'labor-day'">
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="12" cy="12" r="7" />
+          <path
+            d="M12 2.2v2.8M12 19v2.8M2.2 12h2.8M19 12h2.8M18.9 5.1l-2 2M5.1 18.9l2-2M18.9 18.9l-2-2M5.1 5.1l2 2"
+          />
+        </template>
+        <!-- 国庆：环形礼花 -->
+        <template v-else-if="festival === 'national-day'">
+          <circle cx="12" cy="12" r="2.2" />
+          <circle cx="12" cy="12" r="6.4" stroke-dasharray="1.6 3.425" />
+          <path d="M12 1.6v1.8M12 20.6v1.8M1.6 12h1.8M20.6 12h1.8" />
+        </template>
         <!-- 重阳：菊花 -->
         <template v-else>
           <path

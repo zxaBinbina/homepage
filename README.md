@@ -24,7 +24,7 @@
 
 ## 节日装饰
 
-元旦、春节、清明、端午、七夕、中秋、重阳与冬至各自只在节日前后的窗口内展示对应主题，窗口外页面与常态完全一致，不会全年常驻。装饰包含顶部彩带、背景光晕、四角图案、三层视差的氛围粒子（雪花、花瓣、细雨、粽叶、星点、桂花、菊花瓣），以及自动播放的烟花、流星或孔明灯；全部绘制在正文之下并禁用指针事件，不改变布局、不拦截交互。右下角角饰是一处隐藏彩蛋，点击后播放该节日专属效果（烟花齐放、红包雨、纸鸢、粽子雨、流星雨、孔明灯、菊花绽放）并显示祝福提示。日期表、窗口与效果强度集中配置在 `src/festival/config.ts`，调试可用 `?festival=<节日 id>|off` 强制指定或关闭，详见 [docs/festival.md](docs/festival.md)。
+元旦、春节、清明、劳动节、端午、七夕、中秋、国庆节、重阳与冬至各自只在节日前后的窗口内展示对应主题，窗口外页面与常态完全一致，不会全年常驻。装饰包含顶部彩带、背景光晕、四角图案、三层视差的氛围粒子（雪花、花瓣、细雨、齿轮、粽叶、星点、桂花、彩纸屑、菊花瓣），以及自动播放的烟花、流星或孔明灯；全部绘制在正文之下并禁用指针事件，不改变布局、不拦截交互。右下角角饰是一处隐藏彩蛋，点击后播放该节日专属效果（烟花齐放、红包雨、纸鸢、升起齿轮、粽子雨、流星雨、孔明灯、礼花纸屑、菊花绽放）并显示祝福提示。日期表、窗口与效果强度集中配置在 `src/festival/config.ts`，调试可用 `?festival=<节日 id>|off` 强制指定或关闭，详见 [docs/festival.md](docs/festival.md)。
 
 ## 页面内容
 
@@ -297,7 +297,7 @@ Cloudflare Workers 使用根目录 `wrangler.toml`：`dist` 为静态资源，`w
 | [docs/music.md](docs/music.md)                       | 音乐播放器行为、歌单同步与歌词服务 |
 | [docs/sharing.md](docs/sharing.md)                   | 分享元信息、SEO 与站点地图         |
 | [docs/tools.md](docs/tools.md)                       | 网页工具清单、来源与维护           |
-| [docs/festival.md](docs/festival.md)                 | 元旦与春节限时装饰的日期配置与维护 |
+| [docs/festival.md](docs/festival.md)                 | 十个节日限时装饰的日期配置与维护   |
 | [docs/rdp-access-auth.md](docs/rdp-access-auth.md)   | RDP 官网与 Wiki 正文来源           |
 | [docs/rdp-agent-deploy.md](docs/rdp-agent-deploy.md) | RDP 部署提示词内容                 |
 
