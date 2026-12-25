@@ -6,6 +6,7 @@ import ProjectHeader from './rdp/components/ProjectHeader.vue'
 import GazeHeader from './gaze/components/GazeHeader.vue'
 import SptlHeader from './sptl/SptlHeader.vue'
 import AnimatedCursor from './components/AnimatedCursor.vue'
+import FestivalLayer from './festival/FestivalLayer.vue'
 import './rdp/style.css'
 import { navigateInternalLink } from './router'
 import { isProjectPage, isGazePage } from './pages'
@@ -68,6 +69,7 @@ function releasePageHeight() {
 }
 </script>
 <template>
+  <FestivalLayer />
   <AnimatedCursor />
   <a class="skip-link" href="#main" :lang="language">{{ t('跳至内容', 'Skip to content') }}</a>
   <div

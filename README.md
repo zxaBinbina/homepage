@@ -22,6 +22,10 @@
 
 精确色值、字号、间距、断点、素材用途及组件状态见 [DESIGN.md](DESIGN.md)。
 
+## 节日装饰
+
+元旦与春节各自只在节日前后的窗口内展示对应主题，窗口外页面与常态完全一致，不会全年常驻。装饰包含顶部彩带、背景光晕、四角图案、飘落的六角雪花或花瓣，以及自动间歇燃放的烟花；全部绘制在正文之下并禁用指针事件，不改变布局、不拦截交互。右下角角饰是一处隐藏彩蛋，点击后连发烟花（春节另有红包雨）并显示祝福提示。日期范围与粒子、烟花强度集中配置在 `src/festival/config.ts`，调试可用 `?festival=new-year|spring-festival|off` 强制指定或关闭，详见 [docs/festival.md](docs/festival.md)。
+
 ## 页面内容
 
 | 区域           | 内容                                                                                |
@@ -293,6 +297,7 @@ Cloudflare Workers 使用根目录 `wrangler.toml`：`dist` 为静态资源，`w
 | [docs/music.md](docs/music.md)                       | 音乐播放器行为、歌单同步与歌词服务 |
 | [docs/sharing.md](docs/sharing.md)                   | 分享元信息、SEO 与站点地图         |
 | [docs/tools.md](docs/tools.md)                       | 网页工具清单、来源与维护           |
+| [docs/festival.md](docs/festival.md)                 | 元旦与春节限时装饰的日期配置与维护 |
 | [docs/rdp-access-auth.md](docs/rdp-access-auth.md)   | RDP 官网与 Wiki 正文来源           |
 | [docs/rdp-agent-deploy.md](docs/rdp-agent-deploy.md) | RDP 部署提示词内容                 |
 

@@ -1,0 +1,345 @@
+/**
+ * 节日装饰层样式。
+ *
+ * 变量按「节日 × 主题」四组定义，装饰层与彩蛋共用同一套变量；
+ * 布局全部为 fixed + pointer-events: none，不进入文档流，不改变原有布局。
+ */
+
+/* ── 元旦：冷调蓝银 ── */
+[data-festival='new-year'] {
+  --fest-line: rgba(190, 216, 255, 0.5);
+  --fest-line-strong: rgba(214, 232, 255, 0.82);
+  --fest-fill: rgba(150, 196, 255, 0.1);
+  --fest-accent: #f3dca6;
+  --fest-particle: rgba(226, 240, 255, 0.85);
+  --fest-particle-alt: rgba(243, 220, 166, 0.9);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(120, 176, 240, 0.55) 18%,
+    rgba(243, 220, 166, 0.75) 50%,
+    rgba(120, 176, 240, 0.55) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(96, 152, 232, 0.13),
+    rgba(96, 152, 232, 0) 62%
+  );
+  --fest-toast-bg: rgba(22, 28, 46, 0.9);
+  --fest-toast-text: #e6eefb;
+  --fest-toast-border: rgba(190, 216, 255, 0.32);
+}
+:root[data-theme='light'] [data-festival='new-year'] {
+  --fest-line: rgba(36, 104, 177, 0.36);
+  --fest-line-strong: rgba(28, 86, 150, 0.62);
+  --fest-fill: rgba(78, 164, 239, 0.08);
+  --fest-accent: #a9761c;
+  --fest-particle: rgba(52, 118, 190, 0.55);
+  --fest-particle-alt: rgba(176, 128, 34, 0.7);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(49, 132, 210, 0.5) 18%,
+    rgba(196, 150, 52, 0.65) 50%,
+    rgba(49, 132, 210, 0.5) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(78, 164, 239, 0.12),
+    rgba(78, 164, 239, 0) 62%
+  );
+  --fest-toast-bg: rgba(255, 255, 255, 0.92);
+  --fest-toast-text: #17233b;
+  --fest-toast-border: rgba(45, 60, 129, 0.2);
+}
+
+/* ── 春节：暖调红金 ── */
+[data-festival='spring-festival'] {
+  --fest-line: rgba(240, 156, 122, 0.55);
+  --fest-line-strong: rgba(246, 190, 132, 0.86);
+  --fest-fill: rgba(214, 84, 62, 0.14);
+  --fest-accent: #f0c065;
+  --fest-particle: rgba(240, 192, 101, 0.88);
+  --fest-particle-alt: rgba(226, 96, 74, 0.9);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 71, 55, 0.62) 18%,
+    rgba(240, 192, 101, 0.8) 50%,
+    rgba(201, 71, 55, 0.62) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(201, 71, 55, 0.15),
+    rgba(201, 71, 55, 0) 62%
+  );
+  --fest-toast-bg: rgba(44, 20, 18, 0.9);
+  --fest-toast-text: #fcf0e1;
+  --fest-toast-border: rgba(240, 192, 101, 0.34);
+}
+:root[data-theme='light'] [data-festival='spring-festival'] {
+  --fest-line: rgba(168, 61, 51, 0.4);
+  --fest-line-strong: rgba(150, 44, 36, 0.66);
+  --fest-fill: rgba(201, 71, 55, 0.08);
+  --fest-accent: #966300;
+  --fest-particle: rgba(178, 118, 16, 0.6);
+  --fest-particle-alt: rgba(178, 52, 40, 0.62);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(178, 52, 40, 0.52) 18%,
+    rgba(176, 122, 20, 0.66) 50%,
+    rgba(178, 52, 40, 0.52) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(201, 71, 55, 0.1),
+    rgba(201, 71, 55, 0) 62%
+  );
+  --fest-toast-bg: rgba(255, 250, 244, 0.94);
+  --fest-toast-text: #3a1b19;
+  --fest-toast-border: rgba(168, 61, 51, 0.24);
+}
+
+/* ── 装饰层：负层级绘制在正文之下，装饰永不遮挡文字与控件 ── */
+/* body 自身背景会盖住负层级元素；节日期间交由 :root 画布承担背景色，视觉不变。 */
+body:has(.festival) {
+  background: transparent;
+}
+.festival {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.festival-glow {
+  position: absolute;
+  inset: 0;
+  background: var(--fest-glow);
+}
+.festival-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--fest-ribbon);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+  animation: festival-ribbon-flow 9s linear infinite;
+}
+.festival-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@keyframes festival-ribbon-flow {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: 200%;
+  }
+}
+
+/* ── 边角图案：贴视口边缘，位于正文之下 ── */
+.festival-corner {
+  position: absolute;
+  width: clamp(84px, 11vw, 168px);
+  height: auto;
+  color: var(--fest-line);
+  overflow: visible;
+}
+.festival-corner--br {
+  right: 0;
+  bottom: 0;
+}
+.festival-corner--bl {
+  left: 0;
+  bottom: 0;
+  transform: scaleX(-1);
+}
+.festival-corner--tr,
+.festival-corner--tl {
+  display: none;
+  width: clamp(64px, 7vw, 108px);
+}
+.festival-corner--tr {
+  right: 0;
+  top: 0;
+  transform: scaleY(-1);
+}
+.festival-corner--tl {
+  left: 0;
+  top: 0;
+  transform: scale(-1, -1);
+}
+.festival-corner .fest-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.festival-corner .fest-strong {
+  stroke: var(--fest-line-strong);
+}
+.festival-corner .fest-soft {
+  fill: var(--fest-fill);
+  stroke: none;
+}
+.festival-corner .fest-dot {
+  fill: var(--fest-line-strong);
+  stroke: none;
+}
+/* 元旦雪花缓慢旋转，春节灯笼绕提绳轻微摆动；线宽与配色不变。 */
+.festival-corner .fest-spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: festival-spin 26s linear infinite;
+}
+.festival-corner .fest-spin--slow {
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+.festival-corner .fest-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: festival-sway 5.4s ease-in-out infinite;
+}
+@keyframes festival-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes festival-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+/* ── 隐藏彩蛋：视觉上是角饰的一部分，仅在悬停 / 聚焦时显形 ── */
+/* 层级低于首屏加载层（z-index: 90）与导航浮层（120），不覆盖任何既有界面。 */
+.festival-egg {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 80;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  transition:
+    background-color 220ms var(--motion-ease),
+    color 220ms var(--motion-ease);
+}
+.festival-egg:hover,
+.festival-egg:focus-visible {
+  background: color-mix(in srgb, var(--fest-accent) 16%, transparent);
+  color: var(--fest-line-strong);
+}
+.festival-egg:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.festival-egg svg {
+  width: 22px;
+  height: 22px;
+}
+.festival-egg.is-lit {
+  color: var(--fest-accent);
+  background: color-mix(in srgb, var(--fest-accent) 14%, transparent);
+}
+
+/* ── 彩蛋提示：贴右下角，不覆盖正文 ── */
+.festival-toast {
+  position: fixed;
+  right: 12px;
+  bottom: 68px;
+  z-index: 80;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--fest-toast-border);
+  border-radius: var(--radius-pill);
+  background: var(--fest-toast-bg);
+  color: var(--fest-toast-text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  box-shadow: 0 8px 30px var(--shadow);
+  backdrop-filter: blur(18px) saturate(150%);
+  pointer-events: none;
+}
+.festival-toast-enter-active,
+.festival-toast-leave-active {
+  transition:
+    opacity 240ms var(--motion-ease),
+    translate 280ms var(--motion-ease);
+}
+.festival-toast-enter-from,
+.festival-toast-leave-to {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+/* ── 响应式：窄屏收敛装饰，保留氛围但不挤占内容 ── */
+@media (max-width: 1050px) {
+  .festival-corner {
+    width: clamp(72px, 12vw, 120px);
+  }
+}
+@media (max-width: 760px) {
+  .festival-corner {
+    width: clamp(64px, 16vw, 92px);
+  }
+  .festival-ribbon {
+    height: 2px;
+  }
+}
+@media (max-width: 480px) {
+  .festival-corner {
+    width: 68px;
+  }
+  .festival-corner .fest-detail {
+    display: none;
+  }
+  .festival-toast {
+    bottom: 64px;
+  }
+}
+/* 顶部角饰仅在足够宽的视口出现，避免与居中导航重叠。 */
+@media (min-width: 1400px) {
+  .festival-corner--tr,
+  .festival-corner--tl {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-egg,
+  .festival-toast-enter-active,
+  .festival-toast-leave-active {
+    transition: none;
+  }
+  .festival-ribbon,
+  .festival-corner .fest-spin,
+  .festival-corner .fest-sway {
+    animation: none;
+  }
+}

@@ -11,7 +11,7 @@
 
 1. 查看 `git status --short`，识别已有改动，保留与当前任务无关的工作。
 2. 阅读 [README.md](README.md) 了解项目入口，阅读 [DESIGN.md](DESIGN.md) 了解视觉规范，再查看涉及的源码。
-3. 涉及音乐时阅读 [docs/music.md](docs/music.md)；涉及标题、域名或分享封面时阅读 [docs/sharing.md](docs/sharing.md)；涉及工具来源与许可时阅读 [docs/tools.md](docs/tools.md)。无需为局部样式修改遍历无关服务逻辑。
+3. 涉及音乐时阅读 [docs/music.md](docs/music.md)；涉及标题、域名或分享封面时阅读 [docs/sharing.md](docs/sharing.md)；涉及工具来源与许可时阅读 [docs/tools.md](docs/tools.md)；涉及元旦与春节装饰时阅读 [docs/festival.md](docs/festival.md)。无需为局部样式修改遍历无关服务逻辑。
 4. 以当前源码确认实际行为。文档中的「扩展建议」不代表已实现；发现与本次改动有关的差异时同步修正文档。
 5. 明确本次改动属于哪一类（页面样式、工具、游戏、子站、错误页、文档），据此选择 [验证方式](#验证方式) 中对应的检查项。
 
@@ -54,6 +54,7 @@
 | [src/composables/useTheme.ts](src/composables/useTheme.ts)                 | 主题与配色状态：三种模式、持久化与跟随系统         |
 | [src/utils/themeTransition.ts](src/utils/themeTransition.ts)               | 全局颜色过渡、连续切换与减少动态效果清理           |
 | [src/utils/motion.ts](src/utils/motion.ts)                                 | 统一 JS 动效曲线常量与运行时 token 读取            |
+| [src/festival/](src/festival/)                                             | 元旦与春节限时装饰：日期配置、判定、装饰层与彩蛋   |
 | [src/loading/](src/loading/)                                               | 内联首屏加载样式、等待与失败状态、路由加载事件     |
 | [src/composables/usePageLoading.ts](src/composables/usePageLoading.ts)     | 工具与游戏异步正文的等待、失败和卸载清理           |
 | [src/utils/lyrics.ts](src/utils/lyrics.ts)                                 | 歌词解析与翻译合并                                 |
@@ -177,6 +178,10 @@ Gaze 页面位于 `src/gaze/`，指南正文位于 `src/gaze/content/guide/`，�
 
 错误页位于 `src/errors/`，状态码、文案和路径统一维护在 [src/errors/catalog.ts](src/errors/catalog.ts)，页面组件为 [src/errors/ErrorPage.vue](src/errors/ErrorPage.vue)，样式在 `src/style.css`。保留未知路由的原地址、共享导航与 `noindex`，错误页不进入站点地图。修改后构建并在预览服务器运行 `python3 scripts/check-errors.py`，同时检查分享元信息和 SEO；脚本在本地模拟深层地址的 404 响应，线上 HTTP 状态仍由部署平台决定。
 
+### 节日装饰
+
+元旦与春节的限时效果位于 `src/festival/`，由 `src/App.vue` 挂载，窗口外不渲染任何节点。日期范围集中维护在 [src/festival/config.ts](src/festival/config.ts)，判定为纯函数 `schedule.ts`，装饰层、粒子与彩蛋不写死日期；调整窗口或补充春节年份只改配置。调试可用 `?festival=new-year|spring-festival|off` 强制指定或关闭。装饰绘制在正文之下并禁用指针事件，节日期间 `body:has(.festival)` 背景转由 `:root` 承担。完整说明见 [docs/festival.md](docs/festival.md)。
+
 ## CSS 与主题
 
 - 通用文字、表面、边框、链接和交互状态使用 `--text`、`--muted`、`--bg`、`--panel`、`--blue`、`--border` 等语义变量。
@@ -245,6 +250,7 @@ Gaze 页面位于 `src/gaze/`，指南正文位于 `src/gaze/content/guide/`，�
 | Gaze 安装器                    | `python3 scripts/check-gaze-installer.py`                                                                                                                     |
 | 分享配置或 HTML 元信息         | 构建后执行 `python3 scripts/check-sharing.py`；如任务改变了默认标题或域名，同步更新相关断言                                                                   |
 | 搜索引擎收录                   | `python3 scripts/check-seo.py`                                                                                                                                |
+| 节日装饰日期或样式             | `node scripts/check-festival.mjs`；构建后在预览服务器执行 `python3 scripts/check-festival-browser.py`                                                         |
 
 浏览器检查需要安装 Python Playwright（`playwright` 包），并提供 Chrome / Chromium。`HOMEPAGE_BROWSER` 指定浏览器路径，默认 `/usr/bin/google-chrome`；页面检查的 `HOMEPAGE_TEST_URL` 默认是 `http://127.0.0.1:5173`，构建预览为 `http://127.0.0.1:4173`，RDP 动效与 Wiki 脚本默认 `http://127.0.0.1:4174`。音乐检查会自行启动临时歌词服务，并访问真实音频，需要网络。截图输出位于 `artifacts/`，按范围命名：`artifacts/game-motion-*.png`、`artifacts/game-options-*.png`、`artifacts/game-classics-*.png`、`artifacts/game-arcade-*.png`、`artifacts/game-new-*.png`、`artifacts/game-fullscreen-*.png`、`artifacts/error-*.png` 等。
 
