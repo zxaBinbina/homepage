@@ -27,6 +27,17 @@ interface Flake {
   alt: boolean
 }
 
+/** 银河星尘：固定位置、只做闪烁，沿斜向星带密集分布。 */
+interface Dust {
+  x: number
+  y: number
+  size: number
+  alpha: number
+  phase: number
+  speed: number
+  alt: boolean
+}
+
 const LAYERS = [
   { size: [1, 1.7], alpha: [0.24, 0.44], weight: 0.5 },
   { size: [2.1, 3.2], alpha: [0.45, 0.66], weight: 0.3 },
@@ -51,7 +62,9 @@ let context: CanvasRenderingContext2D | null = null
 let width = 0
 let height = 0
 let frame = 0
+let tick = 0
 let flakes: Flake[] = []
+let dust: Dust[] = []
 let reduced = false
 let media: MediaQueryList | undefined
 let observer: MutationObserver | undefined
@@ -136,6 +149,56 @@ function buildFlakes() {
     layers.push(roll < LAYERS[0].weight ? 0 : roll < LAYERS[0].weight + LAYERS[1].weight ? 1 : 2)
   }
   flakes = layers.map(createFlake)
+  buildDust()
+}
+
+/**
+ * 银河星尘：沿「左下 → 右上」的斜带分布，越靠近带中心越密越亮。
+ * 仅星点类节日（七夕）生成，其余节日保持空数组。
+ */
+function buildDust() {
+  if (kind !== 'star' || !width) {
+    dust = []
+    return
+  }
+  const count =
+    width < FESTIVAL_EFFECTS.narrowWidth
+      ? FESTIVAL_EFFECTS.galaxy.narrow
+      : FESTIVAL_EFFECTS.galaxy.desktop
+  const startX = 0
+  const startY = height * 0.78
+  const endX = width
+  const endY = height * 0.1
+  const length = Math.hypot(endX - startX, endY - startY)
+  const dirX = (endX - startX) / length
+  const dirY = (endY - startY) / length
+  const band = Math.max(60, height * 0.14)
+  dust = Array.from({ length: count }, () => {
+    const along = random(0, length)
+    // 三次随机相加近似正态分布，使星尘向带中心聚集。
+    const spread = (random(-1, 1) + random(-1, 1) + random(-1, 1)) / 3
+    const offset = spread * band
+    const density = 1 - Math.abs(spread) * 0.8
+    return {
+      x: startX + dirX * along - dirY * offset,
+      y: startY + dirY * along + dirX * offset,
+      size: random(0.7, 1.8),
+      alpha: random(0.45, 0.95) * density,
+      phase: random(0, Math.PI * 2),
+      speed: random(0.02, 0.06),
+      alt: Math.random() < 0.3,
+    }
+  })
+}
+
+function drawDust(grain: Dust) {
+  if (!context) return
+  const twinkle = 0.55 + 0.45 * Math.sin(grain.phase + tick * grain.speed)
+  context.globalAlpha = grain.alpha * twinkle
+  context.fillStyle = grain.alt ? colors.alt : colors.main
+  context.beginPath()
+  context.arc(grain.x, grain.y, grain.size, 0, Math.PI * 2)
+  context.fill()
 }
 
 function strokeSnowflake(flake: Flake) {
@@ -248,8 +311,11 @@ function step(flake: Flake) {
 
 function render() {
   if (!context) return
+  tick += 1
   context.clearRect(0, 0, width, height)
   context.lineCap = 'round'
+  // 银河星尘先画，作为星带的底；飘动粒子叠在其上。
+  for (const grain of dust) drawDust(grain)
   for (const flake of flakes) {
     step(flake)
     draw(flake)
@@ -330,6 +396,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
   observer?.disconnect()
   flakes = []
+  dust = []
 })
 </script>
 

@@ -229,6 +229,7 @@
   --fest-toast-bg: rgba(24, 20, 40, 0.9);
   --fest-toast-text: #ece7fb;
   --fest-toast-border: rgba(186, 168, 238, 0.32);
+  --fest-galaxy: rgba(150, 130, 230, 0.3);
 }
 :root[data-theme='light'] [data-festival='qixi'] {
   --fest-line: rgba(96, 76, 176, 0.4);
@@ -253,6 +254,7 @@
   --fest-toast-bg: rgba(252, 250, 255, 0.94);
   --fest-toast-text: #241c40;
   --fest-toast-border: rgba(96, 76, 176, 0.24);
+  --fest-galaxy: rgba(120, 100, 200, 0.2);
 }
 
 /* ── 中秋：月黄 + 夜蓝 ── */
@@ -422,6 +424,22 @@ body:has(.festival) {
   position: absolute;
   inset: 0;
   background: var(--fest-glow);
+}
+/* 银河：仅七夕显示的斜向柔光带，星尘由 Canvas 绘制在其上。
+   倾角与 FestivalAmbient 的星带几何一致：自左下 78% 高度至右上 10% 高度。 */
+.festival-galaxy {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: calc(100vw + 68vh);
+  height: 32vh;
+  margin: -16vh 0 0 calc((100vw + 68vh) / -2);
+  background: radial-gradient(closest-side, var(--fest-galaxy), transparent);
+  transform: rotate(atan2(-68vh, 100vw));
+}
+[data-festival='qixi'] .festival-galaxy {
+  display: block;
 }
 .festival-ribbon {
   position: absolute;

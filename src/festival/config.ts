@@ -318,6 +318,8 @@ export const FESTIVAL_EFFECTS = {
   narrowWidth: 760,
   /** 常驻氛围粒子数量：桌面与窄屏。 */
   ambient: { desktop: 60, narrow: 26 },
+  /** 银河星尘数量（仅七夕）：桌面与窄屏。 */
+  galaxy: { desktop: 220, narrow: 100 },
   /** 自动效果间隔（毫秒）的取值范围。 */
   autoInterval: [2600, 5200] as const,
   /** 烟花彩蛋连发数量。 */

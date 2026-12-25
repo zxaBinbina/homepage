@@ -111,6 +111,13 @@ async def main():
                 # 氛围粒子持续绘制。
                 assert await pixels(page, '.festival-canvas--ambient') > 0, '氛围粒子未绘制'
 
+                # 银河仅在七夕出现。
+                galaxy = page.locator('.festival-galaxy')
+                if festival == 'qixi':
+                    assert await galaxy.is_visible(), '七夕应显示银河'
+                else:
+                    assert not await galaxy.is_visible(), '其他节日不应显示银河'
+
                 # 自动效果：需要的节日无需操作即出现粒子，安静节日保持空画布。
                 if festival in AUTO_FESTIVALS:
                     await page.wait_for_function(

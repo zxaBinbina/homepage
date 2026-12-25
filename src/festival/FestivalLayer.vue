@@ -45,6 +45,7 @@ onBeforeUnmount(() => clearTimeout(toastTimer))
   <template v-if="festival && text">
     <div class="festival" :data-festival="festival" aria-hidden="true">
       <div class="festival-glow"></div>
+      <div class="festival-galaxy"></div>
       <div class="festival-ribbon"></div>
       <FestivalCorners :festival="festival" />
       <FestivalAmbient :festival="festival" />
