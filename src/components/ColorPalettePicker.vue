@@ -14,7 +14,13 @@ const popoverId = useId()
 const palettes = [
   { value: 'fufu-blue', label: '芙芙蓝' },
   { value: 'hutao-red', label: '胡桃红' },
+  { value: 'nahida-green', label: '草神绿' },
 ] as const
+const swatchClasses: Record<ColorPalette, string> = {
+  'fufu-blue': 'palette-swatch--blue',
+  'hutao-red': 'palette-swatch--red',
+  'nahida-green': 'palette-swatch--green',
+}
 
 function onOutsideInteraction(event: Event) {
   if (open.value && event.target instanceof Node && !root.value?.contains(event.target)) {
@@ -98,7 +104,7 @@ onBeforeUnmount(() => {
           <template #option="{ option }">
             <span
               class="palette-swatch"
-              :class="option.value === 'fufu-blue' ? 'palette-swatch--blue' : 'palette-swatch--red'"
+              :class="swatchClasses[option.value as ColorPalette]"
               aria-hidden="true"
             />
             <span>{{ option.label }}</span>

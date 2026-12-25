@@ -12,7 +12,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 COLORS = {
     ('fufu-blue', 'dark'): '#141521', ('fufu-blue', 'light'): '#f4f6fa',
     ('hutao-red', 'dark'): '#3a1b19', ('hutao-red', 'light'): '#fcf0e1',
+    ('nahida-green', 'dark'): '#2e2f23', ('nahida-green', 'light'): '#e7e3e4',
 }
+PALETTES = [('fufu-blue', '芙芙蓝'), ('hutao-red', '胡桃红'), ('nahida-green', '草神绿')]
 errors = []
 results = []
 
@@ -51,10 +53,11 @@ def popup_bounds(page, width):
     }''', arg=width)
     box = page.locator('.palette-popover').bounding_box()
     assert box['x'] >= 15 and box['x'] + box['width'] <= width - 15, (width, box)
-    blue = page.get_by_role('button', name='芙芙蓝', exact=True).bounding_box()
-    red = page.get_by_role('button', name='胡桃红', exact=True).bounding_box()
-    assert abs(blue['y'] - red['y']) < 1 and red['x'] >= blue['x'] + blue['width'] - 1
-    assert abs(blue['width'] - red['width']) < 1
+    boxes = [page.get_by_role('button', name=name, exact=True).bounding_box() for _, name in PALETTES]
+    for previous, current in zip(boxes, boxes[1:]):
+        assert abs(previous['y'] - current['y']) < 1
+        assert current['x'] >= previous['x'] + previous['width'] - 1
+        assert abs(previous['width'] - current['width']) < 1
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
@@ -143,7 +146,7 @@ with sync_playwright() as p:
     for mode in ['dark', 'light']:
         set_theme_mode(page, mode)
         trigger.click()
-        for palette, name in [('fufu-blue', '芙芙蓝'), ('hutao-red', '胡桃红')]:
+        for palette, name in PALETTES:
             page.get_by_role('button', name=name, exact=True).click()
             for width in [320, 390, 759, 761, 768, 1024, 1050, 1051, 1440]:
                 page.set_viewport_size({'width': width, 'height': 900})
@@ -160,7 +163,7 @@ with sync_playwright() as p:
         'el => getComputedStyle(el).transitionDuration.split(",").every(duration => parseFloat(duration) <= 0.001)')
     page.keyboard.press('Escape')
     expect(page.locator('.palette-popover')).to_have_count(0)
-    results.append('Both palettes in dark/light, 320–1440px resizing and reduced motion passed')
+    results.append('Three palettes in dark/light, 320–1440px resizing and reduced motion passed')
     print(results[-1], flush=True)
 
     set_theme_mode(page, 'auto')
@@ -186,6 +189,7 @@ with sync_playwright() as p:
         ('dark', 'light', 'hutao-red'), ('light', 'dark', 'fufu-blue'),
         ('auto', 'light', 'hutao-red'), ('auto', 'dark', 'hutao-red'),
         ('invalid', 'light', 'fufu-blue'), ('blocked', 'light', 'fufu-blue'),
+        ('dark', 'light', 'nahida-green'), ('auto', 'dark', 'nahida-green'),
     ]:
         context = browser.new_context(color_scheme=system)
         if saved == 'blocked':

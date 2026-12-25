@@ -22,6 +22,14 @@
         background: var(--bg, #fcf0e1);
         color-scheme: light;
       }
+      :root[data-palette='nahida-green'] {
+        background: var(--bg, #2e2f23);
+        color-scheme: dark;
+      }
+      :root[data-theme='light'][data-palette='nahida-green'] {
+        background: var(--bg, #e7e3e4);
+        color-scheme: light;
+      }
     </style>
     <style>
       <%- loadingStyles %>
@@ -45,16 +53,17 @@
             : 'dark'
       document.documentElement.dataset.theme = initialTheme
       document.documentElement.dataset.themeMode = initialThemeMode
-      const initialPalette = savedPalette === 'hutao-red' ? 'hutao-red' : 'fufu-blue'
+      const initialPalette = ['hutao-red', 'nahida-green'].includes(savedPalette)
+        ? savedPalette
+        : 'fufu-blue'
       document.documentElement.dataset.palette = initialPalette
+      const themeColors = {
+        'fufu-blue': { light: '#f4f6fa', dark: '#141521' },
+        'hutao-red': { light: '#fcf0e1', dark: '#3a1b19' },
+        'nahida-green': { light: '#e7e3e4', dark: '#2e2f23' },
+      }
       document.querySelector('meta[name="theme-color"]').content =
-        initialPalette === 'hutao-red'
-          ? initialTheme === 'light'
-            ? '#fcf0e1'
-            : '#3a1b19'
-          : initialTheme === 'light'
-            ? '#f4f6fa'
-            : '#141521'
+        themeColors[initialPalette][initialTheme]
     </script>
     <meta name="description" itemprop="description" content="<%= site.description %>" />
     <meta name="robots" content="<%= site.robots %>" />

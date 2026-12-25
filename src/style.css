@@ -353,6 +353,116 @@
   --rdp-demo-taskbar-time: #fcf0e1;
   --rdp-demo-taskbar-muted: rgba(252, 240, 225, 0.62);
 }
+/* 草神绿：以用户提供的 #2e2f23、#658873、#b9c78d、#e7e3e4、#d2bfa5 五个色为基础。
+   深色用近黑的橄榄底配浅黄绿强调，浅色把画布翻成暖灰白、强调色收深为墨绿。 */
+:root[data-palette='nahida-green'] {
+  --cursor-normal: url('/cursors/nahida-green/normal.png') 3 4, auto;
+  --cursor-link: url('/cursors/nahida-green/link.png') 12 2, pointer;
+  --cursor-text: url('/cursors/nahida-green/text.png') 16 16, text;
+  --cursor-busy:
+    url('/cursors/nahida-green/busy.gif') 16 16, url('/cursors/nahida-green/busy.png') 16 16,
+    progress;
+  --cursor-grabbing: url('/cursors/nahida-green/link.png') 12 2, grabbing;
+  --scrollbar-thumb: #658873;
+  --scrollbar-thumb-hover: #b9c78d;
+  --scrollbar-track: #22241b;
+  --bg: #2e2f23;
+  --panel: color-mix(in srgb, #2e2f23 72%, #658873);
+  --panel-hover: color-mix(in srgb, #2e2f23 56%, #658873);
+  --text: #e7e3e4;
+  --muted: #bccbb7;
+  --blue: #b9c78d;
+  --indigo: #658873;
+  --warm: #d2bfa5;
+  --gaze-accent: #cfdcab;
+  --status-success: #9ed3ae;
+  --status-danger: #f09884;
+  --status-warning: #edc885;
+  --border: rgba(231, 227, 228, 0.14);
+  --glass: rgba(46, 47, 35, 0.84);
+  --section: color-mix(in srgb, #2e2f23 84%, #658873);
+  --shadow: rgba(14, 15, 9, 0.3);
+  --accent-glow: rgba(185, 199, 141, 0.42);
+  --selection-bg: #4a6b58;
+  --title-gradient-start: #e7e3e4;
+  --title-gradient-mid: #b9c78d;
+  --title-gradient-end: #658873;
+  --primary-action: #b9c78d;
+  --primary-action-text: #1f2117;
+  --primary-action-hover: #cbd9a6;
+  --primary-action-shadow: rgba(185, 199, 141, 0.16);
+  --primary-action-hover-shadow: rgba(185, 199, 141, 0.28);
+  --header-top-border: rgba(231, 227, 228, 0.22);
+  --interactive-hover: rgba(101, 136, 115, 0.18);
+  --secondary-surface: rgba(101, 136, 115, 0.12);
+  --tag-surface: rgba(101, 136, 115, 0.16);
+  --ambient-glow: rgba(185, 199, 141, 0.18);
+  --about-glow: rgba(101, 136, 115, 0.16);
+  --project-hover-border: rgba(185, 199, 141, 0.58);
+  --project-icon-border: rgba(185, 199, 141, 0.3);
+  --project-icon-surface: rgba(185, 199, 141, 0.1);
+  --project-image-glow: rgba(185, 199, 141, 0.22);
+  --project-web-glow: rgba(210, 191, 165, 0.14);
+  --contact-glow: rgba(185, 199, 141, 0.18);
+  --music-card-glow: rgba(101, 136, 115, 0.2);
+  --music-playing-shadow: rgba(185, 199, 141, 0.16);
+  --music-play-hover-shadow: rgba(185, 199, 141, 0.28);
+  --music-action-tint: rgba(185, 199, 141, 0.1);
+  --music-hover-tint: rgba(185, 199, 141, 0.07);
+  --music-selected-tint: rgba(185, 199, 141, 0.14);
+  --game-preview-strong: #b9c78d;
+  --game-card-paper: #3f4a3b;
+  --game-card-ink: #e7e3e4;
+  --game-card-red: #f09884;
+  --game-card-back: #454f41;
+  --game-card-back-border: #7a9082;
+  --game-card-back-mark: #dfe6cf;
+  --block-paper: #23251c;
+  --block-ink: #e7e3e4;
+  --block-grid: #454f41;
+  --strategy-paper: #353b2e;
+  --strategy-line: #8aab96;
+  --chess-light: #d2bfa5;
+  --chess-dark: #4f6f5d;
+  --star-blue: #d2bfa5;
+  --star-green: #9ed3ae;
+  --star-yellow: #edc885;
+  --star-purple: #c9a8d8;
+  --star-red: #f09884;
+  --number-level-5: #658873;
+  --number-level-6: #b9c78d;
+  --number-level-7: #d2bfa5;
+  --browser-art-bg: #25271d;
+  --browser-art-border: rgba(210, 191, 165, 0.4);
+  --browser-art-dot: #d2bfa5;
+  --browser-art-title: #e7e3e4;
+  --rdp-demo-orb-one: rgba(231, 227, 228, 0.72);
+  --rdp-demo-orb-two: rgba(210, 191, 165, 0.4);
+  --rdp-demo-sky-start: #2e2f23;
+  --rdp-demo-sky-mid: #658873;
+  --rdp-demo-sky-end: #d2bfa5;
+  --rdp-demo-mountain-back-start: rgba(46, 47, 35, 0.8);
+  --rdp-demo-mountain-back-end: rgba(101, 136, 115, 0.2);
+  --rdp-demo-mountain-front-start: rgba(34, 36, 26, 0.82);
+  --rdp-demo-mountain-front-end: rgba(74, 100, 84, 0.24);
+  --rdp-demo-notice-bg: rgba(46, 47, 35, 0.96);
+  --rdp-demo-notice-text: #e7e3e4;
+  --rdp-demo-notice-border: rgba(231, 227, 228, 0.26);
+  --rdp-demo-notice-shadow: rgba(20, 21, 14, 0.42);
+  --rdp-demo-notice-muted: rgba(231, 227, 228, 0.58);
+  --rdp-demo-notice-app: #dfe6cf;
+  --rdp-demo-notice-strong: #e7e3e4;
+  --rdp-demo-notice-action: rgba(231, 227, 228, 0.62);
+  --rdp-demo-notice-hover-bg: rgba(231, 227, 228, 0.12);
+  --rdp-demo-notice-hover-text: #e7e3e4;
+  --rdp-demo-notice-body: rgba(231, 227, 228, 0.73);
+  --rdp-demo-taskbar-bg: rgba(46, 47, 35, 0.82);
+  --rdp-demo-taskbar-text: rgba(231, 227, 228, 0.8);
+  --rdp-demo-taskbar-border: rgba(231, 227, 228, 0.2);
+  --rdp-demo-taskbar-shadow: rgba(20, 21, 14, 0.38);
+  --rdp-demo-taskbar-time: #e7e3e4;
+  --rdp-demo-taskbar-muted: rgba(231, 227, 228, 0.62);
+}
 :root[data-theme='light'][data-palette='hutao-red'] {
   --scrollbar-thumb: #b68e78;
   --scrollbar-thumb-hover: #7b595e;
@@ -450,6 +560,106 @@
   --rdp-demo-taskbar-shadow: rgba(58, 27, 25, 0.2);
   --rdp-demo-taskbar-time: #3a1b19;
   --rdp-demo-taskbar-muted: rgba(58, 27, 25, 0.62);
+}
+/* 草神绿浅色：保留深色的指针与 --indigo、--warm，其余自行定义。 */
+:root[data-theme='light'][data-palette='nahida-green'] {
+  --scrollbar-thumb: #7a9082;
+  --scrollbar-thumb-hover: #658873;
+  --scrollbar-track: #dcd8d9;
+  --bg: #e7e3e4;
+  --panel: #f6f4f5;
+  --panel-hover: #e3dfe0;
+  --text: #2e2f23;
+  --muted: #3f5a4c;
+  --blue: #2f5a45;
+  --gaze-accent: #3a6650;
+  --status-success: #2a6247;
+  --status-danger: #8f352c;
+  --status-warning: #7a5a00;
+  --border: rgba(46, 47, 35, 0.16);
+  --glass: rgba(231, 227, 228, 0.88);
+  --section: #dcd8d9;
+  --shadow: rgba(46, 47, 35, 0.1);
+  --accent-glow: rgba(47, 90, 69, 0.32);
+  --selection-bg: #4a6b58;
+  --title-gradient-start: #557463;
+  --title-gradient-mid: #3f6b55;
+  --title-gradient-end: #2f5a45;
+  --primary-action: #2f5a45;
+  --primary-action-text: #f4f2f3;
+  --primary-action-hover: #3a6650;
+  --primary-action-shadow: rgba(47, 90, 69, 0.16);
+  --primary-action-hover-shadow: rgba(47, 90, 69, 0.25);
+  --header-top-border: rgba(101, 136, 115, 0.2);
+  --interactive-hover: rgba(101, 136, 115, 0.11);
+  --secondary-surface: rgba(101, 136, 115, 0.05);
+  --tag-surface: rgba(101, 136, 115, 0.08);
+  --ambient-glow: rgba(47, 90, 69, 0.11);
+  --about-glow: rgba(47, 90, 69, 0.06);
+  --project-hover-border: rgba(47, 90, 69, 0.48);
+  --project-icon-border: rgba(47, 90, 69, 0.22);
+  --project-icon-surface: rgba(47, 90, 69, 0.07);
+  --project-image-glow: rgba(47, 90, 69, 0.16);
+  --project-web-glow: rgba(47, 90, 69, 0.09);
+  --contact-glow: rgba(47, 90, 69, 0.12);
+  --music-card-glow: rgba(101, 136, 115, 0.1);
+  --music-playing-shadow: rgba(47, 90, 69, 0.16);
+  --music-play-hover-shadow: rgba(47, 90, 69, 0.24);
+  --music-action-tint: rgba(47, 90, 69, 0.08);
+  --music-hover-tint: rgba(47, 90, 69, 0.04);
+  --music-selected-tint: rgba(47, 90, 69, 0.1);
+  --game-preview-strong: #2f5a45;
+  --game-card-paper: #f6f4f5;
+  --game-card-ink: #2e2f23;
+  --game-card-red: #8f352c;
+  --game-card-back: #dfe4d6;
+  --game-card-back-border: #a3b5a5;
+  --game-card-back-mark: #3f5a4c;
+  --block-paper: #f6f4f5;
+  --block-ink: #2e2f23;
+  --block-grid: #d5d2d3;
+  --strategy-paper: #e2e4da;
+  --strategy-line: #869c8e;
+  --chess-light: #ece9e6;
+  --chess-dark: #9db588;
+  --star-blue: #3f5a4c;
+  --star-green: #2a6247;
+  --star-yellow: #7a5a00;
+  --star-purple: #6f4ba0;
+  --star-red: #8f352c;
+  --number-level-5: #658873;
+  --number-level-6: #2f5a45;
+  --number-level-7: #8a7a52;
+  --browser-art-bg: #dfe2d8;
+  --browser-art-border: rgba(101, 136, 115, 0.34);
+  --browser-art-dot: #2f5a45;
+  --browser-art-title: #3f5a4c;
+  --rdp-demo-orb-one: rgba(246, 244, 245, 0.9);
+  --rdp-demo-orb-two: rgba(246, 244, 245, 0.72);
+  --rdp-demo-sky-start: #8fae9c;
+  --rdp-demo-sky-mid: #c2d3c4;
+  --rdp-demo-sky-end: #e7e3e4;
+  --rdp-demo-mountain-back-start: rgba(74, 110, 92, 0.42);
+  --rdp-demo-mountain-back-end: rgba(163, 181, 165, 0.18);
+  --rdp-demo-mountain-front-start: rgba(53, 90, 70, 0.48);
+  --rdp-demo-mountain-front-end: rgba(140, 170, 150, 0.16);
+  --rdp-demo-notice-bg: rgba(246, 244, 245, 0.96);
+  --rdp-demo-notice-text: #2e2f23;
+  --rdp-demo-notice-border: rgba(101, 136, 115, 0.2);
+  --rdp-demo-notice-shadow: rgba(46, 47, 35, 0.22);
+  --rdp-demo-notice-muted: rgba(46, 47, 35, 0.58);
+  --rdp-demo-notice-app: #2f3a2c;
+  --rdp-demo-notice-strong: #2f3a2c;
+  --rdp-demo-notice-action: rgba(46, 47, 35, 0.58);
+  --rdp-demo-notice-hover-bg: rgba(47, 90, 69, 0.1);
+  --rdp-demo-notice-hover-text: #2f3a2c;
+  --rdp-demo-notice-body: rgba(46, 47, 35, 0.7);
+  --rdp-demo-taskbar-bg: rgba(231, 227, 228, 0.78);
+  --rdp-demo-taskbar-text: rgba(46, 47, 35, 0.82);
+  --rdp-demo-taskbar-border: rgba(46, 47, 35, 0.2);
+  --rdp-demo-taskbar-shadow: rgba(46, 47, 35, 0.2);
+  --rdp-demo-taskbar-time: #2e2f23;
+  --rdp-demo-taskbar-muted: rgba(46, 47, 35, 0.62);
 }
 * {
   box-sizing: border-box;
@@ -984,7 +1194,8 @@ button:disabled {
   z-index: 120;
   top: calc(100% + 12px);
   right: -4px;
-  width: min(240px, calc(100vw - 32px));
+  /* 三套配色各占一格：色板 + 三字标签需要比两套时更宽的浮层，窄屏回退到视口宽度。 */
+  width: min(320px, calc(100vw - 32px));
   padding: var(--space-sm);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1042,6 +1253,11 @@ button:disabled {
 .palette-options {
   display: flex;
 }
+/* 三套配色并排：收紧选项左右内边距，保证 320px 视口下「色板 + 三字标签」仍排成一行。 */
+.palette-options .palette-option {
+  gap: var(--space-xs);
+  padding-inline: var(--space-xs);
+}
 .palette-swatch {
   width: 20px;
   height: 20px;
@@ -1054,6 +1270,9 @@ button:disabled {
 }
 .palette-swatch--red {
   background: linear-gradient(135deg, #c94737 50%, #7b595e 50%);
+}
+.palette-swatch--green {
+  background: linear-gradient(135deg, #b9c78d 50%, #658873 50%);
 }
 
 /* 统一主题面板：配色组下方追加明暗模式组，两组共用 .seg 视觉并撑满面板宽度。 */

@@ -93,7 +93,7 @@ async def main():
             assert not await retry.evaluate('el => el.inert')
 
         async def check_navigation_themes(page):
-            for palette in ['fufu-blue', 'hutao-red']:
+            for palette in ['fufu-blue', 'hutao-red', 'nahida-green']:
                 for theme in ['dark', 'light']:
                     await page.evaluate('''([palette, theme]) => {
                         document.documentElement.dataset.palette = palette;
@@ -111,7 +111,7 @@ async def main():
                             await page.screenshot(path=str(OUT / f'navigation-retry-{palette}-{theme}-{width}.png'))
 
         # Blocking both external CSS and JS must still leave a readable, themed first paint.
-        for palette in ['fufu-blue', 'hutao-red']:
+        for palette in ['fufu-blue', 'hutao-red', 'nahida-green']:
             for theme in ['dark', 'light']:
                 context, page = await context_for(theme, palette)
                 release, requested = await delay(page, r'/assets/.*\.(?:js|css)(?:\?.*)?$')
@@ -123,6 +123,8 @@ async def main():
                     ('fufu-blue', 'light'): 'rgb(244, 246, 250)',
                     ('hutao-red', 'dark'): 'rgb(58, 27, 25)',
                     ('hutao-red', 'light'): 'rgb(252, 240, 225)',
+                    ('nahida-green', 'dark'): 'rgb(46, 47, 35)',
+                    ('nahida-green', 'light'): 'rgb(231, 227, 228)',
                 }[palette, theme]
                 assert await page.locator('#site-loading').evaluate(
                     'el => getComputedStyle(el).backgroundColor') == expected
@@ -141,7 +143,7 @@ async def main():
                 await expect(page.locator('.hero')).to_be_visible()
                 await hidden(page)
                 await context.close()
-        print('Initial paint: delayed JS and CSS, four themes and five widths passed.', flush=True)
+        print('Initial paint: delayed JS and CSS, six themes and five widths passed.', flush=True)
 
         # CSS alone can stall after JS/router are ready; Vue must await styled content.
         context, page = await context_for()

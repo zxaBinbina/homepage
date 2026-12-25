@@ -1,7 +1,7 @@
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { finishThemeTransition, transitionTheme } from '../utils/themeTransition'
 
-export type ColorPalette = 'fufu-blue' | 'hutao-red'
+export type ColorPalette = 'fufu-blue' | 'hutao-red' | 'nahida-green'
 export type ThemeMode = 'dark' | 'light' | 'auto'
 
 const browserTheme = matchMedia('(prefers-color-scheme: light)')
@@ -10,7 +10,8 @@ let initialPalette: ColorPalette = 'fufu-blue'
 try {
   const savedTheme = localStorage.getItem('homepage-theme')
   if (savedTheme === 'light' || savedTheme === 'dark') initialMode = savedTheme
-  if (localStorage.getItem('homepage-palette') === 'hutao-red') initialPalette = 'hutao-red'
+  const savedPalette = localStorage.getItem('homepage-palette')
+  if (savedPalette === 'hutao-red' || savedPalette === 'nahida-green') initialPalette = savedPalette
 } catch {
   /* Keep the browser preference and default palette when storage is unavailable. */
 }
@@ -25,6 +26,7 @@ let subscribers = 0
 
 function themeColor() {
   if (palette.value === 'hutao-red') return light.value ? '#fcf0e1' : '#3a1b19'
+  if (palette.value === 'nahida-green') return light.value ? '#e7e3e4' : '#2e2f23'
   return light.value ? '#f4f6fa' : '#141521'
 }
 

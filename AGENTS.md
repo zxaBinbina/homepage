@@ -40,7 +40,7 @@
 | [src/components/CollapsePanel.vue](src/components/CollapsePanel.vue)       | 页内展开与收起、间距过渡及焦点处理                 |
 | [src/components/AnimatedDetails.vue](src/components/AnimatedDetails.vue)   | 保留原生语义的折叠说明                             |
 | [src/components/ThemePanel.vue](src/components/ThemePanel.vue)             | 统一主题面板：单一入口、配色与明暗两组分段控件     |
-| [src/components/GovBadge.vue](src/components/GovBadge.vue)                 | 页脚萌ICP备案盾徽，内联 SVG 随四套主题染色         |
+| [src/components/GovBadge.vue](src/components/GovBadge.vue)                 | 页脚萌ICP备案盾徽，内联 SVG 随六套主题染色         |
 | [src/components/ProjectCard.vue](src/components/ProjectCard.vue)           | 项目目录卡片结构与视觉                             |
 | [src/components/MusicDialog.vue](src/components/MusicDialog.vue)           | 音乐浮层定位、展开宽度及外观                       |
 | [src/components/MusicPlayer.vue](src/components/MusicPlayer.vue)           | 播放器、歌词、歌单与局部样式                       |
@@ -69,7 +69,7 @@
 | [src/errors/](src/errors/)                                                 | 错误页组件与状态码文案                             |
 | [public/images/](public/images/)                                           | 头像、景观、项目和分享图片                         |
 | [public/projects/](public/projects/)                                       | Gaze 安装脚本等子站静态资源                        |
-| [public/cursors/](public/cursors/)                                         | 芙芙蓝与胡桃红两套鼠标指针资源                     |
+| [public/cursors/](public/cursors/)                                         | 芙芙蓝、胡桃红与草神绿三套鼠标指针资源             |
 | [public/licenses/](public/licenses/)                                       | 第三方工具的许可证副本                             |
 | [index.html](index.html)                                                   | 首次绘制前的主题初始化与 HTML 模板                 |
 | [site.config.ts](site.config.ts)                                           | 站点标题、简介、域名及分享配置                     |

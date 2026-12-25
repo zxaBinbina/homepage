@@ -193,10 +193,10 @@ with sync_playwright() as p:
         if id == 'pdf-to-img':
             page.get_by_label('选择 PDF').set_input_files({'name':'two-pages.pdf','mimeType':'application/pdf','buffer':pdf_fixture()})
             expect(page.locator('.jay-pdf-preview')).to_be_visible(timeout=20000)
-        for palette in ['fufu-blue','hutao-red']:
+        for palette in ['fufu-blue','hutao-red','nahida-green']:
             for theme in ['dark','light']:
                 page.evaluate('([p,t]) => {document.documentElement.dataset.palette=p;document.documentElement.dataset.theme=t}',[palette,theme])
-                assert page.locator('html').evaluate("el => getComputedStyle(el).getPropertyValue('--blue').trim()") == ({'dark':'#ed8871','light':'#a83d33'}[theme] if palette == 'hutao-red' else {'dark':'#4ea4ef','light':'#2468b1'}[theme])
+                assert page.locator('html').evaluate("el => getComputedStyle(el).getPropertyValue('--blue').trim()") == ({'fufu-blue':{'dark':'#4ea4ef','light':'#2468b1'},'hutao-red':{'dark':'#ed8871','light':'#a83d33'},'nahida-green':{'dark':'#b9c78d','light':'#2f5a45'}}[palette][theme])
                 for width in [320,390,768,1024,1440]:
                     page.set_viewport_size({'width':width,'height':1000}); no_overflow()
                     if width in [390,1440] and id in ['code-to-image','css-easing-animation','pdf-to-img','chinese-pinyin-conversion']:

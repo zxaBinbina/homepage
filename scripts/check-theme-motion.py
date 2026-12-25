@@ -61,8 +61,8 @@ with sync_playwright() as p:
     samples['dark-light'] = sample(page, '#theme-mode-light', selectors)
     assert_progress(samples['dark-light'], ['canvas', 'background', 'text', 'header', 'border'])
     assert samples['dark-light']['frames'][-1]['background'] == 'rgb(244, 246, 250)'
-    # The panel stays open; sample a palette change from the palette group's last option.
-    samples['blue-red'] = sample(page, '.palette-option:last-of-type', selectors)
+    # The panel stays open; sample a palette change to the palette group's second option (胡桃红).
+    samples['blue-red'] = sample(page, '.palette-option:nth-of-type(2)', selectors)
     assert_progress(samples['blue-red'], list(selectors))
     expect(page.locator('.palette-popover')).to_be_visible()
     print('400ms background/text/border/gradient interpolation and persistent popup passed', flush=True)
@@ -72,7 +72,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(350)
     before, after = page.evaluate('''() => {
         const before = getComputedStyle(document.body).backgroundColor;
-        document.querySelector('.palette-option:last-of-type').click();
+        document.querySelector('.palette-option:nth-of-type(2)').click();
         return [before, getComputedStyle(document.body).backgroundColor];
     }''')
     assert before == after, (before, after)
@@ -113,10 +113,13 @@ with sync_playwright() as p:
     rdp_colors = {}
     for mode in ['dark', 'light']:
         set_theme_mode(page, mode)
-        for palette, name in [('fufu-blue', '芙芙蓝'), ('hutao-red', '胡桃红')]:
+        for palette, name in [('fufu-blue', '芙芙蓝'), ('hutao-red', '胡桃红'), ('nahida-green', '草神绿')]:
             page.get_by_role('button', name='主题设置', exact=True).click()
             page.get_by_role('button', name=name, exact=True).click()
             page.keyboard.press('Escape')
+            # 演示元素自身仍有过渡：等颜色稳定后再取样，避免读到上一种配色的残留值。
+            wait_theme_settled(page)
+            page.wait_for_timeout(600)
             rdp_colors[f'{palette}-{mode}'] = page.evaluate('''() => Object.fromEntries([
                 ['sky', '.exposure-wallpaper', 'backgroundImage'],
                 ['taskbar', '.exposure-taskbar', 'backgroundColor'],
@@ -137,8 +140,9 @@ with sync_playwright() as p:
                     page.locator('.exposure-demo').screenshot(path=str(OUT / f'rdp-{palette}-{mode}-{width}.png'))
     for mode in ['dark', 'light']:
         for key in ['sky', 'taskbar', 'notice', 'icon']:
-            assert rdp_colors[f'fufu-blue-{mode}'][key] != rdp_colors[f'hutao-red-{mode}'][key], (mode, key)
-    for palette in ['fufu-blue', 'hutao-red']:
+            for palette in ['hutao-red', 'nahida-green']:
+                assert rdp_colors[f'fufu-blue-{mode}'][key] != rdp_colors[f'{palette}-{mode}'][key], (mode, key, palette)
+    for palette in ['fufu-blue', 'hutao-red', 'nahida-green']:
         for key in ['sky', 'taskbar', 'notice']:
             assert rdp_colors[f'{palette}-dark'][key] != rdp_colors[f'{palette}-light'][key], (palette, key)
     page.emulate_media(reduced_motion='no-preference')
@@ -151,7 +155,7 @@ with sync_playwright() as p:
         'icon': ['.exposure-notice-icon', 'backgroundImage'],
     })
     assert_progress(samples['rdp-red-blue'], ['sky', 'mountains', 'taskbar', 'notice', 'icon'])
-    print('RDP wallpaper, mountains, notifications, taskbar and accents: four themes and 320–1440px passed', flush=True)
+    print('RDP wallpaper, mountains, notifications, taskbar and accents: six themes and 320–1440px passed', flush=True)
     context.close()
 
     for feature in ['registerProperty', 'animate']:

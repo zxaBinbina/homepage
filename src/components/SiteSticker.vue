@@ -3,14 +3,26 @@ import { computed } from 'vue'
 import { useTheme } from '../composables/useTheme'
 
 const stickers = {
-  welcome: ['furina-show', 'hutao-wave'],
-  create: ['furina-award', 'hutao-confident'],
-  play: ['furina-smirk', 'hutao-cheer'],
-  read: ['furina-show', 'hutao-read'],
-  love: ['furina-laugh', 'hutao-heart'],
-  surprised: ['furina-surprised', 'hutao-surprised'],
-  waiting: ['furina-wait', 'hutao-yawn'],
-  trouble: ['furina-trouble', 'hutao-oops'],
+  welcome: { 'fufu-blue': 'furina-show', 'hutao-red': 'hutao-wave', 'nahida-green': 'nahida-happy' },
+  create: {
+    'fufu-blue': 'furina-award',
+    'hutao-red': 'hutao-confident',
+    'nahida-green': 'nahida-thumb',
+  },
+  play: { 'fufu-blue': 'furina-smirk', 'hutao-red': 'hutao-cheer', 'nahida-green': 'nahida-excited' },
+  read: { 'fufu-blue': 'furina-show', 'hutao-red': 'hutao-read', 'nahida-green': 'nahida-thinking' },
+  love: { 'fufu-blue': 'furina-laugh', 'hutao-red': 'hutao-heart', 'nahida-green': 'nahida-wink' },
+  surprised: {
+    'fufu-blue': 'furina-surprised',
+    'hutao-red': 'hutao-surprised',
+    'nahida-green': 'nahida-curious',
+  },
+  waiting: { 'fufu-blue': 'furina-wait', 'hutao-red': 'hutao-yawn', 'nahida-green': 'nahida-break' },
+  trouble: {
+    'fufu-blue': 'furina-trouble',
+    'hutao-red': 'hutao-oops',
+    'nahida-green': 'nahida-sick',
+  },
 } as const
 
 const props = withDefaults(
@@ -18,9 +30,7 @@ const props = withDefaults(
   { loading: 'lazy' },
 )
 const { palette } = useTheme()
-const source = computed(
-  () => `/images/stickers/${stickers[props.mood][palette.value === 'hutao-red' ? 1 : 0]}.webp`,
-)
+const source = computed(() => `/images/stickers/${stickers[props.mood][palette.value]}.webp`)
 </script>
 
 <template>

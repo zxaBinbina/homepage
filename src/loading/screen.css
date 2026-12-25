@@ -46,6 +46,28 @@ html[data-site-boot='pending'] #app {
   --loading-scrollbar-thumb-hover: #7b595e;
   --loading-scrollbar-track: #f2dfce;
 }
+:root[data-palette='nahida-green'] {
+  --loading-bg: #2e2f23;
+  --loading-panel: #3d4839;
+  --loading-text: #e7e3e4;
+  --loading-muted: #bccbb7;
+  --loading-accent: #b9c78d;
+  --loading-border: rgba(231, 227, 228, 0.14);
+  --loading-scrollbar-thumb: #658873;
+  --loading-scrollbar-thumb-hover: #b9c78d;
+  --loading-scrollbar-track: #22241b;
+}
+:root[data-theme='light'][data-palette='nahida-green'] {
+  --loading-bg: #e7e3e4;
+  --loading-panel: #f6f4f5;
+  --loading-text: #2e2f23;
+  --loading-muted: #3f5a4c;
+  --loading-accent: #2f5a45;
+  --loading-border: rgba(46, 47, 35, 0.16);
+  --loading-scrollbar-thumb: #7a9082;
+  --loading-scrollbar-thumb-hover: #658873;
+  --loading-scrollbar-track: #dcd8d9;
+}
 body {
   margin: 0;
   min-height: 100vh;

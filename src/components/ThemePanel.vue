@@ -32,8 +32,14 @@ const palettes = computed(
     [
       { value: 'fufu-blue', label: t('芙芙蓝', 'Furina Blue') },
       { value: 'hutao-red', label: t('胡桃红', 'Hu Tao Red') },
+      { value: 'nahida-green', label: t('草神绿', 'Nahida Green') },
     ] as const,
 )
+const swatchClasses: Record<ColorPalette, string> = {
+  'fufu-blue': 'palette-swatch--blue',
+  'hutao-red': 'palette-swatch--red',
+  'nahida-green': 'palette-swatch--green',
+}
 
 function chooseMode(next: ThemeMode) {
   setThemeMode(next)
@@ -142,7 +148,7 @@ onBeforeUnmount(() => {
           <template #option="{ option }">
             <span
               class="palette-swatch"
-              :class="option.value === 'fufu-blue' ? 'palette-swatch--blue' : 'palette-swatch--red'"
+              :class="swatchClasses[option.value as ColorPalette]"
               aria-hidden="true"
             />
             <span>{{ option.label }}</span>

@@ -61,7 +61,12 @@ const platform: MyriadPlatform = {
     void router.push(url.pathname + url.search + url.hash)
   },
   theme: {
-    get: () => ({ palette: theme.palette.value, theme: theme.mode.value }),
+    /* 万象 UI 的平台类型只声明「芙芙蓝 / 胡桃红」两套配色；本次不改万象，
+       运行时仍按宿主配色原样透传，这里仅做类型收窄以保持构建通过。 */
+    get: () => ({
+      palette: theme.palette.value as 'fufu-blue' | 'hutao-red',
+      theme: theme.mode.value,
+    }),
     set(value) {
       if (value.palette !== theme.palette.value) theme.setPalette(value.palette)
       if (value.theme !== theme.mode.value) theme.setThemeMode(value.theme)
