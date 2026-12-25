@@ -1,35 +1,51 @@
 <script setup lang="ts">
 /**
- * 氛围粒子层：元旦为三层视差的六角雪花，春节为飘落花瓣与金箔。
+ * 氛围粒子层：按节日切换粒子类型，结构与三层视差保持一致。
  * 远层小而慢、近层大而快；页面隐藏时暂停，减少动态效果时只绘制一次静态帧。
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { FESTIVAL_EFFECTS, type FestivalId } from './config'
+import { FESTIVAL_EFFECTS, FESTIVAL_LOOKS, type AmbientKind, type FestivalId } from './config'
 
 const props = defineProps<{ festival: FestivalId }>()
 
 const canvas = ref<HTMLCanvasElement>()
 
-/** layer：0 远、1 中、2 近，决定尺寸、速度与透明度，形成视差。 */
+/** layer：0 远、1 中、2 近，决定尺寸与透明度，形成视差。 */
 interface Flake {
   x: number
   y: number
   size: number
+  vx: number
   vy: number
   sway: number
   phase: number
   alpha: number
   rotation: number
   spin: number
+  age: number
   layer: 0 | 1 | 2
   alt: boolean
 }
 
 const LAYERS = [
-  { size: [1, 1.7], vy: [0.18, 0.36], alpha: [0.24, 0.44], weight: 0.5 },
-  { size: [2.1, 3.2], vy: [0.36, 0.62], alpha: [0.45, 0.66], weight: 0.3 },
-  { size: [3.6, 5.2], vy: [0.62, 0.96], alpha: [0.6, 0.86], weight: 0.2 },
+  { size: [1, 1.7], alpha: [0.24, 0.44], weight: 0.5 },
+  { size: [2.1, 3.2], alpha: [0.45, 0.66], weight: 0.3 },
+  { size: [3.6, 5.2], alpha: [0.6, 0.86], weight: 0.2 },
 ] as const
+
+/** 各粒子类型的运动特征：雨丝快而直、星星几乎不动、其余缓慢飘落。 */
+const MOTION: Record<
+  AmbientKind,
+  { vy: [number, number]; vx: [number, number]; sway: [number, number]; spin: [number, number] }
+> = {
+  snow: { vy: [0.18, 0.96], vx: [0, 0], sway: [0.15, 0.55], spin: [-0.012, 0.012] },
+  petal: { vy: [0.18, 0.96], vx: [0, 0], sway: [0.15, 0.55], spin: [-0.012, 0.012] },
+  rain: { vy: [2.6, 4.8], vx: [-0.9, -0.4], sway: [0, 0], spin: [0, 0] },
+  leaf: { vy: [0.3, 1], vx: [0, 0], sway: [0.2, 0.6], spin: [-0.02, 0.02] },
+  star: { vy: [0.02, 0.12], vx: [0, 0], sway: [0.02, 0.12], spin: [0, 0] },
+  osmanthus: { vy: [0.15, 0.6], vx: [0, 0], sway: [0.12, 0.4], spin: [-0.01, 0.01] },
+  chrysanthemum: { vy: [0.2, 0.75], vx: [0, 0], sway: [0.15, 0.5], spin: [-0.015, 0.015] },
+}
 
 let context: CanvasRenderingContext2D | null = null
 let width = 0
@@ -41,6 +57,7 @@ let media: MediaQueryList | undefined
 let observer: MutationObserver | undefined
 let colors = { main: '#ffffff', alt: '#ffffff' }
 let snowflake: Path2D | null = null
+let kind: AmbientKind = 'snow'
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
@@ -89,22 +106,26 @@ function resize() {
 
 function createFlake(layer: 0 | 1 | 2): Flake {
   const preset = LAYERS[layer]!
+  const motion = MOTION[kind]
   return {
     x: random(0, width),
     y: random(0, height),
     size: random(preset.size[0], preset.size[1]),
-    vy: random(preset.vy[0], preset.vy[1]),
-    sway: random(0.15, 0.55),
+    vx: random(motion.vx[0], motion.vx[1]),
+    vy: random(motion.vy[0], motion.vy[1]),
+    sway: random(motion.sway[0], motion.sway[1]),
     phase: random(0, Math.PI * 2),
     alpha: random(preset.alpha[0], preset.alpha[1]),
     rotation: random(0, Math.PI * 2),
-    spin: random(-0.012, 0.012),
+    spin: random(motion.spin[0], motion.spin[1]),
+    age: 0,
     layer,
     alt: Math.random() < 0.35,
   }
 }
 
 function buildFlakes() {
+  kind = FESTIVAL_LOOKS[props.festival].ambient
   const count =
     width < FESTIVAL_EFFECTS.narrowWidth
       ? FESTIVAL_EFFECTS.ambient.narrow
@@ -117,29 +138,8 @@ function buildFlakes() {
   flakes = layers.map(createFlake)
 }
 
-function draw(flake: Flake) {
-  if (!context) return
-  context.globalAlpha = flake.alpha
-  context.fillStyle = flake.alt ? colors.alt : colors.main
-  context.strokeStyle = context.fillStyle
-  const spring = props.festival === 'spring-festival'
-  // 远层与春节花瓣用简单形状，中近层元旦雪花用六角形。
-  if (spring || flake.layer === 0 || !snowflake) {
-    if (spring) {
-      context.save()
-      context.translate(flake.x, flake.y)
-      context.rotate(flake.rotation)
-      context.beginPath()
-      context.ellipse(0, 0, flake.size * 1.5, flake.size * 0.8, 0, 0, Math.PI * 2)
-      context.fill()
-      context.restore()
-    } else {
-      context.beginPath()
-      context.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2)
-      context.fill()
-    }
-    return
-  }
+function strokeSnowflake(flake: Flake) {
+  if (!context || !snowflake) return
   context.save()
   context.translate(flake.x, flake.y)
   context.rotate(flake.rotation)
@@ -150,16 +150,100 @@ function draw(flake: Flake) {
   context.restore()
 }
 
+function draw(flake: Flake) {
+  if (!context) return
+  context.fillStyle = flake.alt ? colors.alt : colors.main
+  context.strokeStyle = context.fillStyle
+  context.globalAlpha = flake.alpha
+  const far = flake.layer === 0
+
+  if (kind === 'snow') {
+    if (far || !snowflake) {
+      context.beginPath()
+      context.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2)
+      context.fill()
+    } else {
+      strokeSnowflake(flake)
+    }
+    return
+  }
+
+  if (kind === 'rain') {
+    // 细雨：固定倾角的短线段，长度随层级变化。
+    context.lineWidth = Math.max(0.8, flake.size * 0.32)
+    context.beginPath()
+    context.moveTo(flake.x, flake.y)
+    context.lineTo(flake.x + flake.vx * 3, flake.y + flake.size * 5)
+    context.stroke()
+    return
+  }
+
+  if (kind === 'star') {
+    // 星光：亮度随时间起伏，中近层加十字星芒。
+    const twinkle = 0.5 + 0.5 * Math.sin(flake.phase + flake.age * 0.05)
+    context.globalAlpha = flake.alpha * (0.35 + 0.65 * twinkle)
+    context.beginPath()
+    context.arc(flake.x, flake.y, flake.size * 0.6, 0, Math.PI * 2)
+    context.fill()
+    if (!far) {
+      context.lineWidth = Math.max(0.8, flake.size * 0.24)
+      context.beginPath()
+      context.moveTo(flake.x - flake.size * 1.8, flake.y)
+      context.lineTo(flake.x + flake.size * 1.8, flake.y)
+      context.moveTo(flake.x, flake.y - flake.size * 1.8)
+      context.lineTo(flake.x, flake.y + flake.size * 1.8)
+      context.stroke()
+    }
+    return
+  }
+
+  context.save()
+  context.translate(flake.x, flake.y)
+  context.rotate(flake.rotation)
+  if (kind === 'petal') {
+    context.beginPath()
+    context.ellipse(0, 0, flake.size * 1.5, flake.size * 0.8, 0, 0, Math.PI * 2)
+    context.fill()
+  } else if (kind === 'leaf') {
+    // 粽叶 / 艾草：细长叶片。
+    context.beginPath()
+    context.ellipse(0, 0, flake.size * 2.4, flake.size * 0.62, 0, 0, Math.PI * 2)
+    context.fill()
+  } else if (kind === 'osmanthus') {
+    // 桂花：四片交叉小瓣。
+    for (const angle of [0, Math.PI / 2]) {
+      context.save()
+      context.rotate(angle)
+      context.beginPath()
+      context.ellipse(0, 0, flake.size * 1.1, flake.size * 0.5, 0, 0, Math.PI * 2)
+      context.fill()
+      context.restore()
+    }
+  } else {
+    // 菊花：放射状细长花瓣。
+    context.lineWidth = Math.max(0.9, flake.size * 0.3)
+    context.beginPath()
+    for (let index = 0; index < 8; index++) {
+      const angle = (index * Math.PI) / 4
+      context.moveTo(0, 0)
+      context.lineTo(Math.cos(angle) * flake.size * 1.5, Math.sin(angle) * flake.size * 1.5)
+    }
+    context.stroke()
+  }
+  context.restore()
+}
+
 function step(flake: Flake) {
+  flake.age += 1
   flake.y += flake.vy
-  flake.x += Math.sin(flake.phase + flake.y * 0.012) * flake.sway
+  flake.x += flake.vx + Math.sin(flake.phase + flake.age * 0.02) * flake.sway
   flake.rotation += flake.spin
-  if (flake.y > height + 12) {
-    flake.y = -12
+  if (flake.y > height + 16) {
+    flake.y = -16
     flake.x = random(0, width)
   }
-  if (flake.x < -16) flake.x = width + 16
-  if (flake.x > width + 16) flake.x = -16
+  if (flake.x < -24) flake.x = width + 24
+  if (flake.x > width + 24) flake.x = -24
 }
 
 function render() {
@@ -250,5 +334,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" class="festival-canvas festival-canvas--snow" aria-hidden="true"></canvas>
+  <canvas ref="canvas" class="festival-canvas festival-canvas--ambient" aria-hidden="true"></canvas>
 </template>

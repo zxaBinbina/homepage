@@ -1,6 +1,6 @@
 /**
  * 节日窗口判定检查：直接执行 src/festival/schedule.ts 的真实实现，
- * 覆盖元旦跨年区间、春节前后延伸、北京时间换算、调试覆盖与缺失年份。
+ * 覆盖八个节日的窗口边界、跨年区间、北京时间换算、调试覆盖与缺失年份。
  *
  * 用法：node scripts/check-festival.mjs
  */
@@ -16,10 +16,35 @@ const bundle = await build({
 const schedule = await import(
   `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`
 )
-const { resolveFestival, resolveActiveFestival, toFestivalDay, isNewYear, isSpringFestival } =
-  schedule
+const { resolveFestival, resolveActiveFestival, toFestivalDay, isFestivalActive } = schedule
+
+const configBundle = await build({
+  entryPoints: ['src/festival/config.ts'],
+  bundle: true,
+  format: 'esm',
+  write: false,
+})
+const config = await import(
+  `data:text/javascript;base64,${Buffer.from(configBundle.outputFiles[0].text).toString('base64')}`
+)
+const { FESTIVAL_IDS, FESTIVAL_WINDOWS, FESTIVAL_LOOKS, FESTIVAL_TEXT } = config
 
 const at = (iso) => new Date(iso)
+const day = (iso) => toFestivalDay(at(iso))
+
+// ── 结构：每个节日都有窗口、视觉构成与文案；日期表年份一致 ──
+assert.equal(FESTIVAL_IDS.length, 8, '应包含八个节日')
+for (const id of FESTIVAL_IDS) {
+  assert.ok(FESTIVAL_WINDOWS[id], `${id} 缺少窗口配置`)
+  assert.ok(FESTIVAL_LOOKS[id].ambient, `${id} 缺少氛围粒子类型`)
+  assert.ok(FESTIVAL_LOOKS[id].egg, `${id} 缺少彩蛋类型`)
+  assert.ok(FESTIVAL_TEXT[id].greeting && FESTIVAL_TEXT[id].eggLabel, `${id} 缺少文案`)
+}
+const yearSets = FESTIVAL_IDS.filter((id) => FESTIVAL_WINDOWS[id].kind === 'dated').map((id) =>
+  Object.keys(FESTIVAL_WINDOWS[id].dates).join(','),
+)
+assert.ok(new Set(yearSets).size === 1, '各节日日期表的年份范围应保持一致')
+assert.equal(yearSets[0], '2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036')
 
 // ── 元旦：12 月 29 日至次年 1 月 3 日，首尾包含，跨年衔接 ──
 assert.equal(resolveFestival(at('2026-12-28T12:00:00+08:00')), null, '元旦前一天不展示')
@@ -29,33 +54,52 @@ assert.equal(resolveFestival(at('2027-01-01T12:00:00+08:00')), 'new-year', '元�
 assert.equal(resolveFestival(at('2027-01-03T23:59:00+08:00')), 'new-year', '元旦窗口终点')
 assert.equal(resolveFestival(at('2027-01-04T00:00:00+08:00')), null, '元旦窗口结束后隐藏')
 
-// ── 春节：以正月初一为基准，前 7 天、后 14 天 ──
+// ── 春节：正月初一前 7 天、后 14 天 ──
 assert.equal(resolveFestival(at('2027-01-29T12:00:00+08:00')), null, '春节窗口前一天不展示')
 assert.equal(resolveFestival(at('2027-01-30T00:00:00+08:00')), 'spring-festival', '春节窗口起点')
 assert.equal(resolveFestival(at('2027-02-06T12:00:00+08:00')), 'spring-festival', '正月初一')
 assert.equal(resolveFestival(at('2027-02-20T12:00:00+08:00')), 'spring-festival', '元宵节')
 assert.equal(resolveFestival(at('2027-02-21T00:00:00+08:00')), null, '春节窗口结束后隐藏')
-assert.equal(resolveFestival(at('2026-02-17T12:00:00+08:00')), 'spring-festival', '2026 正月初一')
-assert.equal(resolveFestival(at('2028-01-26T12:00:00+08:00')), 'spring-festival', '2028 正月初一')
 
-// ── 日期表缺失年份：宁可静默，也不展示错误的春节窗口 ──
+// ── 新增节日的窗口边界（按各自日期表与前后天数） ──
+const windows = [
+  // [节日, 当天, 窗口起点, 窗口终点, 起点前一天, 终点后一天]
+  ['qingming', '2027-04-05', '2027-04-03', '2027-04-07', '2027-04-02', '2027-04-08'],
+  ['duanwu', '2027-06-09', '2027-06-06', '2027-06-11', '2027-06-05', '2027-06-12'],
+  ['qixi', '2027-08-08', '2027-08-06', '2027-08-10', '2027-08-05', '2027-08-11'],
+  ['mid-autumn', '2027-09-15', '2027-09-12', '2027-09-17', '2027-09-11', '2027-09-18'],
+  ['chongyang', '2027-10-08', '2027-10-06', '2027-10-10', '2027-10-05', '2027-10-11'],
+  ['dongzhi', '2026-12-22', '2026-12-20', '2026-12-24', '2026-12-19', '2026-12-25'],
+]
+for (const [id, anchor, from, to, beforeFrom, afterTo] of windows) {
+  assert.equal(resolveFestival(at(`${anchor}T12:00:00+08:00`)), id, `${id} 当天`)
+  assert.equal(resolveFestival(at(`${from}T00:00:00+08:00`)), id, `${id} 窗口起点`)
+  assert.equal(resolveFestival(at(`${to}T23:59:00+08:00`)), id, `${id} 窗口终点`)
+  assert.equal(resolveFestival(at(`${beforeFrom}T12:00:00+08:00`)), null, `${id} 起点前一天`)
+  assert.equal(resolveFestival(at(`${afterTo}T00:00:00+08:00`)), null, `${id} 终点后一天`)
+}
+
+// ── 跨年与相邻窗口不互相干扰 ──
+assert.ok(isFestivalActive('dongzhi', day('2026-12-22T12:00:00+08:00')))
+assert.ok(!isFestivalActive('new-year', day('2026-12-22T12:00:00+08:00')), '冬至不触发元旦')
+assert.equal(resolveFestival(at('2026-12-25T12:00:00+08:00')), null, '今天不在任何窗口内')
+
+// ── 日期表缺失年份：宁可静默，也不展示错误的窗口 ──
 assert.equal(resolveFestival(at('2040-02-10T12:00:00+08:00')), null, '超出日期表不展示')
+assert.equal(resolveFestival(at('2040-09-20T12:00:00+08:00')), null, '超出日期表不展示')
 
 // ── 时区：按北京时间自然日判定，UTC 时刻换算后可能跨日 ──
 assert.deepEqual(toFestivalDay(at('2026-12-28T16:30:00Z')), { year: 2026, month: 12, day: 29 })
 assert.equal(resolveFestival(at('2026-12-28T16:30:00Z')), 'new-year', 'UTC 已是北京时间次日凌晨')
 assert.equal(resolveFestival(at('2026-12-28T15:30:00Z')), null, 'UTC 仍是北京时间 23:30')
 
-// ── 调试覆盖：off 强制关闭，指定节日强制展示 ──
+// ── 调试覆盖：off 强制关闭，指定节日强制展示，非法值保持自动判定 ──
 const off = at('2027-06-01T12:00:00+08:00')
 assert.equal(resolveActiveFestival(off, '?festival=off'), null)
-assert.equal(resolveActiveFestival(off, '?festival=new-year'), 'new-year')
-assert.equal(resolveActiveFestival(off, '?festival=spring-festival'), 'spring-festival')
+for (const id of FESTIVAL_IDS) {
+  assert.equal(resolveActiveFestival(off, `?festival=${id}`), id, `${id} 调试覆盖`)
+}
 assert.equal(resolveActiveFestival(off, '?festival=unknown'), null, '非法值保持自动判定')
 assert.equal(resolveActiveFestival(off, ''), null, '无参数时按日期判定')
 
-// ── 单窗口函数：两个节日互不重叠 ──
-const day = { year: 2027, month: 1, day: 1 }
-assert.ok(isNewYear(day) && !isSpringFestival(day))
-
-console.log('节日窗口判定检查通过：元旦跨年区间、春节前后延伸、时区换算与调试覆盖均符合预期。')
+console.log('节日窗口判定检查通过：八个节日的窗口边界、跨年衔接、时区换算与调试覆盖均符合预期。')

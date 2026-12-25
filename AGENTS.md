@@ -180,7 +180,7 @@ Gaze 页面位于 `src/gaze/`，指南正文位于 `src/gaze/content/guide/`，�
 
 ### 节日装饰
 
-元旦与春节的限时效果位于 `src/festival/`，由 `src/App.vue` 挂载，窗口外不渲染任何节点。日期范围集中维护在 [src/festival/config.ts](src/festival/config.ts)，判定为纯函数 `schedule.ts`，装饰层、粒子与彩蛋不写死日期；调整窗口或补充春节年份只改配置。调试可用 `?festival=new-year|spring-festival|off` 强制指定或关闭。装饰绘制在正文之下并禁用指针事件，节日期间 `body:has(.festival)` 背景转由 `:root` 承担。完整说明见 [docs/festival.md](docs/festival.md)。
+元旦、春节、清明、端午、七夕、中秋、重阳与冬至的限时效果位于 `src/festival/`，由 `src/App.vue` 挂载，窗口外不渲染任何节点。日期表、窗口、视觉构成与文案集中维护在 [src/festival/config.ts](src/festival/config.ts)，判定为纯函数 `schedule.ts`，装饰层、粒子与彩蛋不写死日期；调整窗口、补充年份或增删节日只改配置。调试可用 `?festival=<节日 id>|off` 强制指定或关闭。装饰绘制在正文之下并禁用指针事件，节日期间 `body:has(.festival)` 背景转由 `:root` 承担。完整说明见 [docs/festival.md](docs/festival.md)。
 
 ## CSS 与主题
 

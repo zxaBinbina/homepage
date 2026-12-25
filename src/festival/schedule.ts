@@ -3,13 +3,14 @@
  * 所有范围来自 ./config，本文件只负责按北京时间自然日做比较。
  */
 import {
+  FESTIVAL_IDS,
   FESTIVAL_PRIORITY,
   FESTIVAL_QUERY_KEY,
   FESTIVAL_TIME_ZONE,
-  NEW_YEAR_WINDOW,
-  SPRING_FESTIVAL_DATES,
-  SPRING_FESTIVAL_WINDOW,
+  FESTIVAL_WINDOWS,
+  type DatedWindow,
   type FestivalId,
+  type SolarWindow,
 } from './config'
 
 export interface FestivalDay {
@@ -45,9 +46,9 @@ function parseMonthDay(value: string): { month: number; day: number } {
   return { month: month ?? 1, day: day ?? 1 }
 }
 
-/** 元旦：固定公历区间；结束月份更小时按跨年处理，需同时检查去年与今年的窗口。 */
-export function isNewYear(day: FestivalDay): boolean {
-  const { start, end } = NEW_YEAR_WINDOW
+/** 固定公历区间；结束月份更小时按跨年处理，需同时检查去年与今年的窗口。 */
+function withinSolar(window: SolarWindow, day: FestivalDay): boolean {
+  const { start, end } = window
   const crossesYear = end.month < start.month
   const today = dayIndex(day)
   return [day.year - 1, day.year].some((year) => {
@@ -57,36 +58,34 @@ export function isNewYear(day: FestivalDay): boolean {
   })
 }
 
-/** 春节：以正月初一为基准前后延伸；日期表缺失的年份不展示。 */
-export function isSpringFestival(day: FestivalDay): boolean {
+/** 逐年日期表加前后延伸；表内缺失的年份不展示。 */
+function withinDated(window: DatedWindow, day: FestivalDay): boolean {
   const today = dayIndex(day)
   return [day.year - 1, day.year, day.year + 1].some((year) => {
-    const value = SPRING_FESTIVAL_DATES[year]
+    const value = window.dates[year]
     if (!value) return false
     const anchor = dayIndex({ year, ...parseMonthDay(value) })
-    return (
-      today >= anchor - SPRING_FESTIVAL_WINDOW.daysBefore &&
-      today <= anchor + SPRING_FESTIVAL_WINDOW.daysAfter
-    )
+    return today >= anchor - window.daysBefore && today <= anchor + window.daysAfter
   })
 }
 
-const matchers: Record<FestivalId, (day: FestivalDay) => boolean> = {
-  'new-year': isNewYear,
-  'spring-festival': isSpringFestival,
+/** 指定节日在给定自然日是否处于展示窗口内。 */
+export function isFestivalActive(id: FestivalId, day: FestivalDay): boolean {
+  const window = FESTIVAL_WINDOWS[id]
+  return window.kind === 'solar' ? withinSolar(window, day) : withinDated(window, day)
 }
 
 /** 当前应展示的节日；不在任何窗口内时返回 null，页面保持常态。 */
 export function resolveFestival(now: Date = new Date()): FestivalId | null {
   const day = toFestivalDay(now)
-  return FESTIVAL_PRIORITY.find((id) => matchers[id](day)) ?? null
+  return FESTIVAL_PRIORITY.find((id) => isFestivalActive(id, day)) ?? null
 }
 
 /** 解析调试覆盖参数；非法值视为未指定，保持自动判定。 */
 export function parseFestivalOverride(search: string): FestivalId | 'off' | null {
   const value = new URLSearchParams(search).get(FESTIVAL_QUERY_KEY)
   if (value === 'off') return 'off'
-  return value === 'new-year' || value === 'spring-festival' ? value : null
+  return FESTIVAL_IDS.includes(value as FestivalId) ? (value as FestivalId) : null
 }
 
 /** 结合调试参数得出最终结果：`off` 强制关闭，指定节日时强制展示。 */

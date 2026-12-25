@@ -105,6 +105,306 @@
   --fest-toast-border: rgba(168, 61, 51, 0.24);
 }
 
+/* ── 清明：青灰柳绿 ── */
+[data-festival='qingming'] {
+  --fest-line: rgba(150, 204, 190, 0.5);
+  --fest-line-strong: rgba(178, 224, 208, 0.82);
+  --fest-fill: rgba(120, 190, 168, 0.12);
+  --fest-accent: #a9d8c2;
+  --fest-particle: rgba(190, 226, 214, 0.7);
+  --fest-particle-alt: rgba(160, 200, 226, 0.65);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(120, 190, 168, 0.55) 18%,
+    rgba(160, 200, 226, 0.7) 50%,
+    rgba(120, 190, 168, 0.55) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(110, 170, 160, 0.13),
+    rgba(110, 170, 160, 0) 62%
+  );
+  --fest-toast-bg: rgba(20, 30, 34, 0.9);
+  --fest-toast-text: #e4f1ee;
+  --fest-toast-border: rgba(150, 204, 190, 0.3);
+}
+:root[data-theme='light'] [data-festival='qingming'] {
+  --fest-line: rgba(46, 120, 104, 0.38);
+  --fest-line-strong: rgba(34, 98, 84, 0.64);
+  --fest-fill: rgba(120, 190, 168, 0.1);
+  --fest-accent: #2f7a66;
+  --fest-particle: rgba(52, 128, 110, 0.5);
+  --fest-particle-alt: rgba(70, 118, 160, 0.48);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(46, 120, 104, 0.48) 18%,
+    rgba(70, 118, 160, 0.6) 50%,
+    rgba(46, 120, 104, 0.48) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(120, 190, 168, 0.12),
+    rgba(120, 190, 168, 0) 62%
+  );
+  --fest-toast-bg: rgba(250, 253, 252, 0.94);
+  --fest-toast-text: #17302b;
+  --fest-toast-border: rgba(46, 120, 104, 0.24);
+}
+
+/* ── 端午：艾草绿 + 朱红 ── */
+[data-festival='duanwu'] {
+  --fest-line: rgba(148, 200, 138, 0.52);
+  --fest-line-strong: rgba(182, 224, 164, 0.84);
+  --fest-fill: rgba(120, 180, 110, 0.14);
+  --fest-accent: #e5b567;
+  --fest-particle: rgba(168, 214, 150, 0.85);
+  --fest-particle-alt: rgba(228, 150, 110, 0.85);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(120, 180, 110, 0.58) 18%,
+    rgba(228, 150, 110, 0.72) 50%,
+    rgba(120, 180, 110, 0.58) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(110, 170, 100, 0.14),
+    rgba(110, 170, 100, 0) 62%
+  );
+  --fest-toast-bg: rgba(20, 30, 22, 0.9);
+  --fest-toast-text: #e8f3e4;
+  --fest-toast-border: rgba(148, 200, 138, 0.3);
+}
+:root[data-theme='light'] [data-festival='duanwu'] {
+  --fest-line: rgba(52, 120, 52, 0.4);
+  --fest-line-strong: rgba(40, 98, 42, 0.66);
+  --fest-fill: rgba(120, 180, 110, 0.1);
+  --fest-accent: #a2600f;
+  --fest-particle: rgba(58, 130, 58, 0.55);
+  --fest-particle-alt: rgba(176, 84, 44, 0.6);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(52, 120, 52, 0.5) 18%,
+    rgba(176, 84, 44, 0.62) 50%,
+    rgba(52, 120, 52, 0.5) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(120, 180, 110, 0.12),
+    rgba(120, 180, 110, 0) 62%
+  );
+  --fest-toast-bg: rgba(250, 253, 249, 0.94);
+  --fest-toast-text: #1c3220;
+  --fest-toast-border: rgba(52, 120, 52, 0.24);
+}
+
+/* ── 七夕：星空紫粉 ── */
+[data-festival='qixi'] {
+  --fest-line: rgba(186, 168, 238, 0.5);
+  --fest-line-strong: rgba(210, 196, 250, 0.84);
+  --fest-fill: rgba(150, 130, 220, 0.13);
+  --fest-accent: #f0b6d0;
+  --fest-particle: rgba(214, 202, 252, 0.86);
+  --fest-particle-alt: rgba(240, 182, 208, 0.86);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(150, 130, 220, 0.58) 18%,
+    rgba(240, 182, 208, 0.72) 50%,
+    rgba(150, 130, 220, 0.58) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(130, 110, 210, 0.15),
+    rgba(130, 110, 210, 0) 62%
+  );
+  --fest-toast-bg: rgba(24, 20, 40, 0.9);
+  --fest-toast-text: #ece7fb;
+  --fest-toast-border: rgba(186, 168, 238, 0.32);
+}
+:root[data-theme='light'] [data-festival='qixi'] {
+  --fest-line: rgba(96, 76, 176, 0.4);
+  --fest-line-strong: rgba(78, 58, 156, 0.66);
+  --fest-fill: rgba(150, 130, 220, 0.1);
+  --fest-accent: #b03a72;
+  --fest-particle: rgba(96, 76, 176, 0.55);
+  --fest-particle-alt: rgba(176, 58, 114, 0.55);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 76, 176, 0.5) 18%,
+    rgba(176, 58, 114, 0.62) 50%,
+    rgba(96, 76, 176, 0.5) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(150, 130, 220, 0.12),
+    rgba(150, 130, 220, 0) 62%
+  );
+  --fest-toast-bg: rgba(252, 250, 255, 0.94);
+  --fest-toast-text: #241c40;
+  --fest-toast-border: rgba(96, 76, 176, 0.24);
+}
+
+/* ── 中秋：月黄 + 夜蓝 ── */
+[data-festival='mid-autumn'] {
+  --fest-line: rgba(238, 206, 140, 0.5);
+  --fest-line-strong: rgba(248, 224, 168, 0.86);
+  --fest-fill: rgba(240, 200, 110, 0.16);
+  --fest-accent: #f5d48a;
+  --fest-particle: rgba(246, 222, 160, 0.88);
+  --fest-particle-alt: rgba(230, 170, 110, 0.82);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110, 150, 220, 0.52) 18%,
+    rgba(240, 200, 110, 0.78) 50%,
+    rgba(110, 150, 220, 0.52) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(220, 180, 100, 0.14),
+    rgba(220, 180, 100, 0) 62%
+  );
+  --fest-toast-bg: rgba(24, 26, 40, 0.9);
+  --fest-toast-text: #f6ecd4;
+  --fest-toast-border: rgba(238, 206, 140, 0.32);
+}
+:root[data-theme='light'] [data-festival='mid-autumn'] {
+  --fest-line: rgba(150, 108, 20, 0.4);
+  --fest-line-strong: rgba(124, 86, 12, 0.66);
+  --fest-fill: rgba(240, 200, 110, 0.12);
+  --fest-accent: #8a5a00;
+  --fest-particle: rgba(160, 112, 14, 0.6);
+  --fest-particle-alt: rgba(176, 96, 40, 0.58);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 98, 170, 0.46) 18%,
+    rgba(160, 112, 14, 0.66) 50%,
+    rgba(56, 98, 170, 0.46) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(240, 200, 110, 0.12),
+    rgba(240, 200, 110, 0) 62%
+  );
+  --fest-toast-bg: rgba(255, 252, 244, 0.94);
+  --fest-toast-text: #2c2414;
+  --fest-toast-border: rgba(150, 108, 20, 0.24);
+}
+
+/* ── 重阳：菊黄 + 暖橙 ── */
+[data-festival='chongyang'] {
+  --fest-line: rgba(240, 190, 110, 0.52);
+  --fest-line-strong: rgba(248, 212, 140, 0.86);
+  --fest-fill: rgba(230, 160, 80, 0.14);
+  --fest-accent: #f2c26a;
+  --fest-particle: rgba(246, 206, 130, 0.88);
+  --fest-particle-alt: rgba(232, 150, 96, 0.84);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(230, 160, 80, 0.58) 18%,
+    rgba(248, 212, 140, 0.76) 50%,
+    rgba(230, 160, 80, 0.58) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(220, 150, 70, 0.14),
+    rgba(220, 150, 70, 0) 62%
+  );
+  --fest-toast-bg: rgba(34, 24, 16, 0.9);
+  --fest-toast-text: #f8ecd6;
+  --fest-toast-border: rgba(240, 190, 110, 0.32);
+}
+:root[data-theme='light'] [data-festival='chongyang'] {
+  --fest-line: rgba(160, 100, 16, 0.42);
+  --fest-line-strong: rgba(132, 78, 8, 0.68);
+  --fest-fill: rgba(230, 160, 80, 0.1);
+  --fest-accent: #8f5200;
+  --fest-particle: rgba(170, 108, 12, 0.6);
+  --fest-particle-alt: rgba(176, 84, 36, 0.6);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(176, 84, 36, 0.5) 18%,
+    rgba(170, 108, 12, 0.66) 50%,
+    rgba(176, 84, 36, 0.5) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(230, 160, 80, 0.12),
+    rgba(230, 160, 80, 0) 62%
+  );
+  --fest-toast-bg: rgba(255, 251, 243, 0.94);
+  --fest-toast-text: #33240f;
+  --fest-toast-border: rgba(160, 100, 16, 0.24);
+}
+
+/* ── 冬至：冷蓝青白（与元旦同族、偏青） ── */
+[data-festival='dongzhi'] {
+  --fest-line: rgba(168, 214, 236, 0.5);
+  --fest-line-strong: rgba(200, 232, 248, 0.84);
+  --fest-fill: rgba(130, 196, 226, 0.12);
+  --fest-accent: #bfe4f2;
+  --fest-particle: rgba(214, 240, 250, 0.86);
+  --fest-particle-alt: rgba(160, 214, 236, 0.84);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110, 180, 216, 0.56) 18%,
+    rgba(200, 232, 248, 0.74) 50%,
+    rgba(110, 180, 216, 0.56) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(100, 170, 210, 0.14),
+    rgba(100, 170, 210, 0) 62%
+  );
+  --fest-toast-bg: rgba(18, 28, 38, 0.9);
+  --fest-toast-text: #e4f2f8;
+  --fest-toast-border: rgba(168, 214, 236, 0.32);
+}
+:root[data-theme='light'] [data-festival='dongzhi'] {
+  --fest-line: rgba(30, 110, 150, 0.38);
+  --fest-line-strong: rgba(20, 88, 126, 0.64);
+  --fest-fill: rgba(130, 196, 226, 0.1);
+  --fest-accent: #1d6f93;
+  --fest-particle: rgba(36, 118, 160, 0.52);
+  --fest-particle-alt: rgba(70, 150, 186, 0.52);
+  --fest-ribbon: linear-gradient(
+    90deg,
+    transparent,
+    rgba(36, 118, 160, 0.5) 18%,
+    rgba(96, 168, 200, 0.64) 50%,
+    rgba(36, 118, 160, 0.5) 82%,
+    transparent
+  );
+  --fest-glow: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(130, 196, 226, 0.12),
+    rgba(130, 196, 226, 0) 62%
+  );
+  --fest-toast-bg: rgba(249, 253, 255, 0.94);
+  --fest-toast-text: #12283a;
+  --fest-toast-border: rgba(30, 110, 150, 0.24);
+}
+
 /* ── 装饰层：负层级绘制在正文之下，装饰永不遮挡文字与控件 ── */
 /* body 自身背景会盖住负层级元素；节日期间交由 :root 画布承担背景色，视觉不变。 */
 body:has(.festival) {
@@ -215,6 +515,18 @@ body:has(.festival) {
   transform-origin: 50% 0;
   animation: festival-sway 5.4s ease-in-out infinite;
 }
+.festival-corner .fest-twinkle {
+  animation: festival-twinkle 3.2s ease-in-out infinite;
+}
+.festival-corner .fest-twinkle--slow {
+  animation-duration: 4.6s;
+  animation-delay: -1.4s;
+}
+.festival-corner .fest-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: festival-breathe 5.6s ease-in-out infinite;
+}
 @keyframes festival-spin {
   to {
     transform: rotate(360deg);
@@ -227,6 +539,24 @@ body:has(.festival) {
   }
   50% {
     transform: rotate(2.4deg);
+  }
+}
+@keyframes festival-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes festival-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
   }
 }
 
@@ -339,7 +669,9 @@ body:has(.festival) {
   }
   .festival-ribbon,
   .festival-corner .fest-spin,
-  .festival-corner .fest-sway {
+  .festival-corner .fest-sway,
+  .festival-corner .fest-twinkle,
+  .festival-corner .fest-breathe {
     animation: none;
   }
 }

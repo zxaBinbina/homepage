@@ -1,11 +1,31 @@
 /**
  * 节日效果集中配置。
  *
- * 所有日期范围只在本文件维护；装饰层、粒子与彩蛋不写死任何日期。
- * 调整展示窗口时只需修改本文件，无需改动组件。
+ * 所有日期范围、文案与效果参数只在本文件维护；装饰层、粒子与彩蛋不写死任何日期。
+ * 调整展示窗口或视觉强度时只需修改本文件，无需改动组件。
  */
 
-export type FestivalId = 'new-year' | 'spring-festival'
+export type FestivalId =
+  | 'new-year'
+  | 'spring-festival'
+  | 'qingming'
+  | 'duanwu'
+  | 'qixi'
+  | 'mid-autumn'
+  | 'chongyang'
+  | 'dongzhi'
+
+/** 全部节日，按展示顺序排列；调试参数与文档共用。 */
+export const FESTIVAL_IDS: readonly FestivalId[] = [
+  'new-year',
+  'spring-festival',
+  'qingming',
+  'duanwu',
+  'qixi',
+  'mid-autumn',
+  'chongyang',
+  'dongzhi',
+]
 
 /**
  * 节日窗口按北京时间（Asia/Shanghai）的自然日计算，
@@ -13,19 +33,9 @@ export type FestivalId = 'new-year' | 'spring-festival'
  */
 export const FESTIVAL_TIME_ZONE = 'Asia/Shanghai'
 
-/**
- * 元旦窗口：每年固定的公历区间，首尾均包含。
- * 结束月份小于起始月份时视为跨年（结束日落在次年）。
- */
-export const NEW_YEAR_WINDOW = {
-  start: { month: 12, day: 29 },
-  end: { month: 1, day: 3 },
-} as const
+/* ── 逐年公历日期表（农历节日与节气） ── */
 
-/**
- * 春节（农历正月初一）的公历日期表。
- * 超出表内年份时不再展示春节效果，需在此补充新年份。
- */
+/** 春节（农历正月初一）。 */
 export const SPRING_FESTIVAL_DATES: Readonly<Record<number, string>> = {
   2025: '01-29',
   2026: '02-17',
@@ -38,18 +48,183 @@ export const SPRING_FESTIVAL_DATES: Readonly<Record<number, string>> = {
   2033: '01-31',
   2034: '02-19',
   2035: '02-08',
+  2036: '01-28',
 }
 
-/** 春节窗口：以正月初一为基准，前后各延伸若干天，首尾均包含。 */
-export const SPRING_FESTIVAL_WINDOW = {
-  /** 正月初一之前开始展示的天数。 */
-  daysBefore: 7,
-  /** 正月初一之后继续展示的天数，14 天即到元宵（正月十五）。 */
-  daysAfter: 14,
-} as const
+/** 清明（太阳黄经 15°，公历 4 月 4 日或 5 日）。 */
+export const QINGMING_DATES: Readonly<Record<number, string>> = {
+  2025: '04-04',
+  2026: '04-05',
+  2027: '04-05',
+  2028: '04-04',
+  2029: '04-04',
+  2030: '04-05',
+  2031: '04-05',
+  2032: '04-04',
+  2033: '04-04',
+  2034: '04-05',
+  2035: '04-05',
+  2036: '04-04',
+}
 
-/** 窗口同时命中时的优先级，靠前者胜出。 */
-export const FESTIVAL_PRIORITY: readonly FestivalId[] = ['spring-festival', 'new-year']
+/** 端午（农历五月初五）。 */
+export const DUANWU_DATES: Readonly<Record<number, string>> = {
+  2025: '05-31',
+  2026: '06-19',
+  2027: '06-09',
+  2028: '05-28',
+  2029: '06-16',
+  2030: '06-05',
+  2031: '06-24',
+  2032: '06-12',
+  2033: '06-01',
+  2034: '06-20',
+  2035: '06-10',
+  2036: '05-30',
+}
+
+/** 七夕（农历七月初七）。 */
+export const QIXI_DATES: Readonly<Record<number, string>> = {
+  2025: '08-29',
+  2026: '08-19',
+  2027: '08-08',
+  2028: '08-26',
+  2029: '08-16',
+  2030: '08-05',
+  2031: '08-24',
+  2032: '08-12',
+  2033: '08-01',
+  2034: '08-20',
+  2035: '08-10',
+  2036: '08-28',
+}
+
+/** 中秋（农历八月十五）。 */
+export const MID_AUTUMN_DATES: Readonly<Record<number, string>> = {
+  2025: '10-06',
+  2026: '09-25',
+  2027: '09-15',
+  2028: '10-03',
+  2029: '09-22',
+  2030: '09-12',
+  2031: '10-01',
+  2032: '09-19',
+  2033: '09-08',
+  2034: '09-27',
+  2035: '09-16',
+  2036: '10-04',
+}
+
+/** 重阳（农历九月初九）。 */
+export const CHONGYANG_DATES: Readonly<Record<number, string>> = {
+  2025: '10-29',
+  2026: '10-18',
+  2027: '10-08',
+  2028: '10-26',
+  2029: '10-16',
+  2030: '10-05',
+  2031: '10-24',
+  2032: '10-12',
+  2033: '10-01',
+  2034: '10-20',
+  2035: '10-09',
+  2036: '10-27',
+}
+
+/** 冬至（太阳黄经 270°，公历 12 月 21 日或 22 日）。 */
+export const DONGZHI_DATES: Readonly<Record<number, string>> = {
+  2025: '12-21',
+  2026: '12-22',
+  2027: '12-22',
+  2028: '12-21',
+  2029: '12-21',
+  2030: '12-22',
+  2031: '12-22',
+  2032: '12-21',
+  2033: '12-21',
+  2034: '12-22',
+  2035: '12-22',
+  2036: '12-21',
+}
+
+/* ── 展示窗口 ── */
+
+/** 固定公历区间；结束月份小于起始月份时视为跨年。 */
+export interface SolarWindow {
+  kind: 'solar'
+  start: { month: number; day: number }
+  end: { month: number; day: number }
+}
+
+/** 逐年日期表加前后延伸天数；超出表内年份时不再展示。 */
+export interface DatedWindow {
+  kind: 'dated'
+  dates: Readonly<Record<number, string>>
+  daysBefore: number
+  daysAfter: number
+}
+
+export type FestivalWindow = SolarWindow | DatedWindow
+
+/**
+ * 各节日的展示窗口，首尾均包含。
+ * 元旦用固定公历区间，其余节日用逐年日期表，便于按年核对。
+ */
+export const FESTIVAL_WINDOWS: Readonly<Record<FestivalId, FestivalWindow>> = {
+  'new-year': { kind: 'solar', start: { month: 12, day: 29 }, end: { month: 1, day: 3 } },
+  'spring-festival': {
+    kind: 'dated',
+    dates: SPRING_FESTIVAL_DATES,
+    daysBefore: 7,
+    daysAfter: 14,
+  },
+  qingming: { kind: 'dated', dates: QINGMING_DATES, daysBefore: 2, daysAfter: 2 },
+  duanwu: { kind: 'dated', dates: DUANWU_DATES, daysBefore: 3, daysAfter: 2 },
+  qixi: { kind: 'dated', dates: QIXI_DATES, daysBefore: 2, daysAfter: 2 },
+  'mid-autumn': { kind: 'dated', dates: MID_AUTUMN_DATES, daysBefore: 3, daysAfter: 2 },
+  chongyang: { kind: 'dated', dates: CHONGYANG_DATES, daysBefore: 2, daysAfter: 2 },
+  dongzhi: { kind: 'dated', dates: DONGZHI_DATES, daysBefore: 2, daysAfter: 2 },
+}
+
+/** 窗口同时命中时的优先级，靠前者胜出（重要节日优先）。 */
+export const FESTIVAL_PRIORITY: readonly FestivalId[] = [
+  'spring-festival',
+  'new-year',
+  'mid-autumn',
+  'duanwu',
+  'qingming',
+  'qixi',
+  'chongyang',
+  'dongzhi',
+]
+
+/* ── 视觉构成 ── */
+
+/** 常驻氛围粒子类型。 */
+export type AmbientKind =
+  'snow' | 'petal' | 'rain' | 'leaf' | 'star' | 'osmanthus' | 'chrysanthemum'
+
+/** 彩蛋触发后的效果类型。 */
+export type EggKind = 'fireworks' | 'packets' | 'kite' | 'zongzi' | 'meteor' | 'lantern' | 'blossom'
+
+/** 无需操作即自动播放的效果类型；安静节日为 null。 */
+export type AutoKind = 'fireworks' | 'meteor' | 'lantern' | null
+
+/** 各节日的视觉构成：氛围粒子、自动效果与彩蛋。 */
+export const FESTIVAL_LOOKS: Readonly<
+  Record<FestivalId, { ambient: AmbientKind; auto: AutoKind; egg: EggKind }>
+> = {
+  'new-year': { ambient: 'snow', auto: 'fireworks', egg: 'fireworks' },
+  'spring-festival': { ambient: 'petal', auto: 'fireworks', egg: 'packets' },
+  qingming: { ambient: 'rain', auto: null, egg: 'kite' },
+  duanwu: { ambient: 'leaf', auto: null, egg: 'zongzi' },
+  qixi: { ambient: 'star', auto: 'meteor', egg: 'meteor' },
+  'mid-autumn': { ambient: 'osmanthus', auto: 'lantern', egg: 'lantern' },
+  chongyang: { ambient: 'chrysanthemum', auto: null, egg: 'blossom' },
+  dongzhi: { ambient: 'snow', auto: 'fireworks', egg: 'fireworks' },
+}
+
+/* ── 文案 ── */
 
 /** 节日期间中文与英文文案，装饰与彩蛋共用。 */
 export const FESTIVAL_TEXT: Readonly<
@@ -81,13 +256,61 @@ export const FESTIVAL_TEXT: Readonly<
     eggLabel: '点亮灯笼',
     eggLabelEn: 'Light the lantern',
   },
+  qingming: {
+    label: '清明',
+    labelEn: 'Qingming Festival',
+    greeting: '清明安康',
+    greetingEn: 'Peace and remembrance at Qingming',
+    eggLabel: '放飞纸鸢',
+    eggLabelEn: 'Fly a kite',
+  },
+  duanwu: {
+    label: '端午',
+    labelEn: 'Dragon Boat Festival',
+    greeting: '端午安康',
+    greetingEn: 'Good health at the Dragon Boat Festival',
+    eggLabel: '撒下粽子',
+    eggLabelEn: 'Scatter zongzi',
+  },
+  qixi: {
+    label: '七夕',
+    labelEn: 'Qixi Festival',
+    greeting: '七夕快乐',
+    greetingEn: 'Happy Qixi Festival',
+    eggLabel: '唤来流星',
+    eggLabelEn: 'Summon a meteor shower',
+  },
+  'mid-autumn': {
+    label: '中秋',
+    labelEn: 'Mid-Autumn Festival',
+    greeting: '中秋快乐',
+    greetingEn: 'Happy Mid-Autumn Festival',
+    eggLabel: '放飞孔明灯',
+    eggLabelEn: 'Release a sky lantern',
+  },
+  chongyang: {
+    label: '重阳',
+    labelEn: 'Double Ninth Festival',
+    greeting: '重阳安康',
+    greetingEn: 'Good health at the Double Ninth Festival',
+    eggLabel: '绽放菊花',
+    eggLabelEn: 'Bloom chrysanthemums',
+  },
+  dongzhi: {
+    label: '冬至',
+    labelEn: 'Dongzhi (Winter Solstice)',
+    greeting: '冬至安康',
+    greetingEn: 'Warm wishes at the Winter Solstice',
+    eggLabel: '点亮冬日烟花',
+    eggLabelEn: 'Light the winter fireworks',
+  },
 }
 
-/** 调试覆盖：URL 参数 `?festival=new-year|spring-festival|off` 可强制指定或关闭效果。 */
+/** 调试覆盖：URL 参数 `?festival=<节日 id>|off` 可强制指定或关闭效果。 */
 export const FESTIVAL_QUERY_KEY = 'festival'
 
 /**
- * 氛围粒子与烟花的数量、节奏。
+ * 氛围粒子与彩蛋的数量、节奏。
  * 集中配置便于按设备性能与视觉强度调整，组件不写死数值。
  */
 export const FESTIVAL_EFFECTS = {
@@ -95,12 +318,22 @@ export const FESTIVAL_EFFECTS = {
   narrowWidth: 760,
   /** 常驻氛围粒子数量：桌面与窄屏。 */
   ambient: { desktop: 60, narrow: 26 },
-  /** 烟花自动燃放间隔（毫秒）的取值范围。 */
-  fireworkInterval: [2600, 5200] as const,
-  /** 彩蛋触发时连发的烟花数量。 */
+  /** 自动效果间隔（毫秒）的取值范围。 */
+  autoInterval: [2600, 5200] as const,
+  /** 烟花彩蛋连发数量。 */
   fireworkSalvo: 5,
-  /** 彩蛋红包雨数量。 */
+  /** 春节红包雨数量。 */
   redPacketCount: 26,
-  /** 烟花与彩蛋粒子硬上限，超出时丢弃最早的粒子。 */
+  /** 端午粽子雨数量。 */
+  zongziCount: 24,
+  /** 七夕流星雨数量。 */
+  meteorCount: 10,
+  /** 中秋孔明灯数量（彩蛋）。 */
+  lanternCount: 8,
+  /** 清明纸鸢数量。 */
+  kiteCount: 5,
+  /** 重阳菊花绽放簇数。 */
+  blossomCount: 3,
+  /** 彩蛋与自动效果粒子硬上限，超出时丢弃最早的粒子。 */
   particleLimit: 420,
 } as const

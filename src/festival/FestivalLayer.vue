@@ -10,8 +10,8 @@ import { computed, onBeforeUnmount, ref } from 'vue'
 import { FESTIVAL_TEXT } from './config'
 import { useFestival } from './useFestival'
 import { useLanguage } from '../composables/useLanguage'
-import FestivalFireworks from './FestivalFireworks.vue'
-import FestivalSnow from './FestivalSnow.vue'
+import FestivalAmbient from './FestivalAmbient.vue'
+import FestivalBurst from './FestivalBurst.vue'
 import FestivalCorners from './FestivalCorners.vue'
 import './festival.css'
 
@@ -47,8 +47,8 @@ onBeforeUnmount(() => clearTimeout(toastTimer))
       <div class="festival-glow"></div>
       <div class="festival-ribbon"></div>
       <FestivalCorners :festival="festival" />
-      <FestivalSnow :festival="festival" />
-      <FestivalFireworks :festival="festival" :burst="burst" />
+      <FestivalAmbient :festival="festival" />
+      <FestivalBurst :festival="festival" :burst="burst" />
     </div>
 
     <button
@@ -66,21 +66,52 @@ onBeforeUnmount(() => clearTimeout(toastTimer))
         fill="none"
         stroke="currentColor"
         stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
         aria-hidden="true"
       >
-        <template v-if="festival === 'new-year'">
+        <!-- 元旦 / 冬至：烟花 -->
+        <template v-if="festival === 'new-year' || festival === 'dongzhi'">
           <path
-            stroke-linecap="round"
             d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2M5.3 5.3l2.3 2.3M16.4 16.4l2.3 2.3M5.3 18.7l2.3-2.3M16.4 7.6l2.3-2.3"
           />
           <circle cx="12" cy="12" r="2.2" />
         </template>
-        <template v-else>
-          <path stroke-linecap="round" d="M12 2v3" />
+        <!-- 春节：灯笼 -->
+        <template v-else-if="festival === 'spring-festival'">
+          <path d="M12 2v3" />
           <rect x="8.5" y="5" width="7" height="2.4" rx="1" />
           <ellipse cx="12" cy="12" rx="6" ry="6.4" />
-          <path stroke-linecap="round" d="M9.6 7.4Q7.8 12 9.6 16.6M14.4 7.4Q16.2 12 14.4 16.6" />
-          <path stroke-linecap="round" d="M10 18.6v2.4M12 18.6v3.4M14 18.6v2.4" />
+          <path d="M9.6 7.4Q7.8 12 9.6 16.6M14.4 7.4Q16.2 12 14.4 16.6" />
+          <path d="M10 18.6v2.4M12 18.6v3.4M14 18.6v2.4" />
+        </template>
+        <!-- 清明：纸鸢 -->
+        <template v-else-if="festival === 'qingming'">
+          <path d="M12 2.5l6.5 8-6.5 9-6.5-9z" />
+          <path d="M12 19.5q2.4 1 0 2.5" />
+        </template>
+        <!-- 端午：粽子 -->
+        <template v-else-if="festival === 'duanwu'">
+          <path d="M12 3.5l8 15.5H4z" />
+          <path d="M6.8 13.4h10.4" />
+        </template>
+        <!-- 七夕：流星 -->
+        <template v-else-if="festival === 'qixi'">
+          <path d="M4 5l9.5 9.5" />
+          <circle cx="17" cy="17" r="2.2" />
+          <path d="M17 12.4v1.6M17 20v1.6M12.4 17h1.6M20 17h1.6" />
+        </template>
+        <!-- 中秋：孔明灯 -->
+        <template v-else-if="festival === 'mid-autumn'">
+          <path d="M8 6.5h8l1.2 9.5H6.8z" />
+          <path d="M12 16v3.2M9.6 19.4h4.8M12 19.4v2.4" />
+        </template>
+        <!-- 重阳：菊花 -->
+        <template v-else>
+          <path
+            d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M5.6 18.4l3.5-3.5M14.9 9.1l3.5-3.5"
+          />
+          <circle cx="12" cy="12" r="2.4" />
         </template>
       </svg>
     </button>
