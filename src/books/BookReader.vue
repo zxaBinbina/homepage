@@ -1363,7 +1363,7 @@ onBeforeUnmount(() => {
             <SegmentedControl
               :model-value="settings.font"
               :options="[
-                { value: 'sans', label: '黑体' },
+                { value: 'sans', label: '文楷' },
                 { value: 'serif', label: '宋体' },
               ]"
               label="正文字体"

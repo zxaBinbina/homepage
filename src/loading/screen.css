@@ -120,13 +120,18 @@ body {
   overflow: auto;
   color: var(--text, var(--loading-text));
   background: var(--bg, var(--loading-bg));
-  font-family:
-    Inter,
-    'Noto Sans SC',
+  font-family: var(
+    --site-font-sans,
     -apple-system,
     BlinkMacSystemFont,
+    'PingFang SC',
+    'HarmonyOS Sans SC',
+    'Microsoft YaHei',
+    'Noto Sans SC',
     'Segoe UI',
-    sans-serif;
+    system-ui,
+    sans-serif
+  );
   line-height: 1.6;
   text-align: center;
   opacity: 0;

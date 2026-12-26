@@ -1,11 +1,17 @@
 :root {
-  /* UI-FIX P1-7 · 不请求外部字体，显式声明各平台中文黑体优先，避免未加载字体造成字重/字距漂移。 */
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei',
-    'Noto Sans SC', 'Segoe UI', system-ui, sans-serif;
+  /* 轻松的手写中文、圆润英文与清晰的代码字体，全部本地提供。 */
+  --site-font-sans:
+    'Nunito', 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --site-font-mono:
+    'Fira Code', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --font-sans: var(--site-font-sans);
+  --font-mono: var(--site-font-mono);
+  font-family: var(--site-font-sans);
   color: var(--text);
   background: var(--bg);
-  font-synthesis: none;
+  /* 文楷屏幕版只有常规字重，允许粗体强调，保持中文正体。 */
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -876,6 +882,12 @@ button {
 }
 svg {
   flex-shrink: 0;
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--site-font-mono);
 }
 img {
   display: block;
@@ -1860,7 +1872,7 @@ h1 > span {
 .about-aside > div > span {
   margin-left: auto;
   color: var(--muted);
-  font: 10px monospace;
+  font: 10px var(--site-font-mono);
 }
 .projects-section {
   padding: 74px 0 80px;
@@ -1936,7 +1948,7 @@ h1 > span {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
-  font: 10px monospace;
+  font: 10px var(--site-font-mono);
   color: var(--muted);
 }
 .project-top > span svg {
@@ -3746,7 +3758,7 @@ h1 > span {
   inset: -22px 0 auto;
   color: var(--warm);
   text-align: center;
-  font: 700 16px / 1 monospace;
+  font: 700 16px / 1 var(--site-font-mono);
   opacity: 0;
 }
 .error-art-note {
@@ -3761,7 +3773,7 @@ h1 > span {
 }
 .error-label {
   color: var(--blue);
-  font: 11px / 1.8 monospace;
+  font: 11px / 1.8 var(--site-font-mono);
   letter-spacing: 1.5px;
   overflow-wrap: anywhere;
 }
@@ -5471,8 +5483,8 @@ h1 > span {
   --inset: 12px;
   --hit: 44px;
   --shadow-card: 0 0 0 1px var(--border);
-  --font-sans: Inter, 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --font-sans: var(--site-font-sans);
+  --font-mono: var(--site-font-mono);
   --focus-ring: 0 0 0 2px var(--blue);
   --ease: var(--motion-ease);
   --dur: 240ms;

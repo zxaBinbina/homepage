@@ -6,6 +6,7 @@ import { toBlob, toJpeg, toSvg } from 'html-to-image'
 import ToolPage from '../freemium/components/ToolPage.vue'
 import CodePane from '../freemium/components/CodePane.vue'
 import { saveBlob } from './files'
+import localFontStyles from '../../fonts.css?raw'
 const sample =
   '// 在代码与方块之间\nfunction hello(name) {\n  return `你好，${name}！`;\n}\n\nconsole.log(hello("悠哉世界"));'
 const input = ref('')
@@ -88,9 +89,39 @@ async function download() {
   try {
     if (!valid.value || !input.value) throw new Error('请填写代码，并检查尺寸与字号范围。')
     await nextTick()
+    const textPoints = Array.from(frame.value.textContent || '', (char) => char.codePointAt(0))
+    const fonts = (localFontStyles.match(/@font-face\s*\{[^}]+\}/g) || []).filter((face) => {
+      if (/font-style:\s*italic/.test(face)) return false
+      const ranges = Array.from(face.matchAll(/U\+([\da-f]+)(?:-([\da-f]+))?/gi), (match) => [
+        parseInt(match[1], 16),
+        parseInt(match[2] || match[1], 16),
+      ])
+      return textPoints.some((point) =>
+        ranges.some(([start, end]) => point >= start && point <= end),
+      )
+    })
+    const fontEmbedCSS = (
+      await Promise.all(
+        fonts.map(async (face) => {
+          const url = face.match(/url\(['"]?([^'"\)]+)['"]?\)/)?.[1]
+          if (!url) return ''
+          const response = await fetch(url)
+          if (!response.ok) throw new Error('代码字体未能加载，请重试。')
+          const blob = await response.blob()
+          const data = await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result)
+            reader.onerror = () => reject(new Error('代码字体读取失败。'))
+            reader.readAsDataURL(blob)
+          })
+          return face.replace(url, data)
+        }),
+      )
+    ).join('\n')
+    if (id !== version) return
     const settings = {
       pixelRatio: 2,
-      skipFonts: true,
+      fontEmbedCSS,
       backgroundColor: format.value === 'jpeg' && transparent.value ? '#ffffff' : undefined,
     }
     let blob

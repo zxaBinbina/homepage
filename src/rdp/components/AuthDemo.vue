@@ -473,7 +473,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
   color: var(--blue);
   background: var(--bg);
-  font: 12px monospace;
+  font: 12px var(--site-font-mono);
   overflow-wrap: anywhere;
   max-width: 100%;
   margin-bottom: 0;
@@ -494,7 +494,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-xs);
   margin-top: var(--space-xs);
   color: var(--text);
-  font: 13px monospace;
+  font: 13px var(--site-font-mono);
 }
 .demo-temporary {
   display: grid;

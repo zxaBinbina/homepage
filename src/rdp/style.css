@@ -82,7 +82,7 @@
   gap: var(--space-xs);
 }
 .rdp-eyebrow {
-  font: 11px/1.7 monospace;
+  font: 11px/1.7 var(--site-font-mono);
   letter-spacing: 2px;
   color: var(--blue);
   margin-bottom: var(--space-xl);
@@ -172,7 +172,7 @@ html[lang='en'] .rdp-page h1 {
 }
 .rdp-card-icon {
   color: var(--blue);
-  font: 11px monospace;
+  font: 11px var(--site-font-mono);
   letter-spacing: 1px;
 }
 .rdp-card h3 {

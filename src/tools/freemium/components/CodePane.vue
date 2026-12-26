@@ -576,6 +576,8 @@ defineExpose({ focus: () => textarea.value?.focus(), openFile, openFind })
   background: transparent;
   color: var(--label);
   font-family: var(--font-mono);
+  /* 输入与查找高亮逐字符对齐；静态代码块仍使用 Fira Code 的连字。 */
+  font-variant-ligatures: none;
   font-size: 0.8125rem;
   line-height: 1.6;
   letter-spacing: 0;

@@ -93,7 +93,7 @@ async function run() {
         <label class="jay-field"
           >自定义选项（JSON，覆盖当前预设）<textarea
             v-model="custom"
-            class="field"
+            class="field t-mono"
             rows="5"
             spellcheck="false"
           />

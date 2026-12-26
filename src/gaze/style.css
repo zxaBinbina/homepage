@@ -84,7 +84,7 @@
   }
 }
 .gaze-eyebrow {
-  font: 11px/1.7 monospace;
+  font: 11px/1.7 var(--site-font-mono);
   letter-spacing: 2px;
   color: var(--blue);
   margin-bottom: var(--space-xl);
@@ -173,7 +173,7 @@
 }
 .gaze-card-icon {
   color: var(--blue);
-  font: 11px monospace;
+  font: 11px var(--site-font-mono);
   letter-spacing: 1px;
 }
 .gaze-card h3 {
@@ -279,7 +279,7 @@
   align-items: center;
   gap: var(--space-sm);
   color: var(--muted);
-  font: 11px monospace;
+  font: 11px var(--site-font-mono);
   letter-spacing: 1px;
   margin-bottom: var(--space-xl);
 }
@@ -463,7 +463,7 @@
   font-size: 0.86em;
 }
 .gaze-doc code {
-  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--site-font-mono);
 }
 .gaze-code {
   margin-block: var(--space-lg);

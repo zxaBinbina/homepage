@@ -6,7 +6,7 @@
   align-items: center;
   gap: var(--space-sm);
   color: var(--muted);
-  font: 11px monospace;
+  font: 11px var(--site-font-mono);
   letter-spacing: 1px;
   margin-bottom: var(--space-xl);
 }
@@ -168,7 +168,7 @@
   color: var(--blue);
 }
 .wiki-nav-number {
-  font: 10px monospace;
+  font: 10px var(--site-font-mono);
   display: grid;
   place-items: center;
   width: 19px;
@@ -292,7 +292,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--panel);
-  font: 17px monospace;
+  font: 17px var(--site-font-mono);
 }
 .wiki-prose p,
 .wiki-prose ul,
@@ -323,7 +323,7 @@
   font-size: 0.86em;
 }
 .rdp-doc code {
-  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--site-font-mono);
 }
 .wiki-code {
   margin-block: var(--space-lg);

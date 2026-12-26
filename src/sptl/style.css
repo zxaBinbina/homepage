@@ -14,7 +14,7 @@
 .sptl-eyebrow {
   margin-bottom: var(--space-md);
   color: var(--accent);
-  font: var(--text-xs)/1.7 monospace;
+  font: var(--text-xs)/1.7 var(--site-font-mono);
   letter-spacing: 1.5px;
 }
 .sptl-page h1 {
@@ -135,7 +135,7 @@
   color: var(--accent);
 }
 .sptl-feature-top span {
-  font: var(--text-xs)/1.7 monospace;
+  font: var(--text-xs)/1.7 var(--site-font-mono);
 }
 .sptl-feature h3 {
   margin-block: var(--space-xl) var(--space-sm);
@@ -255,7 +255,7 @@
   border: 1px solid var(--border);
   background: var(--panel);
   border-radius: var(--radius-sm);
-  font: var(--text-sm)/1 monospace;
+  font: var(--text-sm)/1 var(--site-font-mono);
 }
 .sptl-install-steps h3 {
   margin-bottom: var(--space-xs);
@@ -288,7 +288,7 @@
   padding: var(--space-2xs) var(--space-md);
   border-bottom: 1px solid var(--border);
   color: var(--muted);
-  font: var(--text-xs)/1.7 monospace;
+  font: var(--text-xs)/1.7 var(--site-font-mono);
 }
 .sptl-code-toolbar button {
   display: inline-flex;
@@ -307,7 +307,7 @@
   padding: var(--space-xl);
   margin: 0;
   overflow: auto;
-  font: var(--text-sm)/1.8 monospace;
+  font: var(--text-sm)/1.8 var(--site-font-mono);
 }
 .sptl-copy-status {
   min-height: 1.75em;
@@ -341,7 +341,7 @@
 }
 .sptl-setting-title > span {
   color: var(--accent);
-  font: var(--text-xs)/1.8 monospace;
+  font: var(--text-xs)/1.8 var(--site-font-mono);
 }
 .sptl-setting-groups h3 {
   font-size: var(--text-lg);

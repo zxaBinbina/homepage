@@ -76,7 +76,7 @@ const readingHtml = computed(() => {
       ></article>
       <label v-else class="jay-field"
         >Markdown 源码（最多 5 万字符，下载与复制包含完整内容）<textarea
-          class="field pdfconv-preview"
+          class="field pdfconv-preview t-mono"
           readonly
           :value="markdown"
           spellcheck="false"
