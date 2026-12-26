@@ -1168,10 +1168,6 @@ button:disabled {
     background-color 220ms var(--motion-ease),
     color 220ms var(--motion-ease);
 }
-.language-toggle.icon-button {
-  font-size: 13px;
-  font-weight: 600;
-}
 .language-picker {
   position: relative;
   display: grid;

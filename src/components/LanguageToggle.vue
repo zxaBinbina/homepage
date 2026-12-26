@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { Languages } from 'lucide-vue-next'
 import SegmentedControl from './SegmentedControl.vue'
 import { useLanguage, type Language } from '../composables/useLanguage'
 
@@ -103,13 +104,12 @@ onBeforeUnmount(() => {
       type="button"
       :aria-label="t('语言', 'Language')"
       :title="t('语言', 'Language')"
-      :lang="language === 'en' ? 'zh-CN' : 'en'"
       aria-haspopup="dialog"
       :aria-controls="open ? panelId : undefined"
       :aria-expanded="open"
       @click="open = !open"
     >
-      {{ language === 'en' ? '中文' : 'EN' }}
+      <Languages :size="17" aria-hidden="true" />
     </button>
     <Transition
       name="palette-popover"
