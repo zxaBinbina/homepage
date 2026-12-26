@@ -1376,7 +1376,8 @@ button:disabled {
   object-fit: contain;
   flex: none;
   user-select: none;
-  filter: drop-shadow(0 4px 6px var(--shadow));
+  /* Keep both filter endpoints in sRGB; mixed color formats can flash red during interpolation. */
+  filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--shadow) 100%, transparent));
   transform: rotate(var(--sticker-tilt, 0deg));
   transition:
     translate 320ms var(--motion-ease),
