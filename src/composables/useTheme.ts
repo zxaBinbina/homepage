@@ -26,7 +26,7 @@ let subscribers = 0
 
 function themeColor() {
   if (palette.value === 'hutao-red') return light.value ? '#fcf0e1' : '#3a1b19'
-  if (palette.value === 'nahida-green') return light.value ? '#e7e3e4' : '#2e2f23'
+  if (palette.value === 'nahida-green') return light.value ? '#f1f3e8' : '#2e2f23'
   return light.value ? '#f4f6fa' : '#141521'
 }
 

@@ -124,7 +124,7 @@ async def main():
                     ('hutao-red', 'dark'): 'rgb(58, 27, 25)',
                     ('hutao-red', 'light'): 'rgb(252, 240, 225)',
                     ('nahida-green', 'dark'): 'rgb(46, 47, 35)',
-                    ('nahida-green', 'light'): 'rgb(231, 227, 228)',
+                    ('nahida-green', 'light'): 'rgb(241, 243, 232)',
                 }[palette, theme]
                 assert await page.locator('#site-loading').evaluate(
                     'el => getComputedStyle(el).backgroundColor') == expected

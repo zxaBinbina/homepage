@@ -29,5 +29,9 @@
 | `nahida-curious.webp`   | `好奇-289.png`         |
 | `nahida-break.webp`     | `午休时间-294.png`     |
 | `nahida-sick.webp`      | `生病-811.png`         |
+| `nahida-point.webp`     | `指指点点-362.png`     |
+| `nahida-bliss.webp`     | `幸福-575.png`         |
 
-草神绿按场景映射：问候 `nahida-happy`、创作 `nahida-thumb`、玩耍 `nahida-excited`、阅读 `nahida-thinking`、喜爱 `nahida-wink`、惊讶 `nahida-curious`、等待 `nahida-break`、遇到麻烦 `nahida-sick`。原始素材中的 `幸福-575.png` 与 `指指点点-362.png` 暂未使用。
+草神绿默认按场景映射：问候 `nahida-happy`、创作 `nahida-thumb`、玩耍 `nahida-excited`、阅读 `nahida-thinking`、喜爱 `nahida-wink`、惊讶 `nahida-curious`、等待 `nahida-break`、遇到麻烦 `nahida-sick`。
+
+主页使用 `SiteSticker` 的 `variant="home"`：首屏以 `nahida-wink` 眨眼问候，精选项目以 `nahida-point` 指向作品，联系区以 `nahida-bliss` 花冠笑脸回应邀请。仅草神绿采用这组替换；目录、错误页和另外两套配色继续使用默认映射。

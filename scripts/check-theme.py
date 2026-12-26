@@ -12,7 +12,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 COLORS = {
     ('fufu-blue', 'dark'): '#141521', ('fufu-blue', 'light'): '#f4f6fa',
     ('hutao-red', 'dark'): '#3a1b19', ('hutao-red', 'light'): '#fcf0e1',
-    ('nahida-green', 'dark'): '#2e2f23', ('nahida-green', 'light'): '#e7e3e4',
+    ('nahida-green', 'dark'): '#2e2f23', ('nahida-green', 'light'): '#f1f3e8',
 }
 PALETTES = [('fufu-blue', '芙芙蓝'), ('hutao-red', '胡桃红'), ('nahida-green', '草神绿')]
 errors = []
@@ -29,6 +29,33 @@ def assert_theme(page, mode, effective, palette='fufu-blue'):
     expect(button).to_have_attribute('aria-label', '主题设置')
     expect(button.locator('.lucide-palette-icon')).to_have_count(1)
     expect(page.locator('meta[name="theme-color"]')).to_have_attribute('content', COLORS[(palette, effective)])
+
+
+def assert_nahida_title_contrast(page):
+    # Include the brightest/darkest possible hero glow, rather than checking the bare canvas.
+    ratios = page.evaluate('''() => {
+        const style = getComputedStyle(document.documentElement);
+        const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        const rgba = name => {
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = style.getPropertyValue(name).trim();
+            ctx.fillRect(0, 0, 1, 1);
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+        };
+        const luminance = rgb => rgb.slice(0, 3).map(value => {
+            const v = value / 255;
+            return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const bg = rgba('--bg'), glow = rgba('--ambient-glow'), alpha = glow[3] / 255;
+        const backdrop = bg.slice(0, 3).map((v, i) => v * (1 - alpha) + glow[i] * alpha);
+        const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return ['start', 'mid', 'end'].map(stop => {
+            const text = luminance(rgba('--title-gradient-' + stop));
+            return Math.min(contrast(text, luminance(bg)), contrast(text, luminance(backdrop)));
+        });
+    }''')
+    assert all(ratio >= 3 for ratio in ratios), ('Nahida hero title below large-text AA', ratios)
 
 
 def settled_popup(page):
@@ -154,6 +181,8 @@ with sync_playwright() as p:
                 if width in [320, 1440]:
                     page.screenshot(path=str(OUT / f'{palette}-{mode}-{width}.png'))
             assert_theme(page, mode, mode, palette)
+            if palette == 'nahida-green':
+                assert_nahida_title_contrast(page)
         page.keyboard.press('Escape')
     page.emulate_media(reduced_motion='reduce')
     trigger.click()
@@ -189,7 +218,8 @@ with sync_playwright() as p:
         ('dark', 'light', 'hutao-red'), ('light', 'dark', 'fufu-blue'),
         ('auto', 'light', 'hutao-red'), ('auto', 'dark', 'hutao-red'),
         ('invalid', 'light', 'fufu-blue'), ('blocked', 'light', 'fufu-blue'),
-        ('dark', 'light', 'nahida-green'), ('auto', 'dark', 'nahida-green'),
+        ('dark', 'light', 'nahida-green'), ('light', 'dark', 'nahida-green'),
+        ('auto', 'dark', 'nahida-green'),
     ]:
         context = browser.new_context(color_scheme=system)
         if saved == 'blocked':

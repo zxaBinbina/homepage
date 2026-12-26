@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
               t('创造一点不一样。', 'create something different.')
             }}</span>
           </h1>
-          <SiteSticker mood="welcome" class="hero-sticker" loading="eager" />
+          <SiteSticker mood="welcome" variant="home" class="hero-sticker" loading="eager" />
         </div>
         <p class="hero-description">
           {{ t('你好，我是', "Hi, I'm") }} <strong>{{ t('a彬彬a', 'zxabinbina') }}</strong
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
                 }}
               </p>
             </div>
-            <SiteSticker mood="create" />
+            <SiteSticker mood="create" variant="home" />
           </div>
           <a class="text-link" href="/project"
             >{{ t('查看全部项目', 'View all projects') }} <ArrowUpRight :size="16"
@@ -497,7 +497,7 @@ onBeforeUnmount(() => {
 
     <section id="contact" class="contact-section">
       <div class="shell reveal">
-        <SiteSticker mood="love" class="contact-sticker" />
+        <SiteSticker mood="love" variant="home" class="contact-sticker" />
         <span class="overline">LET'S MAKE SOMETHING GOOD.</span>
         <h2>
           {{ t('有趣的想法，', 'Something good starts') }}<br />{{

@@ -34,6 +34,8 @@
 
 主站使用用户提供的透明底角色贴纸点缀首屏问候、精选项目标题与联系区；项目、工具、游戏和书架目录各在标题旁放一张。芙芙蓝显示芙宁娜，胡桃红显示胡桃，草神绿显示纳西妲，深浅模式保留素材原色。桌面首屏与联系区的贴纸放在标题外侧，窄屏移到标题上方；目录贴纸缩至 `56–64px`，不遮挡文字或操作。鼠标悬停时贴纸用 `320ms` 轻轻上浮 `6px`、放大至 `1.03` 倍，并沿透明轮廓显示主题强调色描边（`24%` 透明混合）与光晕（`16%` 透明混合）；左右摆动 `2px`、轻转 `±2deg`，在 `2.4s` 内播放一次后静止，保留各位置原有的倾斜。移开后柔和复位，再次悬停可重播。触屏不触发悬停，减少动态效果时只显示静态描边。贴纸使用空替代文字并对辅助技术隐藏，不作为按钮或键盘焦点。项目子站、工具操作区、游戏棋盘和小说正文不放贴纸，共享导航与页脚保持原样。
 
+主页草神绿使用独立的 `variant="home"` 映射：首屏眨眼、精选项目指指点点、联系区花冠笑脸。桌面首屏与联系贴纸均为 `104px`，倾斜分别为 `−4deg` 与 `4deg`；首屏距标题右侧 `16px`，与第一行标题对齐，精选项目贴纸为 `72px`、倾斜 `−3deg`。`≤ 760px` 的首屏贴纸沿用 `56px` 与上下排布，联系贴纸在 `≤ 900px` 时改为 `80px` 并放到标题上方。其它配色保留角色与表情，目录和错误页保留默认映射。
+
 共享页脚的访客信息位于版权声明左侧，与版权、备案共用横排区域，不单独预留一行；使用 `12px` 辅助文字与 `--muted`，按「IP · 来自 国家 省份 城市」展示，中点前后各保留一个空格。访客信息与版权声明之间、版权声明与备案之间均使用 `1px` 的 `--border` 细竖线；萌备案链接使用 `https://icp.gov.moe/20264016.html`。窄屏、长 IPv6 地址和地区名称可自然换行，保持 `320px` 下无横向溢出。加载与归属地未知时使用同一文字区域，失败时提供强调色「重试」按钮，触摸区域至少 `44 × 44px`。
 
 伙伴栏目沿用 `35px` 区块标题、`20px` 卡片圆角与细边框，上下留白 `80px`。桌面伙伴与 AI 分组按 `1:2` 排列，组距 `32px`；AI 卡片为两列，间距 `16px`。`≤ 1050px` 分组比例变为 `1:1.5`，AI 改为单列；`≤ 760px` 分组上下排列，AI 恢复两列，栏目上下留白 `64px`；`≤ 480px` AI 改为单列。伙伴头像为 `64px`，AI 图标使用 `48px` 白色底板与 `32px` 品牌图标，保留品牌原色并适配六套主题。整张卡片为外链，支持键盘焦点与轻微悬停上移，复用滚动显现及减少动态效果设置。
@@ -44,14 +46,14 @@
 
 ### 变量块与级联顺序
 
-| 顺序 | 选择器                                                    | 变量数 | 作用               |
-| ---- | --------------------------------------------------------- | ------ | ------------------ |
-| 1    | `:root`                                                   | 106    | 基线，即芙芙蓝深色 |
-| 2    | `:root[data-theme='light']`                               | 72     | 芙芙蓝浅色覆盖     |
-| 3    | `:root[data-palette='hutao-red']`                         | 103    | 胡桃红深色覆盖     |
-| 4    | `:root[data-theme='light'][data-palette='hutao-red']`     | 96     | 胡桃红浅色覆盖     |
-| 5    | `:root[data-palette='nahida-green']`                      | 104    | 草神绿深色覆盖     |
-| 6    | `:root[data-theme='light'][data-palette='nahida-green']`  | 97     | 草神绿浅色覆盖     |
+| 顺序 | 选择器                                                   | 变量数 | 作用               |
+| ---- | -------------------------------------------------------- | ------ | ------------------ |
+| 1    | `:root`                                                  | 106    | 基线，即芙芙蓝深色 |
+| 2    | `:root[data-theme='light']`                              | 72     | 芙芙蓝浅色覆盖     |
+| 3    | `:root[data-palette='hutao-red']`                        | 103    | 胡桃红深色覆盖     |
+| 4    | `:root[data-theme='light'][data-palette='hutao-red']`    | 96     | 胡桃红浅色覆盖     |
+| 5    | `:root[data-palette='nahida-green']`                     | 104    | 草神绿深色覆盖     |
+| 6    | `:root[data-theme='light'][data-palette='nahida-green']` | 97     | 草神绿浅色覆盖     |
 
 后声明的块优先级更高。`--motion-ease` 只在基线定义，六组共用。胡桃红与草神绿深色各自覆盖了基线除 `--motion-ease` 与 `--seg-selected-*` 外的全部变量（草神绿额外覆盖 `--status-warning`）；分段选中块使用当前配色的语义变量计算，深浅模式各自共用。RDP 演示桌面使用 `--rdp-demo-*` 定义六套壁纸、通知与任务栏颜色：芙芙蓝为蓝色山景，胡桃红为酒红 / 暖棕山景，草神绿为橄榄 / 沙色山景；三套浅色模式各自采用淡蓝 / 奶油暖色 / 灰绿暖色，统一接入全局颜色过渡。胡桃红与草神绿的浅色块都保留各自深色块的指针与 `--indigo`、`--warm`，其余自行定义。因此切换明暗只翻转画布，切换配色则整体换血。
 
@@ -136,17 +138,17 @@
 
 | 角色       | CSS 变量                 | 深色                                                   | 浅色                        |
 | ---------- | ------------------------ | ------------------------------------------------------ | --------------------------- |
-| 页面底色   | `--bg`                   | `#2e2f23`                                              | `#e7e3e4`                   |
-| 区块底色   | `--section`              | `color-mix(in srgb, #2e2f23 84%, #658873)` ≈ `#373d30` | `#dcd8d9`                   |
-| 面板       | `--panel`                | `color-mix(in srgb, #2e2f23 72%, #658873)` ≈ `#3d4839` | `#f6f4f5`                   |
-| 面板悬停   | `--panel-hover`          | `color-mix(in srgb, #2e2f23 56%, #658873)` ≈ `#465646` | `#e3dfe0`                   |
+| 页面底色   | `--bg`                   | `#2e2f23`                                              | `#f1f3e8`                   |
+| 区块底色   | `--section`              | `color-mix(in srgb, #2e2f23 84%, #658873)` ≈ `#373d30` | `#e4e9d9`                   |
+| 面板       | `--panel`                | `color-mix(in srgb, #2e2f23 72%, #658873)` ≈ `#3d4839` | `#fafbf5`                   |
+| 面板悬停   | `--panel-hover`          | `color-mix(in srgb, #2e2f23 56%, #658873)` ≈ `#465646` | `#e8eedd`                   |
 | 正文       | `--text`                 | `#e7e3e4`                                              | `#2e2f23`                   |
 | 辅助文字   | `--muted`                | `#bccbb7`                                              | `#3f5a4c`                   |
 | 强调色     | `--blue`                 | `#b9c78d`                                              | `#2f5a45`                   |
 | 靛蓝       | `--indigo`               | `#658873`                                              | 同深色                      |
 | 暖色基准   | `--warm`                 | `#d2bfa5`                                              | 同深色                      |
 | 边框       | `--border`               | `rgba(231, 227, 228, 0.14)`                            | `rgba(46, 47, 35, 0.16)`    |
-| 毛玻璃     | `--glass`                | `rgba(46, 47, 35, 0.84)`                               | `rgba(231, 227, 228, 0.88)` |
+| 毛玻璃     | `--glass`                | `rgba(46, 47, 35, 0.84)`                               | `rgba(241, 243, 232, 0.88)` |
 | 阴影       | `--shadow`               | `rgba(14, 15, 9, 0.3)`                                 | `rgba(46, 47, 35, 0.1)`     |
 | 选区底色   | `--selection-bg`         | `#4a6b58`                                              | 同深色                      |
 | 成功       | `--status-success`       | `#9ed3ae`                                              | `#2a6247`                   |
@@ -155,14 +157,17 @@
 | Gaze 强调  | `--gaze-accent`          | `#cfdcab`                                              | `#3a6650`                   |
 | 强调辉光   | `--accent-glow`          | `rgba(185, 199, 141, 0.42)`                            | `rgba(47, 90, 69, 0.32)`    |
 | 主按钮底   | `--primary-action`       | `#b9c78d`                                              | `#2f5a45`                   |
-| 主按钮文字 | `--primary-action-text`  | `#1f2117`                                              | `#f4f2f3`                   |
+| 主按钮文字 | `--primary-action-text`  | `#1f2117`                                              | `#f7f9ef`                   |
 | 主按钮悬停 | `--primary-action-hover` | `#cbd9a6`                                              | `#3a6650`                   |
 | 标题渐变起 | `--title-gradient-start` | `#e7e3e4`                                              | `#557463`                   |
 | 标题渐变中 | `--title-gradient-mid`   | `#b9c78d`                                              | `#3f6b55`                   |
-| 标题渐变止 | `--title-gradient-end`   | `#658873`                                              | `#2f5a45`                   |
+| 标题渐变止 | `--title-gradient-end`   | `#91ad7b`                                              | `#2f5a45`                   |
+| 环境辉光   | `--ambient-glow`         | `rgba(185, 199, 141, 0.1)`                             | `rgba(47, 90, 69, 0.06)`    |
 | 滚动条滑块 | `--scrollbar-thumb`      | `#658873`                                              | `#7a9082`                   |
 
-深色是近黑橄榄底配暖灰白字与浅黄绿强调；浅色把暖灰白提到背景位、把橄榄收进正文，强调色收深为墨绿 `#2f5a45`，背景与深色模式的文字色互换。深色模式的面板、区块与悬停面同样用 `color-mix()` 与基色 `#658873` 混合。该配色额外覆盖了 `--status-warning`，避免沿用基线的冷暖黄在绿色画布上显得突兀。
+深色是近黑橄榄底配暖灰白字与浅黄绿强调；浅色使用淡米绿画布、近白面板与更深一层的灰绿区块，把橄榄收进正文，强调色收深为墨绿 `#2f5a45`。原来的浅色背景 `#e7e3e4`、区块 `#dcd8d9` 偏粉灰，与绿色强调和角色贴纸不够协调，现由同族的浅色表面建立层次；首帧回退、加载画布、浏览器主题色与运行时同步更新。深色模式的面板、区块与悬停面仍用 `color-mix()` 与基色 `#658873` 混合。该配色额外覆盖了 `--status-warning`，避免沿用基线的冷暖黄在绿色画布上显得突兀。
+
+深色标题原来的渐变末端 `#658873` 对纯页面底色约为 `3.44:1`，叠加首屏环境辉光后，右侧实际背景上的对比度约为 `2.9:1`。末端提亮为 `#91ad7b`，并减弱深浅两种首屏环境辉光，避免标题末尾显暗和留白发灰。按钮外缘的彩虹光晕是独立的装饰效果，三套配色均保留。
 
 ### 跨配色不变量
 
@@ -170,7 +175,7 @@
 
 2026-11-19 起新增别名 `--accent: var(--blue)`（见 `src/style.css` 的 `:root`，标记 `UI-FIX P3-5`）。新组件优先引用 `--accent`，存量 `--blue` 逐步迁移；两者始终指向同一颜色，迁移期间可安全混用。
 
-标题渐变通过 `--title-gradient-start` / `mid` / `end` 三段变量实现，固定为 `110deg`，中段占 `58%`。芙蓉蓝深色为 `#8bc8fa → #4ea4ef（58%）→ #7686d5`；浅色改用更深的同族蓝 `#2468b1 → #3184d2（58%）→ #6a78cf`，并同步把首屏环境辉光透明度减半，保证各色段在浅色画布（含辉光混合背景）上达到大字 AA。胡桃红与草神绿则各自定义——胡桃红深色为奶油 `#fcf0e1` → 暖棕 `#c7a085` → 正红 `#c94737`，浅色为暖棕 `#7b595e` → 正红 `#c94737` → 深红 `#a83d33`；草神绿深色为暖灰白 `#e7e3e4` → 浅黄绿 `#b9c78d` → 苔绿 `#658873`，浅色为 `#557463` → `#3f6b55` → `#2f5a45`，与所在画面的明度方向一致。
+标题渐变通过 `--title-gradient-start` / `mid` / `end` 三段变量实现，固定为 `110deg`，中段占 `58%`。芙蓉蓝深色为 `#8bc8fa → #4ea4ef（58%）→ #7686d5`；浅色改用更深的同族蓝 `#2468b1 → #3184d2（58%）→ #6a78cf`，并同步把首屏环境辉光透明度减半，保证各色段在浅色画布（含辉光混合背景）上达到大字 AA。胡桃红与草神绿则各自定义——胡桃红深色为奶油 `#fcf0e1` → 暖棕 `#c7a085` → 正红 `#c94737`，浅色为暖棕 `#7b595e` → 正红 `#c94737` → 深红 `#a83d33`；草神绿深色为暖灰白 `#e7e3e4` → 浅黄绿 `#b9c78d` → 嫩苔绿 `#91ad7b`，浅色为 `#557463` → `#3f6b55` → `#2f5a45`，与所在画面的明度方向一致。
 
 主按钮统一使用 `--primary-action` 与 `--primary-action-text`，芙芙蓝为蓝底深蓝字，胡桃红深色为正红底白字、浅色为深红底奶油字，草神绿深色为浅黄绿底近黑字、浅色为墨绿底暖灰白字。
 
@@ -187,9 +192,9 @@
 | 胡桃红 · 深色 | 13.84     | 6.51      | 6.19      | 10.97       | 4.73            |
 | 胡桃红 · 浅色 | 13.84     | 5.44      | 5.53      | 14.97       | 5.53            |
 | 草神绿 · 深色 | 10.67     | 7.99      | 7.51      | 7.56        | 9.02            |
-| 草神绿 · 浅色 | 10.67     | 5.94      | 6.18      | 12.40       | 7.06            |
+| 草神绿 · 浅色 | 12.10     | 6.74      | 7.02      | 13.05       | 7.40            |
 
-六组正文全部达到 AAA（≥ 7:1），辅助文字、强调色与按钮文字均达到 AA（≥ 4.5:1）。辅助文字余量最薄的是芙芙蓝浅色（对区块底色 `--section` 约 4.85、对页面底 5.23），后续若要继续调浅该模式背景或 `--muted`，需连带复核。标题渐变各色段另按大字 AA（≥ 3:1）校验：芙蓉蓝深色不低于 5.30；芙蓉蓝浅色（浅色专用渐变，叠加首屏辉光后的混合背景）约 3.3–5.26；胡桃红深色不低于 6.51，浅色 4.21–5.53；草神绿深色 3.44–10.67，浅色 4.06–6.18。
+六组正文全部达到 AAA（≥ 7:1），辅助文字、强调色与按钮文字均达到 AA（≥ 4.5:1）。辅助文字余量最薄的是芙芙蓝浅色（对区块底色 `--section` 约 4.85、对页面底 5.23），后续若要继续调浅该模式背景或 `--muted`，需连带复核。标题渐变各色段另按大字 AA（≥ 3:1）校验：芙蓉蓝深色不低于 5.30；芙蓉蓝浅色（浅色专用渐变，叠加首屏辉光后的混合背景）约 3.3–5.26；胡桃红深色不低于 6.51，浅色 4.21–5.53；草神绿深色对页面底色为 5.47–10.67，浅色为 4.61–7.02。草神绿还额外校验叠加首屏环境辉光后的标题对比度，所有色段仍需达到大字 AA。
 
 ### 局部色彩约定
 
@@ -455,22 +460,22 @@
 
 ## 10. 素材
 
-| 资源                                                                                                             | 用途                                          |
-| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| [public/images/avatar.png](public/images/avatar.png)                                                             | 导航与个人介绍头像                            |
-| [public/images/world.webp](public/images/world.webp)、[world-small.webp](public/images/world-small.webp)         | 首屏主图及响应式小图                          |
-| [public/images/show_1.webp](public/images/show_1.webp)                                                           | 悠哉世界服务器景观                            |
-| [public/images/logocircle.webp](public/images/logocircle.webp)                                                   | 悠哉世界标志                                  |
-| [public/images/youzaiworld-core.png](public/images/youzaiworld-core.png)                                         | 核心模组项目图标，保留像素边缘                |
-| [public/images/youzaiworld-web.webp](public/images/youzaiworld-web.webp)                                         | 官网项目预览                                  |
-| [public/images/music-cover.webp](public/images/music-cover.webp)                                                 | 默认音乐封面                                  |
-| [public/images/share-cover.jpg](public/images/share-cover.jpg)                                                   | `1200 × 630` Minecraft 图片，用于 README 展示 |
-| [public/images/share-avatar.jpg](public/images/share-avatar.jpg)                                                 | `256 × 256` 个人头像，用于 OG 分享图片        |
-| [public/images/rdp-access-auth.png](public/images/rdp-access-auth.png)                                           | `512 × 394` RDP 软件 Logo，用于子站与分享     |
-| [public/images/gaze.svg](public/images/gaze.svg)                                                                 | Gaze 官方图标                                 |
-| [public/favicon.svg](public/favicon.svg)                                                                         | 浏览器站点图标                                |
-| [public/cursors/fufu-blue/](public/cursors/fufu-blue/)、[public/cursors/hutao-red/](public/cursors/hutao-red/) 与 [public/cursors/nahida-green/](public/cursors/nahida-green/) | 芙芙蓝、胡桃红与草神绿配色的鼠标指针及忙碌动画 |
-| [public/images/stickers/](public/images/stickers/)                                                               | 用户提供的芙宁娜、胡桃与纳西妲贴纸，点缀主站与错误页 |
+| 资源                                                                                                                                                                           | 用途                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| [public/images/avatar.png](public/images/avatar.png)                                                                                                                           | 导航与个人介绍头像                                   |
+| [public/images/world.webp](public/images/world.webp)、[world-small.webp](public/images/world-small.webp)                                                                       | 首屏主图及响应式小图                                 |
+| [public/images/show_1.webp](public/images/show_1.webp)                                                                                                                         | 悠哉世界服务器景观                                   |
+| [public/images/logocircle.webp](public/images/logocircle.webp)                                                                                                                 | 悠哉世界标志                                         |
+| [public/images/youzaiworld-core.png](public/images/youzaiworld-core.png)                                                                                                       | 核心模组项目图标，保留像素边缘                       |
+| [public/images/youzaiworld-web.webp](public/images/youzaiworld-web.webp)                                                                                                       | 官网项目预览                                         |
+| [public/images/music-cover.webp](public/images/music-cover.webp)                                                                                                               | 默认音乐封面                                         |
+| [public/images/share-cover.jpg](public/images/share-cover.jpg)                                                                                                                 | `1200 × 630` Minecraft 图片，用于 README 展示        |
+| [public/images/share-avatar.jpg](public/images/share-avatar.jpg)                                                                                                               | `256 × 256` 个人头像，用于 OG 分享图片               |
+| [public/images/rdp-access-auth.png](public/images/rdp-access-auth.png)                                                                                                         | `512 × 394` RDP 软件 Logo，用于子站与分享            |
+| [public/images/gaze.svg](public/images/gaze.svg)                                                                                                                               | Gaze 官方图标                                        |
+| [public/favicon.svg](public/favicon.svg)                                                                                                                                       | 浏览器站点图标                                       |
+| [public/cursors/fufu-blue/](public/cursors/fufu-blue/)、[public/cursors/hutao-red/](public/cursors/hutao-red/) 与 [public/cursors/nahida-green/](public/cursors/nahida-green/) | 芙芙蓝、胡桃红与草神绿配色的鼠标指针及忙碌动画       |
+| [public/images/stickers/](public/images/stickers/)                                                                                                                             | 用户提供的芙宁娜、胡桃与纳西妲贴纸，点缀主站与错误页 |
 
 首屏主图通过 `srcset` 选择分辨率并优先加载；下方主要图片延迟加载。更换素材时保留尺寸信息与合适的裁切方式，避免加载后改变布局。像素化渲染仅用于核心模组图标，景观与网页预览保持常规图像渲染。
 

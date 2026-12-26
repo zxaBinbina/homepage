@@ -354,7 +354,7 @@
   --rdp-demo-taskbar-muted: rgba(252, 240, 225, 0.62);
 }
 /* 草神绿：以用户提供的 #2e2f23、#658873、#b9c78d、#e7e3e4、#d2bfa5 五个色为基础。
-   深色用近黑的橄榄底配浅黄绿强调，浅色把画布翻成暖灰白、强调色收深为墨绿。 */
+   深色用近黑的橄榄底配浅黄绿强调，浅色用淡米绿画布、墨绿强调。 */
 :root[data-palette='nahida-green'] {
   --cursor-normal: url('/cursors/nahida-green/normal.png') 3 4, auto;
   --cursor-link: url('/cursors/nahida-green/link.png') 12 2, pointer;
@@ -386,7 +386,7 @@
   --selection-bg: #4a6b58;
   --title-gradient-start: #e7e3e4;
   --title-gradient-mid: #b9c78d;
-  --title-gradient-end: #658873;
+  --title-gradient-end: #91ad7b;
   --primary-action: #b9c78d;
   --primary-action-text: #1f2117;
   --primary-action-hover: #cbd9a6;
@@ -396,7 +396,7 @@
   --interactive-hover: rgba(101, 136, 115, 0.18);
   --secondary-surface: rgba(101, 136, 115, 0.12);
   --tag-surface: rgba(101, 136, 115, 0.16);
-  --ambient-glow: rgba(185, 199, 141, 0.18);
+  --ambient-glow: rgba(185, 199, 141, 0.1);
   --about-glow: rgba(101, 136, 115, 0.16);
   --project-hover-border: rgba(185, 199, 141, 0.58);
   --project-icon-border: rgba(185, 199, 141, 0.3);
@@ -565,10 +565,10 @@
 :root[data-theme='light'][data-palette='nahida-green'] {
   --scrollbar-thumb: #7a9082;
   --scrollbar-thumb-hover: #658873;
-  --scrollbar-track: #dcd8d9;
-  --bg: #e7e3e4;
-  --panel: #f6f4f5;
-  --panel-hover: #e3dfe0;
+  --scrollbar-track: #e4e9d9;
+  --bg: #f1f3e8;
+  --panel: #fafbf5;
+  --panel-hover: #e8eedd;
   --text: #2e2f23;
   --muted: #3f5a4c;
   --blue: #2f5a45;
@@ -577,8 +577,8 @@
   --status-danger: #8f352c;
   --status-warning: #7a5a00;
   --border: rgba(46, 47, 35, 0.16);
-  --glass: rgba(231, 227, 228, 0.88);
-  --section: #dcd8d9;
+  --glass: rgba(241, 243, 232, 0.88);
+  --section: #e4e9d9;
   --shadow: rgba(46, 47, 35, 0.1);
   --accent-glow: rgba(47, 90, 69, 0.32);
   --selection-bg: #4a6b58;
@@ -586,7 +586,7 @@
   --title-gradient-mid: #3f6b55;
   --title-gradient-end: #2f5a45;
   --primary-action: #2f5a45;
-  --primary-action-text: #f4f2f3;
+  --primary-action-text: #f7f9ef;
   --primary-action-hover: #3a6650;
   --primary-action-shadow: rgba(47, 90, 69, 0.16);
   --primary-action-hover-shadow: rgba(47, 90, 69, 0.25);
@@ -594,7 +594,7 @@
   --interactive-hover: rgba(101, 136, 115, 0.11);
   --secondary-surface: rgba(101, 136, 115, 0.05);
   --tag-surface: rgba(101, 136, 115, 0.08);
-  --ambient-glow: rgba(47, 90, 69, 0.11);
+  --ambient-glow: rgba(47, 90, 69, 0.06);
   --about-glow: rgba(47, 90, 69, 0.06);
   --project-hover-border: rgba(47, 90, 69, 0.48);
   --project-icon-border: rgba(47, 90, 69, 0.22);
@@ -609,15 +609,15 @@
   --music-hover-tint: rgba(47, 90, 69, 0.04);
   --music-selected-tint: rgba(47, 90, 69, 0.1);
   --game-preview-strong: #2f5a45;
-  --game-card-paper: #f6f4f5;
+  --game-card-paper: #fafbf5;
   --game-card-ink: #2e2f23;
   --game-card-red: #8f352c;
   --game-card-back: #dfe4d6;
   --game-card-back-border: #a3b5a5;
   --game-card-back-mark: #3f5a4c;
-  --block-paper: #f6f4f5;
+  --block-paper: #fafbf5;
   --block-ink: #2e2f23;
-  --block-grid: #d5d2d3;
+  --block-grid: #d4ddc9;
   --strategy-paper: #e2e4da;
   --strategy-line: #869c8e;
   --chess-light: #ece9e6;
@@ -634,16 +634,16 @@
   --browser-art-border: rgba(101, 136, 115, 0.34);
   --browser-art-dot: #2f5a45;
   --browser-art-title: #3f5a4c;
-  --rdp-demo-orb-one: rgba(246, 244, 245, 0.9);
-  --rdp-demo-orb-two: rgba(246, 244, 245, 0.72);
+  --rdp-demo-orb-one: rgba(250, 251, 245, 0.9);
+  --rdp-demo-orb-two: rgba(250, 251, 245, 0.72);
   --rdp-demo-sky-start: #8fae9c;
   --rdp-demo-sky-mid: #c2d3c4;
-  --rdp-demo-sky-end: #e7e3e4;
+  --rdp-demo-sky-end: #f1f3e8;
   --rdp-demo-mountain-back-start: rgba(74, 110, 92, 0.42);
   --rdp-demo-mountain-back-end: rgba(163, 181, 165, 0.18);
   --rdp-demo-mountain-front-start: rgba(53, 90, 70, 0.48);
   --rdp-demo-mountain-front-end: rgba(140, 170, 150, 0.16);
-  --rdp-demo-notice-bg: rgba(246, 244, 245, 0.96);
+  --rdp-demo-notice-bg: rgba(250, 251, 245, 0.96);
   --rdp-demo-notice-text: #2e2f23;
   --rdp-demo-notice-border: rgba(101, 136, 115, 0.2);
   --rdp-demo-notice-shadow: rgba(46, 47, 35, 0.22);
@@ -1411,11 +1411,11 @@ button:disabled {
   margin-inline: auto;
 }
 .hero-sticker {
-  --sticker-tilt: 8deg;
+  --sticker-tilt: -4deg;
   position: absolute;
-  width: 120px;
-  top: 0;
-  right: -136px;
+  width: 104px;
+  top: var(--space-xl);
+  right: -120px;
 }
 .home-main[lang='en'] .hero-title {
   width: min(100%, 1000px);
@@ -1437,8 +1437,8 @@ button:disabled {
   min-width: 0;
 }
 .sticker-heading .site-sticker {
-  --sticker-tilt: -6deg;
-  width: 88px;
+  --sticker-tilt: -3deg;
+  width: 72px;
 }
 .directory-heading {
   justify-content: space-between;
@@ -2398,11 +2398,11 @@ h1 > span {
   z-index: 1;
 }
 .contact-sticker {
-  --sticker-tilt: 7deg;
+  --sticker-tilt: 4deg;
   position: absolute;
-  width: 124px;
+  width: 104px;
   top: 40px;
-  right: calc(50% - 410px);
+  right: calc(50% - 380px);
 }
 @media (max-width: 900px) {
   .contact-sticker {
