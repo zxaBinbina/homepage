@@ -1204,7 +1204,7 @@ button:disabled {
 .palette-popover {
   position: absolute;
   z-index: 120;
-  top: calc(100% + 12px);
+  top: calc(100% + var(--header-bottom-gap, 0px) + var(--space-sm));
   right: -4px;
   /* 三套配色各占一格：色板 + 三字标签需要比两套时更宽的浮层，窄屏回退到视口宽度。 */
   width: min(320px, calc(100vw - 32px));
@@ -1219,7 +1219,7 @@ button:disabled {
 .language-popover {
   position: absolute;
   z-index: 120;
-  top: calc(100% + 12px);
+  top: calc(100% + var(--header-bottom-gap, 0px) + var(--space-sm));
   right: -4px;
   width: min(200px, calc(100vw - 32px));
   padding: var(--space-xs);
@@ -1310,7 +1310,7 @@ button:disabled {
 .palette-popover-enter-from,
 .palette-popover-leave-to {
   opacity: 0;
-  transform: translateY(-5px) scale(0.98);
+  transform: translateY(calc(-1 * var(--space-2xs))) scale(0.98);
 }
 @media (prefers-reduced-motion: reduce) {
   .palette-popover-enter-active,

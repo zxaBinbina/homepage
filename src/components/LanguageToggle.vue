@@ -13,6 +13,7 @@ const trigger = ref<HTMLButtonElement>()
 const popover = ref<HTMLElement>()
 const popoverRight = ref<string>()
 const popoverArrow = ref<string>()
+const headerBottomGap = ref<string>()
 const panelId = useId()
 let alignmentFrame = 0
 let alignmentObserver: ResizeObserver | undefined
@@ -51,6 +52,8 @@ function onKeydown(event: KeyboardEvent) {
 function alignPopover() {
   if (!open.value || !root.value || !popover.value) return
   const anchor = root.value.getBoundingClientRect()
+  const headerBottom = root.value.closest('header')?.getBoundingClientRect().bottom ?? anchor.bottom
+  headerBottomGap.value = `${headerBottom - anchor.bottom}px`
   const width = popover.value.offsetWidth
   const left = Math.max(16, Math.min(anchor.right + 4 - width, innerWidth - width - 16))
   popoverRight.value = `${anchor.right - left - width}px`
@@ -118,7 +121,11 @@ onBeforeUnmount(() => {
         ref="popover"
         :id="panelId"
         class="language-popover"
-        :style="{ right: popoverRight, '--arrow-left': popoverArrow }"
+        :style="{
+          right: popoverRight,
+          '--arrow-left': popoverArrow,
+          '--header-bottom-gap': headerBottomGap,
+        }"
         role="dialog"
         :aria-label="t('语言', 'Language')"
       >
