@@ -2,16 +2,20 @@
  * 节日状态：按当前日期自动启用对应主题，窗口结束后自动隐藏。
  * 页面长时间停留时跨日重算，避免节日效果在午夜后残留。
  */
-import { onBeforeUnmount, onMounted, readonly, ref } from 'vue'
+import { onBeforeUnmount, onMounted, readonly, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { type FestivalId } from './config'
-import { resolveActiveFestival } from './schedule'
+import { resolveActiveFestival, toFestivalDay } from './schedule'
 
 const active = ref<FestivalId | null>(null)
+const today = ref(toFestivalDay())
 let subscribers = 0
 let timer: ReturnType<typeof setInterval> | undefined
 
 function refresh() {
-  active.value = resolveActiveFestival()
+  const now = new Date()
+  today.value = toFestivalDay(now)
+  active.value = resolveActiveFestival(now)
 }
 
 /** 供调试与检查脚本读取当前节日，不触发订阅。 */
@@ -20,6 +24,8 @@ export function currentFestival(): FestivalId | null {
 }
 
 export function useFestival() {
+  const route = useRoute()
+  watch(() => route.fullPath, refresh)
   let subscribed = false
   onMounted(() => {
     refresh()
@@ -40,5 +46,5 @@ export function useFestival() {
       }
     }
   })
-  return { festival: readonly(active) }
+  return { festival: readonly(active), today: readonly(today) }
 }

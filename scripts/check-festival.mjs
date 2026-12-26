@@ -16,7 +16,14 @@ const bundle = await build({
 const schedule = await import(
   `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`
 )
-const { resolveFestival, resolveActiveFestival, toFestivalDay, isFestivalActive } = schedule
+const {
+  resolveFestival,
+  resolveActiveFestival,
+  toFestivalDay,
+  isFestivalActive,
+  festivalPeriod,
+  festivalDayIso,
+} = schedule
 
 const configBundle = await build({
   entryPoints: ['src/festival/config.ts'],
@@ -147,6 +154,37 @@ for (const id of FESTIVAL_IDS) {
 }
 assert.equal(resolveActiveFestival(off, '?festival=unknown'), null, '非法值保持自动判定')
 assert.equal(resolveActiveFestival(off, ''), null, '无参数时按日期判定')
+
+// A reminder belongs to the entire holiday cycle, including both sides of midnight/year-end.
+const newYearBefore = festivalPeriod('new-year', day('2026-12-29T12:00:00+08:00'))
+const newYearAfter = festivalPeriod('new-year', day('2027-01-03T12:00:00+08:00'))
+assert.equal(newYearBefore.key, newYearAfter.key)
+assert.equal(festivalDayIso(newYearBefore.date), '2027-01-01')
+assert.equal(festivalDayIso(newYearBefore.start), '2026-12-29')
+assert.equal(festivalDayIso(newYearBefore.end), '2027-01-03')
+assert.notEqual(newYearBefore.key, festivalPeriod('new-year', day('2027-12-29T12:00:00+08:00')).key)
+assert.equal(festivalPeriod('new-year', day('2027-01-04T12:00:00+08:00')), null)
+assert.equal(
+  festivalPeriod('new-year', day('2026-12-26T12:00:00+08:00'), true).key,
+  newYearBefore.key,
+)
+for (const [id, anchor, from, to] of windows) {
+  const first = festivalPeriod(id, day(`${from}T00:00:00+08:00`))
+  const last = festivalPeriod(id, day(`${to}T23:59:00+08:00`))
+  assert.equal(first.key, last.key, `${id} must use one reminder cycle`)
+  assert.equal(festivalDayIso(first.date), anchor)
+  assert.equal(festivalDayIso(first.start), from)
+  assert.equal(festivalDayIso(first.end), to)
+}
+assert.equal(
+  festivalDayIso(festivalPeriod('labor-day', day('2027-04-29T12:00:00+08:00')).date),
+  '2027-05-01',
+)
+assert.equal(
+  festivalDayIso(festivalPeriod('national-day', day('2027-10-07T12:00:00+08:00')).date),
+  '2027-10-01',
+)
+assert.equal(festivalPeriod('duanwu', day('2040-06-10T12:00:00+08:00')), null)
 
 console.log(
   '节日窗口判定检查通过：十个节日的窗口边界、跨年衔接、重叠优先级、时区换算与调试覆盖均符合预期。',

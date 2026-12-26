@@ -8,9 +8,7 @@ import {
   FESTIVAL_QUERY_KEY,
   FESTIVAL_TIME_ZONE,
   FESTIVAL_WINDOWS,
-  type DatedWindow,
   type FestivalId,
-  type SolarWindow,
 } from './config'
 
 export interface FestivalDay {
@@ -46,33 +44,70 @@ function parseMonthDay(value: string): { month: number; day: number } {
   return { month: month ?? 1, day: day ?? 1 }
 }
 
-/** 固定公历区间；结束月份更小时按跨年处理，需同时检查去年与今年的窗口。 */
-function withinSolar(window: SolarWindow, day: FestivalDay): boolean {
-  const { start, end } = window
-  const crossesYear = end.month < start.month
-  const today = dayIndex(day)
-  return [day.year - 1, day.year].some((year) => {
-    const from = dayIndex({ year, ...start })
-    const to = dayIndex({ year: crossesYear ? year + 1 : year, ...end })
-    return today >= from && today <= to
-  })
+/** 公历自然日的统一格式，供日期标签与周期键使用。 */
+export function festivalDayIso(day: FestivalDay): string {
+  return `${day.year}-${String(day.month).padStart(2, '0')}-${String(day.day).padStart(2, '0')}`
 }
 
-/** 逐年日期表加前后延伸；表内缺失的年份不展示。 */
-function withinDated(window: DatedWindow, day: FestivalDay): boolean {
+export interface FestivalPeriod {
+  id: FestivalId
+  key: string
+  date: FestivalDay
+  start: FestivalDay
+  end: FestivalDay
+}
+
+function fromDayIndex(value: number): FestivalDay {
+  const date = new Date(value * DAY_MS)
+  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() }
+}
+
+/** Resolve the actual holiday and its complete window; preview may use the nearest cycle. */
+export function festivalPeriod(
+  id: FestivalId,
+  day: FestivalDay,
+  preview = false,
+): FestivalPeriod | null {
+  const window = FESTIVAL_WINDOWS[id]
   const today = dayIndex(day)
-  return [day.year - 1, day.year, day.year + 1].some((year) => {
-    const value = window.dates[year]
-    if (!value) return false
-    const anchor = dayIndex({ year, ...parseMonthDay(value) })
-    return today >= anchor - window.daysBefore && today <= anchor + window.daysAfter
-  })
+  const periods: FestivalPeriod[] = []
+  for (const year of [day.year - 1, day.year, day.year + 1]) {
+    let date: FestivalDay
+    let start: FestivalDay
+    let end: FestivalDay
+    if (window.kind === 'solar') {
+      const crossesYear = window.end.month < window.start.month
+      start = { year, ...window.start }
+      end = { year: crossesYear ? year + 1 : year, ...window.end }
+      date = {
+        year: crossesYear && window.date.month < window.start.month ? year + 1 : year,
+        ...window.date,
+      }
+    } else {
+      const value = window.dates[year]
+      if (!value) continue
+      date = { year, ...parseMonthDay(value) }
+      const anchor = dayIndex(date)
+      start = fromDayIndex(anchor - window.daysBefore)
+      end = fromDayIndex(anchor + window.daysAfter)
+    }
+    periods.push({ id, key: `${id}:${festivalDayIso(date)}`, date, start, end })
+  }
+  const active = periods.find(
+    (period) => today >= dayIndex(period.start) && today <= dayIndex(period.end),
+  )
+  if (active) return active
+  if (!preview) return null
+  return (
+    periods.sort(
+      (a, b) => Math.abs(dayIndex(a.date) - today) - Math.abs(dayIndex(b.date) - today),
+    )[0] ?? null
+  )
 }
 
 /** 指定节日在给定自然日是否处于展示窗口内。 */
 export function isFestivalActive(id: FestivalId, day: FestivalDay): boolean {
-  const window = FESTIVAL_WINDOWS[id]
-  return window.kind === 'solar' ? withinSolar(window, day) : withinDated(window, day)
+  return festivalPeriod(id, day) !== null
 }
 
 /** 当前应展示的节日；不在任何窗口内时返回 null，页面保持常态。 */

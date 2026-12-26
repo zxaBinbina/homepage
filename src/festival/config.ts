@@ -156,6 +156,7 @@ export const DONGZHI_DATES: Readonly<Record<number, string>> = {
 /** 固定公历区间；结束月份小于起始月份时视为跨年。 */
 export interface SolarWindow {
   kind: 'solar'
+  date: { month: number; day: number }
   start: { month: number; day: number }
   end: { month: number; day: number }
 }
@@ -175,7 +176,12 @@ export type FestivalWindow = SolarWindow | DatedWindow
  * 元旦、劳动节与国庆节用固定公历区间，其余节日用逐年日期表，便于按年核对。
  */
 export const FESTIVAL_WINDOWS: Readonly<Record<FestivalId, FestivalWindow>> = {
-  'new-year': { kind: 'solar', start: { month: 12, day: 29 }, end: { month: 1, day: 3 } },
+  'new-year': {
+    kind: 'solar',
+    date: { month: 1, day: 1 },
+    start: { month: 12, day: 29 },
+    end: { month: 1, day: 3 },
+  },
   'spring-festival': {
     kind: 'dated',
     dates: SPRING_FESTIVAL_DATES,
@@ -184,12 +190,22 @@ export const FESTIVAL_WINDOWS: Readonly<Record<FestivalId, FestivalWindow>> = {
   },
   qingming: { kind: 'dated', dates: QINGMING_DATES, daysBefore: 2, daysAfter: 2 },
   // 劳动节：4 月 29 日起预热两天，覆盖 5 月 1 日至 5 月 5 日的假期。
-  'labor-day': { kind: 'solar', start: { month: 4, day: 29 }, end: { month: 5, day: 5 } },
+  'labor-day': {
+    kind: 'solar',
+    date: { month: 5, day: 1 },
+    start: { month: 4, day: 29 },
+    end: { month: 5, day: 5 },
+  },
   duanwu: { kind: 'dated', dates: DUANWU_DATES, daysBefore: 3, daysAfter: 2 },
   qixi: { kind: 'dated', dates: QIXI_DATES, daysBefore: 2, daysAfter: 2 },
   'mid-autumn': { kind: 'dated', dates: MID_AUTUMN_DATES, daysBefore: 3, daysAfter: 2 },
   // 国庆节：9 月 29 日起预热两天，覆盖 10 月 1 日至 10 月 7 日的假期。
-  'national-day': { kind: 'solar', start: { month: 9, day: 29 }, end: { month: 10, day: 7 } },
+  'national-day': {
+    kind: 'solar',
+    date: { month: 10, day: 1 },
+    start: { month: 9, day: 29 },
+    end: { month: 10, day: 7 },
+  },
   chongyang: { kind: 'dated', dates: CHONGYANG_DATES, daysBefore: 2, daysAfter: 2 },
   dongzhi: { kind: 'dated', dates: DONGZHI_DATES, daysBefore: 2, daysAfter: 2 },
 }

@@ -4,18 +4,35 @@
  *
  * 仅在节日窗口内渲染，窗口外不产生任何 DOM、Canvas 或定时器。
  * 装饰层使用负层级绘制在正文之下并禁用指针事件，不影响原有布局与交互；
- * 彩蛋按钮是唯一可交互元素，平时与角饰融为一体，悬停或聚焦时才显形。
+ * 装饰中的彩蛋按钮平时与角饰融为一体，悬停或聚焦时才显形；
+ * 首次访问提醒独立使用原生模态浮层。
  */
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { FESTIVAL_TEXT } from './config'
 import { useFestival } from './useFestival'
+import { festivalPeriod } from './schedule'
 import { useLanguage } from '../composables/useLanguage'
 import FestivalAmbient from './FestivalAmbient.vue'
 import FestivalBurst from './FestivalBurst.vue'
 import FestivalCorners from './FestivalCorners.vue'
 import './festival.css'
 
-const { festival } = useFestival()
+const FestivalNotice = defineAsyncComponent(() => import('./FestivalNotice.vue'))
+const { festival, today } = useFestival()
+const route = useRoute()
+const noticePreview = computed(() => route.query['festival-notice'] === 'preview')
+const noticePeriod = computed(() => {
+  if (!festival.value) return null
+  // Decoration previews remain unobtrusive; notice previews are explicitly opt-in.
+  if (
+    typeof route.query.festival === 'string' &&
+    Object.hasOwn(FESTIVAL_TEXT, route.query.festival) &&
+    !noticePreview.value
+  )
+    return null
+  return festivalPeriod(festival.value, today.value, noticePreview.value)
+})
 const { language, t } = useLanguage()
 
 const burst = ref(0)
@@ -43,6 +60,12 @@ onBeforeUnmount(() => clearTimeout(toastTimer))
 
 <template>
   <template v-if="festival && text">
+    <FestivalNotice
+      v-if="noticePeriod"
+      :period="noticePeriod"
+      :today="today"
+      :preview="noticePreview"
+    />
     <div class="festival" :data-festival="festival" aria-hidden="true">
       <div class="festival-glow"></div>
       <div class="festival-galaxy"></div>
