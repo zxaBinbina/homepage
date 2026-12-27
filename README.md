@@ -52,6 +52,10 @@
 
 主页、项目目录与 RDP 子站共用完全一致的 `src/components/SiteFooter.vue` 页脚。
 
+共享页脚上方是一条高 `32px` 的浅水鱼塘，顶部叠入最后一个内容板块 `12px`，水面直接作为正文与页脚的分界，上方不留操作区或独立背景条。鱼的轮廓、长尾、摆鳍和随轨迹转身的姿态参照示例，较频繁地跃出水面；出水和入水时带起明显波纹，并向两侧扩散。鼠标经过水沿时带起轻微波纹，点击或轻触鱼塘可让附近的鱼沿连续弧线跃起，重复轻点不会重新开始同一次跃起。透明画布向上扩展 `32px`，让鱼能跃入联系区下方的留白，不增加页脚布局高度。鱼、水面与水体随本站三种配色和深浅模式变化，品牌、版权、访客信息与备案保留原有布局。鱼塘离开视口或页面进入后台时停止绘制，减少动态效果时显示静态水面与鱼；不支持 Canvas 时显示静态插画。组件与场景分别位于 `src/components/FooterPond.vue` 和 `src/footer/pond.ts`，参考本人提供的「在网页底部养鱼」示例，以 Vue 与原生 Canvas 独立实现，不加载示例的远程 jQuery。
+
+鱼塘交互与生命周期变更后，构建并在预览服务器执行 `python3 scripts/check-footer-pond.py`，检查紧凑高度、水波幅度、平滑跃起、六套主题、`320–1440px`、后台 / 离屏清理、站内切换、减少动态效果与静态回退。
+
 共享页脚在版权声明左侧显示当前访客的公网 IP 与归属地，例如 `192.0.2.1 · 来自 中国 Fujian Sanming`，中点前后各保留一个空格。访客信息与版权声明之间、版权声明与备案之间均使用细竖线分隔，萌备案链接使用新版静态地址 [萌ICP备20264016号](https://icp.gov.moe/20264016.html)。`/api/visitor` 直接读取 Cloudflare 提供的连接地址与国家、省份、城市信息，国家名称使用中文，不调用额外的 IP 查询服务，也不保存访客地址；站内切换复用本次查询结果，刷新页面重新读取。归属地缺失时显示「归属地未知」，请求失败时可重试。本地开发与构建预览显示实际连接地址，不模拟地区。
 
 访问 `https://zxabinbina.cc.cd/project`（规范地址 `/project`）可查看全部已公开项目，支持按名称、简介、仓库原名、所属账号或技术栈搜索。列表与个人主页复用 `src/content.ts` 的项目数据和 `src/components/ProjectCard.vue` 卡片组件，统一图标、透视图片、文字标签与悬停效果；目录展示完整列表，首页通过 `featured` 标记展示六个精选项目。2026-11-26 核对了 [个人仓库](https://github.com/zxaBinbina?tab=repositories) 和 [组织仓库](https://github.com/orgs/Youzai-World-Team/repositories)，补入万象浏览器扩展和万象同步服务，共收录 12 个项目（个人 5 个、组织 7 个）。万象卡片使用 [项目官方图标](https://github.com/zxaBinbina/myriad/blob/main/docs/logo.svg)。保留开发分支，排除本站 `homepage` 项目、个人自我介绍与组织 `.github` 等资料仓库。列表为本地维护快照，不在访客打开页面时请求 GitHub；更新时同时维护 `repository`、用途说明和 `projectCatalog.checkedAt`。页面模板位于 `src/ProjectDirectory.vue`，沿用个人主页主题、图标和萌备页脚；从主页导航「项目」或项目区「查看全部项目」进入。主页与目录页共用 `src/components/SiteHeader.vue` 完整导航，包含主题、音乐、GitHub、联系与移动菜单；桌面与移动导航均提供「首页」（`/`）、「项目」（`/project`）、「工具」（`/tool`）、「游戏」（`/game`）、「书架」（`/book`）、「悠哉世界」（`https://mcyzw.top`）和联系入口（保留主页锚点）。发布完整构建产物即可上线。
