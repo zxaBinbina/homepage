@@ -165,7 +165,7 @@ def write_share_cover() -> None:
     for x, y, side in ((1064, 356, 26), (1112, 404, 18)):
         draw.rounded_rectangle((x, y, x + side, y + side), radius=7, outline=(*ACCENT, 60), width=2)
 
-    draw.text((88, 566), "zxabinbina.cc.cd", font=font(28), fill=(86, 96, 121))
+    draw.text((88, 566), "zxabinbina.top", font=font(28), fill=(86, 96, 121))
     cover.convert("RGB").save(PUBLIC / "images" / "share-cover.png", "PNG")
 
 

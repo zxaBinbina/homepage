@@ -246,7 +246,7 @@ with sync_playwright() as p:
     for path, marker in routes:
         response = context.request.get(base + path)
         assert response.status == 200
-        assert f'href="https://zxabinbina.cc.cd{path}"' in response.text()
+        assert f'href="https://zxabinbina.top{path}"' in response.text()
         for suffix in ['/', '.html', '/index.html']:
             response = context.request.get(base + path + suffix + '?source=legacy', max_redirects=0)
             assert response.status == 301

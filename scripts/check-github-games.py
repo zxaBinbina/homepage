@@ -25,6 +25,7 @@ with sync_playwright() as p:
         }
     })()''')
     page = desktop.new_page()
+    page.add_locator_handler(page.locator('.festival-notice[open]'), lambda notice: notice.locator('button').click())
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(base + '/game')
@@ -39,7 +40,7 @@ with sync_playwright() as p:
     page.evaluate('window.headerProbe = document.querySelector(".header")')
     first.click()
     level = page.get_by_label('选择关卡')
-    expect(level.locator('option')).to_have_count(25)
+    expect(level.locator('option')).to_have_count(55)
     expect(level.locator('optgroup')).to_have_count(6)
     level.select_option('0.3')
     page.get_by_role('button', name='叠一层黄', exact=True).press('Enter')
@@ -120,6 +121,7 @@ with sync_playwright() as p:
         reduced_motion='reduce',
     )
     page = mobile.new_page()
+    page.add_locator_handler(page.locator('.festival-notice[open]'), lambda notice: notice.locator('button').click())
     page.goto(base + '/games/cube-composer')
     level = page.get_by_label('选择关卡')
     level.select_option('5.1')
@@ -153,4 +155,4 @@ with sync_playwright() as p:
     page.get_by_role('button', name='网页全屏', exact=True).tap()
     expect(page.get_by_role('button', name='退出全屏', exact=True)).to_be_visible()
     assert canvas.bounding_box()['width'] <= 320
-    print('GitHub games passed: 25 selectable levels, program editing, retry, pause, fullscreen, teardown, and 320px touch.')
+    print('GitHub games passed: 55 selectable levels, program editing, retry, pause, fullscreen, teardown, and 320px touch.')

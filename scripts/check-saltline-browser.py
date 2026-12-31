@@ -68,7 +68,7 @@ with sync_playwright() as p:
     assert not any('/game-assets/saltline/' in url for url in requests)
     assert page.evaluate('window.headerProbe === document.querySelector(".header")')
     assert page.title() == 'Saltline 盐线 · 小游戏 · a彬彬a'
-    expect(page.locator('link[rel="canonical"]')).to_have_attribute('href', 'https://zxabinbina.cc.cd/games/saltline')
+    expect(page.locator('link[rel="canonical"]')).to_have_attribute('href', 'https://zxabinbina.top/games/saltline')
 
     page.get_by_role('button', name='载入游戏', exact=True).click()
     frame = page.frame_locator('.saltline-frame')

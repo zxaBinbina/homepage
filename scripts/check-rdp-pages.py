@@ -24,7 +24,7 @@ with sync_playwright() as p:
             assert page.locator('.rdp-mark').evaluate('(img) => img.tagName === \"IMG\" && img.complete && img.naturalWidth > 0')
             assert not page.locator('img').evaluate_all('(images) => images.filter(img => !img.complete || !img.naturalWidth).map(img => img.src)')
             assert page.locator('a[href="https://icp.gov.moe/20264016.html"]').count() == 1
-            assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://zxabinbina.cc.cd' + route
+            assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://zxabinbina.top' + route
             assert page.locator('.rdp-header [aria-current=page]').count() == 1
             assert page.evaluate('getComputedStyle(document.querySelector(".rdp-header")).display') == 'flex'
             for width in [320, 390, 480, 760, 768, 1024, 1440]:

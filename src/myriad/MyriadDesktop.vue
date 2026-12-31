@@ -56,7 +56,7 @@ const platform: MyriadPlatform = {
   version: '0.1.1',
   repoUrl: 'https://github.com/zxaBinbina/myriad',
   storage,
-  publicApiBase: import.meta.env.VITE_MYRIAD_PUBLIC_API || 'https://myriad.zxabinbina.cc.cd',
+  publicApiBase: import.meta.env.VITE_MYRIAD_PUBLIC_API || 'https://myriad.zxabinbina.top',
   navigate(url) {
     void router.push(url.pathname + url.search + url.hash)
   },

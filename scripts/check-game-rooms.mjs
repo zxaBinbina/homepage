@@ -249,7 +249,7 @@ const runtimeOptions = {
   resourcePersistencePath: persistence,
   kvNamespaces: ['GAME_EXPERIENCE'],
   bindings: {
-    SITE_ORIGIN: 'https://zxabinbina.cc.cd',
+    SITE_ORIGIN: 'https://zxabinbina.top',
     TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
     TURNSTILE_SECRET_KEY: 'test-secret',
     ...(process.argv.includes('--serve') ? {} : { LOCAL_TEST_TIMERS: 'true' }),
@@ -272,7 +272,7 @@ const runtimeOptions = {
       if (!process.argv.includes('--serve')) spent.add(body.response)
       return Response.json({
         success,
-        hostname: 'zxabinbina.cc.cd',
+        hostname: 'zxabinbina.top',
         action: body.response?.startsWith('join-') ? 'room_join' : 'room_create',
       })
     }
@@ -294,7 +294,7 @@ if (process.argv.includes('--serve')) {
   await rm(persistence, { recursive: true, force: true })
   process.exit(0)
 }
-const root = 'https://zxabinbina.cc.cd'
+const root = 'https://zxabinbina.top'
 let sequence = 0
 async function post(path, body, origin = root) {
   const response = await mf.dispatchFetch(root + path, {

@@ -26,31 +26,32 @@ with sync_playwright() as p:
     )
     desktop.add_init_script('Math.random = () => 0.3')
     page = desktop.new_page()
+    page.add_locator_handler(page.locator('.festival-notice[open]'), lambda notice: notice.locator('button').click())
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(base + '/game')
     cards = page.locator('.game-card')
-    expect(cards).to_have_count(23)
+    expect(cards).to_have_count(25)
     filters = page.get_by_role('radiogroup', name='游戏分类')
     puzzle = filters.get_by_role('radio', name='益智解谜')
     puzzle.click()
     expect(puzzle).to_be_checked()
     expect(page).to_have_url(base + '/game?category=puzzle')
-    expect(cards).to_have_count(6)
-    expect(page.locator('.games-directory-meta [role="status"]')).to_have_text('6 款游戏')
+    expect(cards).to_have_count(7)
+    expect(page.locator('.games-directory-meta [role="status"]')).to_have_text('7 款游戏')
     assert set(cards.evaluate_all('(links) => links.map((link) => link.getAttribute("href"))')) == {
         '/games/2048', '/games/minesweeper', '/games/sudoku', '/games/huarongdao',
-        '/games/cube-composer', '/games/drift-dock',
+        '/games/cube-composer', '/games/drift-dock', '/games/handle',
     }
     filters.get_by_role('radio', name='益智解谜').press('ArrowRight')
     board_category = filters.get_by_role('radio', name='棋牌对弈')
     expect(board_category).to_be_checked()
     expect(board_category).to_be_focused()
-    expect(cards).to_have_count(7)
+    expect(cards).to_have_count(8)
     board_category.press('Home')
     expect(filters.get_by_role('radio', name='全部')).to_be_checked()
     expect(page).to_have_url(base + '/game')
-    expect(cards).to_have_count(23)
+    expect(cards).to_have_count(25)
     filters.get_by_role('radio', name='体育竞速').click()
     cards.and_(page.locator('[href="/games/monochrome-race"]')).click()
     expect(page).to_have_url(base + '/games/monochrome-race')
@@ -59,7 +60,7 @@ with sync_playwright() as p:
     expect(cards).to_have_count(2)
     expect(filters.get_by_role('radio', name='体育竞速')).to_be_checked()
     filters.get_by_role('radio', name='全部').click()
-    expect(cards).to_have_count(23)
+    expect(cards).to_have_count(25)
     for game in ('drift-dock', 'elematter', 'monochrome-race'):
         image = cards.and_(page.locator(f'[href="/games/{game}"]')).locator('img')
         image.scroll_into_view_if_needed()
@@ -78,12 +79,12 @@ with sync_playwright() as p:
     expect(drift.locator('#modal-help')).to_contain_text('染色格')
     drift.get_by_role('button', name='知道了', exact=True).click()
     drift.get_by_role('button', name='选择关卡', exact=True).click()
-    expect(drift.locator('.chapter')).to_have_count(6)
-    expect(drift.locator('.level-btn')).to_have_count(124)
+    expect(drift.locator('.chapter')).to_have_count(7)
+    expect(drift.locator('.level-btn')).to_have_count(148)
     assert drift.locator('body').evaluate('''() => {
         const names = window.__driftdock.levels.map(({ name }) => name)
         return names.every(name => /[\u4e00-\u9fff]/.test(name) && !/[a-z]/i.test(name))
-            && names.at(-1) === '绝对零度'
+            && names[123] === '绝对零度' && names.at(-1) === '晨光归港'
     }''')
     drift.get_by_role('button', name='返回首页', exact=True).click()
     drift.get_by_role('button', name='开始游戏', exact=True).click()
@@ -179,10 +180,11 @@ with sync_playwright() as p:
         reduced_motion='reduce',
     )
     page = mobile.new_page()
+    page.add_locator_handler(page.locator('.festival-notice[open]'), lambda notice: notice.locator('button').click())
     page.goto(base + '/game?category=invalid')
     filters = page.get_by_role('radiogroup', name='游戏分类')
     expect(filters.get_by_role('radio', name='全部')).to_be_checked()
-    expect(page.locator('.game-card')).to_have_count(23)
+    expect(page.locator('.game-card')).to_have_count(25)
     filters.get_by_role('radio', name='策略塔防').tap()
     expect(page.locator('.game-card')).to_have_count(1)
     expect(page.locator('.game-card h2')).to_have_text('四元素塔防')

@@ -1,6 +1,6 @@
 # 微信与 QQ 分享元信息
 
-`site.config.ts` 是个人主页、项目目录、网页工具、小游戏、万象导航与 RDP 子站的标题、简介、域名和分享封面的统一配置来源。默认域名为 `https://zxabinbina.cc.cd/`，沿用原页面的 title 和 description。
+`site.config.ts` 是个人主页、项目目录、网页工具、小游戏、万象导航与 RDP 子站的标题、简介、域名和分享封面的统一配置来源。默认域名为 `https://zxabinbina.top/`，沿用原页面的 title 和 description。
 
 `vite.config.ts` 注册 `build/pageTemplates.ts` 插件，使用 EJS 渲染唯一的 `index.html` 基础模板。开发时按请求地址注入元信息，构建时根据 `src/pages.ts` 自动生成所有已注册 URL 的 HTML；页面结构由 `.vue` 模板维护。标签在开发服务器返回 HTML、生产构建生成 HTML 时注入，直接出现在页面源码中，不依赖 Vue 挂载或浏览器执行 JavaScript。`<%= … %>` 会转义属性中的特殊字符。
 
@@ -31,7 +31,7 @@
 
 ## 搜索引擎收录
 
-构建时 `build/pageTemplates.ts` 从 `src/pages.ts` 自动生成 `sitemap.xml`，只包含内容页面的规范地址，不包含查询参数、锚点、旧地址或错误页。地址与 canonical 一样使用 `SITE_URL`；没有可靠的内容修改时间时不生成 `lastmod`，避免每次构建都错误地标记更新。`robots.txt` 允许抓取并声明站点地图地址。部署完整 `dist/` 后，可在 Google Search Console、Bing Webmaster Tools 等站长平台验证域名并提交 `https://zxabinbina.cc.cd/sitemap.xml`。
+构建时 `build/pageTemplates.ts` 从 `src/pages.ts` 自动生成 `sitemap.xml`，只包含内容页面的规范地址，不包含查询参数、锚点、旧地址或错误页。地址与 canonical 一样使用 `SITE_URL`；没有可靠的内容修改时间时不生成 `lastmod`，避免每次构建都错误地标记更新。`robots.txt` 允许抓取并声明站点地图地址。部署完整 `dist/` 后，可在 Google Search Console、Bing Webmaster Tools 等站长平台验证域名并提交 `https://zxabinbina.top/sitemap.xml`。
 
 构建同时生成 `400.html`、`401.html`、`403.html`、`404.html`、`408.html`、`429.html`、`500.html`、`502.html`、`503.html` 与 `504.html`，使用统一 Vue 错误页、对应状态的标题和描述，均带 `noindex` 且不进入站点地图。Cloudflare Workers 配置 `not_found_handling = "404-page"` 使用 `404.html` 对未知路径返回真实 404；错误文档的脚本与样式使用根路径，避免嵌套网址无法加载。已注册页面与历史地址仍由现有 HTML 产物和 301 规则承接。其余状态页需由服务器或代理配置使用，静态 HTML 本身不会设置 HTTP 状态。此状态码行为由部署平台提供，Vite 预览服务不模拟 Workers 的 404 策略。
 

@@ -43,12 +43,12 @@ with sync_playwright() as p:
         expect(page.locator('meta[itemprop="name"]')).to_have_attribute('content', title)
         description = page.locator('meta[name="description"]').get_attribute('content')
         expect(page.locator('meta[property="og:description"]')).to_have_attribute('content', description)
-        expect(page.locator('link[rel="canonical"]')).to_have_attribute('href', 'https://zxabinbina.cc.cd' + path)
-        expect(page.locator('meta[property="og:url"]')).to_have_attribute('content', 'https://zxabinbina.cc.cd' + path)
+        expect(page.locator('link[rel="canonical"]')).to_have_attribute('href', 'https://zxabinbina.top' + path)
+        expect(page.locator('meta[property="og:url"]')).to_have_attribute('content', 'https://zxabinbina.top' + path)
         structured = page.locator('#site-structured-data').evaluate('(el) => JSON.parse(el.textContent)')
-        assert structured['@graph'][1]['url'] == 'https://zxabinbina.cc.cd' + path
+        assert structured['@graph'][1]['url'] == 'https://zxabinbina.top' + path
         assert structured['@graph'][1]['name'] == title
-        image = 'https://zxabinbina.cc.cd/images/' + ('rdp-access-auth.png' if project else 'share-cover.png')
+        image = 'https://zxabinbina.top/images/' + ('rdp-access-auth.png' if project else 'share-cover.png')
         for selector in ['meta[property="og:image"]', 'meta[property="og:image:secure_url"]', 'meta[itemprop="image"]']:
             expect(page.locator(selector)).to_have_attribute('content', image)
         expect(page.locator('meta[property="og:image:type"]')).to_have_attribute('content', 'image/png')
@@ -199,7 +199,7 @@ with sync_playwright() as p:
         clean = path.split('#')[0]
         response = context.request.get(base + clean)
         assert response.status == 200
-        assert f'href="https://zxabinbina.cc.cd{clean}"' in response.text(), 'Wrong raw HTML metadata'
+        assert f'href="https://zxabinbina.top{clean}"' in response.text(), 'Wrong raw HTML metadata'
         for suffix in ['/', '/index.html', '.html']:
             redirect = context.request.get(base + clean + suffix + '?source=legacy', max_redirects=0)
             assert redirect.status == 301, (clean, suffix, redirect.status)

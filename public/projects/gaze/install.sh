@@ -19,7 +19,7 @@ die() { say "安装失败：$*" >&2; exit 1; }
 
 fallback() {
     say "$fallback_reason。"
-    say "未执行安装。其他系统请参考：https://zxabinbina.cc.cd/projects/gaze/guide/installation"
+    say "未执行安装。其他系统请参考：https://zxabinbina.top/projects/gaze/guide/installation"
     return 2
 }
 
@@ -253,7 +253,7 @@ main() {
         opensuse-*) $SUDO zypper --non-interactive install "$@" ;;
     esac
     say "安装完成。录入人脸：gaze add-face default；测试认证：gaze auth"
-    say "桌面扩展的启用步骤：https://zxabinbina.cc.cd/projects/gaze/guide/installation"
+    say "桌面扩展的启用步骤：https://zxabinbina.top/projects/gaze/guide/installation"
 }
 
 main "$@"

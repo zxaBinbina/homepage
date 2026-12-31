@@ -317,10 +317,18 @@ await import('./check-saltline.mjs')
 const { cubeChapters, sameWall } = await moduleFor('cubeComposer')
 assert.deepEqual(
   cubeChapters.map(({ levels }) => levels.length),
-  [4, 4, 5, 3, 5, 4],
+  [9, 9, 10, 8, 10, 9],
 )
+const cubeIds = new Set()
 for (const { rules, levels } of cubeChapters) {
+  const puzzles = new Set()
   for (const { id, initial, target } of levels) {
+    assert(!cubeIds.has(id), `Duplicate Cube Composer id: ${id}`)
+    cubeIds.add(id)
+    const puzzle = JSON.stringify([initial, target])
+    assert(!puzzles.has(puzzle), `Duplicate Cube Composer puzzle: ${id}`)
+    puzzles.add(puzzle)
+    assert(!sameWall(initial, target), `Cube Composer ${id} must need a move`)
     const queue = [initial]
     const visited = new Set([initial.join(',')])
     let solved = false
@@ -343,6 +351,8 @@ for (const { rules, levels } of cubeChapters) {
     assert(solved, `Cube Composer level ${id} must be solvable`)
   }
 }
-console.log('Cube Composer: all 25 puzzles can be solved with their chapter rules.')
+console.log('Cube Composer: all 55 distinct puzzles can be solved with their chapter rules.')
+
+await import('./check-game-levels.mjs')
 
 await import('./check-eworm.mjs')

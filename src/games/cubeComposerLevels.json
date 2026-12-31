@@ -34,6 +34,46 @@
         "initial": ["YYR", "YR", "R", "R", "YR", "YYR"],
         "target": ["RYR", "RYR", "RYR", "RYR", "RYR", "RYR"],
         "hint": "这关可以用三条指令完成。"
+      },
+      {
+        "id": "0.5",
+        "name": "错落花坛",
+        "difficulty": "进阶",
+        "initial": ["YRY", "RY", "Y", "RYYR"],
+        "target": ["RRRYR", "RRYR", "RYR", "RRRRYR"],
+        "hint": "换色、移除与叠高的顺序，会改变最后留下的图案。"
+      },
+      {
+        "id": "0.6",
+        "name": "红黄阶梯",
+        "difficulty": "挑战",
+        "initial": ["YR", "RYY", "RYR", "YYR"],
+        "target": ["RRYRYR", "RRRYRYR", "RRRYRYR", "RRRYRYR"],
+        "hint": "换色、移除与叠高的顺序，会改变最后留下的图案。"
+      },
+      {
+        "id": "0.7",
+        "name": "交错灯笼",
+        "difficulty": "挑战",
+        "initial": ["YY", "RY", "R", "YRY"],
+        "target": ["RRRRRR", "RRRRRR", "RRRRR", "RRRRRRR"],
+        "hint": "换色、移除与叠高的顺序，会改变最后留下的图案。"
+      },
+      {
+        "id": "0.8",
+        "name": "双层彩带",
+        "difficulty": "进阶",
+        "initial": ["RYRY", "YR", "RR", "YYR"],
+        "target": ["RRRRYR", "RRYR", "RRYR", "RRRYR"],
+        "hint": "换色、移除与叠高的顺序，会改变最后留下的图案。"
+      },
+      {
+        "id": "0.9",
+        "name": "方块拱廊",
+        "difficulty": "挑战",
+        "initial": ["YRR", "RYR", "YY", "RYY"],
+        "target": ["RRRYRYR", "RRRYRYR", "RRYRYR", "RRRYRYR"],
+        "hint": "换色、移除与叠高的顺序，会改变最后留下的图案。"
       }
     ]
   },
@@ -79,6 +119,46 @@
         "difficulty": "进阶",
         "initial": ["RR", "RY", "CY", "CC"],
         "target": ["RR", "RR", "RR", "RR"]
+      },
+      {
+        "id": "1.5",
+        "name": "木星环带",
+        "difficulty": "进阶",
+        "initial": ["CYR", "RYC", "CC", "YRY"],
+        "target": ["RRYCR", "CRRYR", "CRCR", "RYRRY"],
+        "hint": "先观察需要保留哪些列，再考虑换色和上下翻转。"
+      },
+      {
+        "id": "1.6",
+        "name": "土星光晕",
+        "difficulty": "挑战",
+        "initial": ["YCR", "CCY", "RY", "CR"],
+        "target": ["RCRRRY", "RRYCRCR", "RRYR", "RCR"],
+        "hint": "先观察需要保留哪些列，再考虑换色和上下翻转。"
+      },
+      {
+        "id": "1.7",
+        "name": "天王星轨迹",
+        "difficulty": "挑战",
+        "initial": ["CYC", "RYR", "YCC", "RC"],
+        "target": ["CRRRRYCR", "RRRRYR", "CRCRRRRY", "CRR"],
+        "hint": "先观察需要保留哪些列，再考虑换色和上下翻转。"
+      },
+      {
+        "id": "1.8",
+        "name": "海王星潮汐",
+        "difficulty": "进阶",
+        "initial": ["CRY", "YYC", "RCR", "CC"],
+        "target": ["RYRCR", "CRRYRY", "RCRR", "CRCR"],
+        "hint": "先观察需要保留哪些列，再考虑换色和上下翻转。"
+      },
+      {
+        "id": "1.9",
+        "name": "星际回声",
+        "difficulty": "挑战",
+        "initial": ["YCC", "CRR", "CYR", "RYC"],
+        "target": ["CRCRRRY", "RRCR", "RRRYCR", "CRRRYR"],
+        "hint": "先观察需要保留哪些列，再考虑换色和上下翻转。"
       }
     ]
   },
@@ -128,6 +208,46 @@
         "difficulty": "挑战",
         "initial": ["B", "O", "O", "Y", "Y", "Y", "O", "O", "B"],
         "target": ["Y", "Y", "YYYY", "Y", "Y"]
+      },
+      {
+        "id": "2.6",
+        "name": "砖墙转角",
+        "difficulty": "进阶",
+        "initial": ["Y", "Y", "B", "O", "O", "Y"],
+        "target": ["OOOOOO", "OO", "OO"],
+        "hint": "先合并还是先换色？相邻两列必须完全相同才能叠在一起。"
+      },
+      {
+        "id": "2.7",
+        "name": "长桥支柱",
+        "difficulty": "挑战",
+        "initial": ["B", "Y", "Y", "O", "B", "B"],
+        "target": ["OOOOOOY", "OY", "OOOOY"],
+        "hint": "先合并还是先换色？相邻两列必须完全相同才能叠在一起。"
+      },
+      {
+        "id": "2.8",
+        "name": "双塔剪影",
+        "difficulty": "挑战",
+        "initial": ["O", "Y", "Y", "B", "O", "O"],
+        "target": ["OB", "OOOOOOB", "OOB"],
+        "hint": "先合并还是先换色？相邻两列必须完全相同才能叠在一起。"
+      },
+      {
+        "id": "2.9",
+        "name": "庭院围墙",
+        "difficulty": "进阶",
+        "initial": ["Y", "B", "B", "Y", "O", "O"],
+        "target": ["OOOOOOOO", "OO"],
+        "hint": "先合并还是先换色？相邻两列必须完全相同才能叠在一起。"
+      },
+      {
+        "id": "2.10",
+        "name": "方块天际线",
+        "difficulty": "挑战",
+        "initial": ["B", "O", "O", "Y", "Y", "B"],
+        "target": ["OOY", "OOY", "OOOOOOY"],
+        "hint": "先合并还是先换色？相邻两列必须完全相同才能叠在一起。"
       }
     ]
   },
@@ -156,6 +276,46 @@
         "difficulty": "进阶",
         "initial": ["O", "OO", "OOO", "OOOO", "OOO", "OO", "O"],
         "target": ["OO", "OC", "OO", "OC", "OO", "OC", "OO"]
+      },
+      {
+        "id": "3.4",
+        "name": "石阶纹样",
+        "difficulty": "进阶",
+        "initial": ["COO", "CCO", "OC", "OO"],
+        "target": ["CCO", "CC", "COC", "CC"],
+        "hint": "注意两块橙与一块青的关系，再观察最上面的青块。"
+      },
+      {
+        "id": "3.5",
+        "name": "青橙织锦",
+        "difficulty": "挑战",
+        "initial": ["OOO", "CO", "CC", "OOC"],
+        "target": ["OCOCOC", "OCOO", "OCOC", "OCOCOOOC"],
+        "hint": "注意两块橙与一块青的关系，再观察最上面的青块。"
+      },
+      {
+        "id": "3.6",
+        "name": "回廊窗格",
+        "difficulty": "挑战",
+        "initial": ["C", "OO", "CCO", "COO"],
+        "target": ["OOOC", "OOC", "OOC", "OOOO"],
+        "hint": "注意两块橙与一块青的关系，再观察最上面的青块。"
+      },
+      {
+        "id": "3.7",
+        "name": "屋檐拼花",
+        "difficulty": "进阶",
+        "initial": ["OCC", "OOO", "CO", "CC"],
+        "target": ["CCC", "CCC", "CO", "CC"],
+        "hint": "注意两块橙与一块青的关系，再观察最上面的青块。"
+      },
+      {
+        "id": "3.8",
+        "name": "镜面棋盘",
+        "difficulty": "挑战",
+        "initial": ["CCO", "COOC", "OO", "OC"],
+        "target": ["OCOC", "OCOCOCOC", "OCOC", "OCOOOC"],
+        "hint": "注意两块橙与一块青的关系，再观察最上面的青块。"
       }
     ]
   },
@@ -205,6 +365,46 @@
         "difficulty": "挑战",
         "initial": ["BBRR", "BBBC", "BYYY", "BBBR", "BBCC", "BBYY"],
         "target": ["BCCC", "BBCC", "BBCC", "BBBC", "BBBC", "BBCC"]
+      },
+      {
+        "id": "4.6",
+        "name": "彩色车队",
+        "difficulty": "进阶",
+        "initial": ["YR", "CC", "RY", "CR", "YY"],
+        "target": ["YY", "RR", "RR", "YR", "RR"],
+        "hint": "分组保留各组内部的顺序，可以先换色再分组。"
+      },
+      {
+        "id": "4.7",
+        "name": "交错队列",
+        "difficulty": "挑战",
+        "initial": ["CR", "YY", "RR", "CY", "RC"],
+        "target": ["CC", "CC", "YC", "YC", "CY"],
+        "hint": "分组保留各组内部的顺序，可以先换色再分组。"
+      },
+      {
+        "id": "4.8",
+        "name": "三色书架",
+        "difficulty": "挑战",
+        "initial": ["RCY", "CCC", "RRY", "YCR", "YYY"],
+        "target": ["RRR", "CRC", "CCC", "CRC", "CCC"],
+        "hint": "分组保留各组内部的顺序，可以先换色再分组。"
+      },
+      {
+        "id": "4.9",
+        "name": "小岛群落",
+        "difficulty": "进阶",
+        "initial": ["BY", "RR", "BC", "YY", "CR"],
+        "target": ["BY", "BR", "RR", "RR", "YR"],
+        "hint": "分组保留各组内部的顺序，可以先换色再分组。"
+      },
+      {
+        "id": "4.10",
+        "name": "山谷归队",
+        "difficulty": "挑战",
+        "initial": ["BBY", "BRC", "BRR", "BCC", "BYR"],
+        "target": ["BYY", "BBC", "BCY", "BCC", "BCC"],
+        "hint": "分组保留各组内部的顺序，可以先换色再分组。"
       }
     ]
   },
@@ -240,6 +440,46 @@
         "difficulty": "挑战",
         "initial": ["OOO", "BOO", "OBO", "BBO", "OOB", "BOB", "OBB", "BBB"],
         "target": ["OOB", "OBO", "OOB", "OBO", "OOB", "OBO", "OOB", "OBO"]
+      },
+      {
+        "id": "5.5",
+        "name": "循环计数",
+        "difficulty": "进阶",
+        "initial": ["BOO", "OBO", "BBO", "OOB", "BOB"],
+        "target": ["BBO", "OOO", "BBB", "OOO", "BBO"],
+        "hint": "所有计算只保留低三位。筛选发生在计算之前还是之后？"
+      },
+      {
+        "id": "5.6",
+        "name": "偶数列车",
+        "difficulty": "挑战",
+        "initial": ["BBB", "OOO", "OBB", "BOO", "OBO"],
+        "target": ["OOB", "OOO", "OOO"],
+        "hint": "所有计算只保留低三位。筛选发生在计算之前还是之后？"
+      },
+      {
+        "id": "5.7",
+        "name": "溢出回环",
+        "difficulty": "挑战",
+        "initial": ["OOB", "BOO", "BBB", "BBO", "OOO"],
+        "target": ["OBO", "BBB", "BBB", "BBB", "OBO"],
+        "hint": "所有计算只保留低三位。筛选发生在计算之前还是之后？"
+      },
+      {
+        "id": "5.8",
+        "name": "平方筛选",
+        "difficulty": "进阶",
+        "initial": ["BOB", "OBB", "BBO", "OOO", "OOB"],
+        "target": ["OOB", "OOO"],
+        "hint": "所有计算只保留低三位。筛选发生在计算之前还是之后？"
+      },
+      {
+        "id": "5.9",
+        "name": "三位回声",
+        "difficulty": "挑战",
+        "initial": ["OBO", "BBB", "BOO", "BOB", "OBB"],
+        "target": ["OOB", "OBO", "OBO", "OBO", "OOB"],
+        "hint": "所有计算只保留低三位。筛选发生在计算之前还是之后？"
       }
     ]
   }

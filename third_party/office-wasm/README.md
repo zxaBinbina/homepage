@@ -2,7 +2,7 @@
 
 独立 iframe 程序基于 [unestgroup/office-wasm-viewer 0.2.0](https://github.com/unestgroup/office-wasm-viewer/tree/34b8235)（AGPL-3.0-or-later）；主站只使用 [office-wasm-sdk 0.1.0](https://github.com/unestgroup/office-wasm-sdk/tree/390bcc8) 的 Apache-2.0 消息桥。它读取实际 DOCX / XLSX / PPTX 字节，经 x2t.wasm 转成 Office 内部格式，由 ONLYOFFICE 原生文档、电子表格、演示文稿引擎绘制。
 
-主站 `https://zxabinbina.cc.cd` 嵌入同一 Workers 构建的 `https://homepage.zxabinbina.workers.dev/office-viewer/v0.2.0/`。本地开发与预览在 `localhost` 和 `127.0.0.1` 之间切换来源、复用同一端口。可用公开的 `VITE_OFFICE_VIEWER_ORIGIN` 覆盖来源；该来源必须托管本构建的资源，与主站来源不同。
+主站 `https://zxabinbina.top` 嵌入同一 Workers 构建的 `https://homepage.zxabinbina.workers.dev/office-viewer/v0.2.0/`。本地开发与预览在 `localhost` 和 `127.0.0.1` 之间切换来源、复用同一端口。可用公开的 `VITE_OFFICE_VIEWER_ORIGIN` 覆盖来源；该来源必须托管本构建的资源，与主站来源不同。
 
 ## 固定上游与许可
 

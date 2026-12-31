@@ -36,7 +36,7 @@ class Document(HTMLParser):
 
 
 root = Path('dist')
-base = os.environ.get('SITE_URL', 'https://zxabinbina.cc.cd/').rstrip('/') + '/'
+base = os.environ.get('SITE_URL', 'https://zxabinbina.top/').rstrip('/') + '/'
 sitemap = ET.parse(root / 'sitemap.xml')
 urls = [node.text for node in sitemap.findall('{*}url/{*}loc')]
 assert len(urls) == len(set(urls)), 'Duplicate sitemap URLs'

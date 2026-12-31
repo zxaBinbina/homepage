@@ -31,9 +31,9 @@ with sync_playwright() as playwright:
     expect(page).to_have_title("SPTL · SPlayer 任务栏歌词")
     expect(page.locator(".sptl-header")).to_be_visible()
     assert page.evaluate("window.sptlNavigationProbe"), "Navigation replaced the document"
-    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", "https://zxabinbina.cc.cd/projects/SPTL")
+    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", "https://zxabinbina.top/projects/SPTL")
     expect(page.locator('link[rel="icon"]')).to_have_attribute("href", "/images/sptl.png")
-    expect(page.locator('meta[property="og:image"]')).to_have_attribute("content", "https://zxabinbina.cc.cd/images/sptl-share.png")
+    expect(page.locator('meta[property="og:image"]')).to_have_attribute("content", "https://zxabinbina.top/images/sptl-share.png")
     expect(page.locator('a[href^="mailto:"], a[href="/project"], .sptl-header a[href="/"]')).to_have_count(0)
     expect(page.locator('footer .brand')).to_have_attribute('href', '/')
     assert "zxabinbina@mcyzw.top" not in page.locator("body").inner_text()
@@ -44,7 +44,7 @@ with sync_playwright() as playwright:
         copy.querySelectorAll('pre').forEach(command => command.remove())
         return copy.textContent
     }""")
-    assert "https://zxabinbina.cc.cd/projects/SPTL" not in text_without_commands
+    assert "https://zxabinbina.top/projects/SPTL" not in text_without_commands
     page.go_back()
     expect(page).to_have_title("项目目录 · a彬彬a")
     expect(page.locator('link[rel="icon"]')).to_have_attribute("href", "/favicon.svg")
@@ -146,7 +146,7 @@ with sync_playwright() as playwright:
     assert recording.evaluate("video => video.paused"), "Offscreen video must pause"
     page.get_by_role("button", name="复制安装命令").click()
     expect(page.locator(".sptl-copy-status")).to_have_text("安装命令已复制")
-    command = "curl -fsSL 'https://zxabinbina.cc.cd/projects/SPTL/install.sh' | sh"
+    command = "curl -fsSL 'https://zxabinbina.top/projects/SPTL/install.sh' | sh"
     assert page.evaluate("navigator.clipboard.readText()") == command
     assert page.locator(".sptl-feature-photo img").evaluate_all("images => images.every(image => new URL(image.src).pathname.startsWith('/images/sptl/'))")
     for theme in ("dark", "light"):

@@ -5,6 +5,7 @@ import SiteHeader from './components/SiteHeader.vue'
 import ProjectHeader from './rdp/components/ProjectHeader.vue'
 import GazeHeader from './gaze/components/GazeHeader.vue'
 import SptlHeader from './sptl/SptlHeader.vue'
+import DomainMoveNotice from './components/DomainMoveNotice.vue'
 import AnimatedCursor from './components/AnimatedCursor.vue'
 import FestivalLayer from './festival/FestivalLayer.vue'
 import './rdp/style.css'
@@ -15,6 +16,7 @@ import { isToolId } from './tools/catalog'
 import { isBookPage } from './books/catalog'
 import { useLanguage } from './composables/useLanguage'
 import { useFrameLanguage } from './i18n/useFrameLanguage'
+defineProps<{ moved?: boolean }>()
 useFrameLanguage()
 const { language, t } = useLanguage()
 const route = useRoute()
@@ -69,6 +71,7 @@ function releasePageHeight() {
 }
 </script>
 <template>
+  <DomainMoveNotice v-if="moved" />
   <FestivalLayer />
   <AnimatedCursor />
   <a class="skip-link" href="#main" :lang="language">{{ t('跳至内容', 'Skip to content') }}</a>

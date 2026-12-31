@@ -22,7 +22,7 @@
 在 KDE 桌面终端运行，无需 sudo：
 
 ```sh
-curl -fsSL 'https://zxabinbina.cc.cd/projects/SPTL/install.sh' | sh
+curl -fsSL 'https://zxabinbina.top/projects/SPTL/install.sh' | sh
 ```
 
 每次读取 SPTL 仓库的最新公开正式 Release。API 不可用时跟随同一仓库的

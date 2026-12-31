@@ -44,7 +44,7 @@ const releaseDate = computed(() => {
 })
 const installerUrl = new URL(
   sptlProject.installer,
-  import.meta.env.SITE_URL || 'https://zxabinbina.cc.cd/',
+  import.meta.env.SITE_URL || 'https://zxabinbina.top/',
 ).href
 const installCommand = `curl -fsSL '${installerUrl.replaceAll("'", "'\\''")}' | sh`
 let copyTimer: ReturnType<typeof setTimeout> | undefined

@@ -39,7 +39,7 @@ function viewerUrl() {
     origin.hostname = location.hostname === 'localhost' ? '127.0.0.1' : 'localhost'
     origin.port = location.port
   }
-  if (!configured && origin.origin === location.origin) origin.href = 'https://zxabinbina.cc.cd'
+  if (!configured && origin.origin === location.origin) origin.href = 'https://zxabinbina.top'
   if (origin.origin === location.origin) throw new Error('预览来源需要与主页使用不同地址。')
   if (origin.protocol !== 'https:' && !['127.0.0.1', 'localhost'].includes(origin.hostname))
     throw new Error('预览来源需要使用 HTTPS。')

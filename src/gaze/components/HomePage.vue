@@ -126,7 +126,7 @@ const forks = [
       <p class="gaze-eyebrow">INSTALL / 一键安装</p>
       <h2>一条命令，装好一切。</h2>
       <CodeBlock
-        code="curl -fsSL https://zxabinbina.cc.cd/projects/gaze/install.sh | sh"
+        code="curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh"
         language="bash"
         copy-label="复制一键安装命令"
       />

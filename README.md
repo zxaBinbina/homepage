@@ -4,7 +4,7 @@
 
 这是 a彬彬a（zxabinbina）的个人主页，展示开发项目、Minecraft 悠哉世界和日常热爱。使用 Vue 3、Vue Router、TypeScript 与 Vite 构建，以原生 CSS 实现布局、主题和动效，通用图标来自 Lucide。
 
-[访问主页](https://zxabinbina.cc.cd/) · [设计规范](DESIGN.md) · [协作约定](AGENTS.md)
+[访问主页](https://zxabinbina.top/) · [设计规范](DESIGN.md) · [协作约定](AGENTS.md)
 
 ![主页 Minecraft 主视觉：蓝天下的方块雕像](public/images/share-cover.jpg)
 
@@ -58,7 +58,7 @@
 
 共享页脚在版权声明左侧显示当前访客的公网 IP 与归属地，例如 `192.0.2.1 · 来自 中国 Fujian Sanming`，中点前后各保留一个空格。访客信息与版权声明之间、版权声明与备案之间均使用细竖线分隔，萌备案链接使用新版静态地址 [萌ICP备20264016号](https://icp.gov.moe/20264016.html)。`/api/visitor` 直接读取 Cloudflare 提供的连接地址与国家、省份、城市信息，国家名称使用中文，不调用额外的 IP 查询服务，也不保存访客地址；站内切换复用本次查询结果，刷新页面重新读取。归属地缺失时显示「归属地未知」，请求失败时可重试。本地开发与构建预览显示实际连接地址，不模拟地区。
 
-访问 `https://zxabinbina.cc.cd/project`（规范地址 `/project`）可查看全部已公开项目，支持按名称、简介、仓库原名、所属账号或技术栈搜索。列表与个人主页复用 `src/content.ts` 的项目数据和 `src/components/ProjectCard.vue` 卡片组件，统一图标、透视图片、文字标签与悬停效果；目录展示完整列表，首页通过 `featured` 标记展示六个精选项目。2026-11-26 核对了 [个人仓库](https://github.com/zxaBinbina?tab=repositories) 和 [组织仓库](https://github.com/orgs/Youzai-World-Team/repositories)，补入万象浏览器扩展和万象同步服务，共收录 12 个项目（个人 5 个、组织 7 个）。万象卡片使用 [项目官方图标](https://github.com/zxaBinbina/myriad/blob/main/docs/logo.svg)。保留开发分支，排除本站 `homepage` 项目、个人自我介绍与组织 `.github` 等资料仓库。列表为本地维护快照，不在访客打开页面时请求 GitHub；更新时同时维护 `repository`、用途说明和 `projectCatalog.checkedAt`。页面模板位于 `src/ProjectDirectory.vue`，沿用个人主页主题、图标和萌备页脚；从主页导航「项目」或项目区「查看全部项目」进入。主页与目录页共用 `src/components/SiteHeader.vue` 完整导航，包含主题、音乐、GitHub、联系与移动菜单；桌面与移动导航均提供「首页」（`/`）、「项目」（`/project`）、「工具」（`/tool`）、「游戏」（`/game`）、「书架」（`/book`）、「悠哉世界」（`https://mcyzw.top`）和联系入口（保留主页锚点）。发布完整构建产物即可上线。
+访问 `https://zxabinbina.top/project`（规范地址 `/project`）可查看全部已公开项目，支持按名称、简介、仓库原名、所属账号或技术栈搜索。列表与个人主页复用 `src/content.ts` 的项目数据和 `src/components/ProjectCard.vue` 卡片组件，统一图标、透视图片、文字标签与悬停效果；目录展示完整列表，首页通过 `featured` 标记展示六个精选项目。2026-11-26 核对了 [个人仓库](https://github.com/zxaBinbina?tab=repositories) 和 [组织仓库](https://github.com/orgs/Youzai-World-Team/repositories)，补入万象浏览器扩展和万象同步服务，共收录 12 个项目（个人 5 个、组织 7 个）。万象卡片使用 [项目官方图标](https://github.com/zxaBinbina/myriad/blob/main/docs/logo.svg)。保留开发分支，排除本站 `homepage` 项目、个人自我介绍与组织 `.github` 等资料仓库。列表为本地维护快照，不在访客打开页面时请求 GitHub；更新时同时维护 `repository`、用途说明和 `projectCatalog.checkedAt`。页面模板位于 `src/ProjectDirectory.vue`，沿用个人主页主题、图标和萌备页脚；从主页导航「项目」或项目区「查看全部项目」进入。主页与目录页共用 `src/components/SiteHeader.vue` 完整导航，包含主题、音乐、GitHub、联系与移动菜单；桌面与移动导航均提供「首页」（`/`）、「项目」（`/project`）、「工具」（`/tool`）、「游戏」（`/game`）、「书架」（`/book`）、「悠哉世界」（`https://mcyzw.top`）和联系入口（保留主页锚点）。发布完整构建产物即可上线。
 
 ## SPTL 任务栏歌词
 
@@ -105,7 +105,7 @@
 
 ## 小游戏
 
-访问 `https://zxabinbina.cc.cd/game`，或点击桌面 / 移动导航中的「游戏」，进入小游戏目录。游戏沿用本站深浅主题与共用导航、页脚，无需登录或安装。可按益智解谜、棋牌对弈、休闲街机、动作冒险、体育竞速或策略塔防筛选；分类链接可以直接分享。
+访问 `https://zxabinbina.top/game`，或点击桌面 / 移动导航中的「游戏」，进入小游戏目录。游戏沿用本站深浅主题与共用导航、页脚，无需登录或安装。可按益智解谜、棋牌对弈、休闲街机、动作冒险、体育竞速或策略塔防筛选；分类链接可以直接分享。
 
 | 游戏           | 地址                     | 玩法与操作                                                                                                |
 | -------------- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -125,10 +125,10 @@
 | 国际象棋       | `/games/chess`           | 白方先行，合法落点、将军 / 将死、逼和；王车易位、吃过路兵与四种升变选择                                   |
 | 围棋           | `/games/go`              | 9 × 9 棋盘，黑方先行；气与提子、自杀禁着、全局同形禁着、停一手与死子核对后数子                            |
 | 八球台球       | `/games/billiards`       | 摆放白球、瞄准蓄力、全色 / 花色分组与本地电脑；清完目标球后打黑八，支持朋友联机、触控、键盘、暂停与全屏   |
-| 方块编排       | `/games/cube-composer`   | 编排换色、堆叠与分组指令，复现目标图案；六章 25 关，支持键盘点选与触屏                                    |
-| 飞剑追影       | `/games/stolen-sword`    | 手绘动作闯关，拖拽瞄准、反向冲刺；支持鼠标与触屏、暂停和网页全屏                                          |
-| 冰面泊位       | `/games/drift-dock`      | 滑行、染色、借助石块和传送门，把方块送入同色泊位；六章 124 关，支持触屏和键盘                             |
-| 四元素塔防     | `/games/elematter`       | 用碎片建造、升级或回收四元素塔，利用克制守住波次；支持触控、调速和全屏                                    |
+| 方块编排       | `/games/cube-composer`   | 编排换色、堆叠与分组指令，复现目标图案；六章 55 关（新增 30 关），支持键盘点选与触屏                      |
+| 飞剑追影       | `/games/stolen-sword`    | 手绘动作闯关，六章旅程含新增「竹影」「回澜」共 12 轮战斗；拖拽冲刺、触屏、暂停和全屏                      |
+| 冰面泊位       | `/games/drift-dock`      | 滑行、染色、借助石块和传送门，把方块送入同色泊位；七章 148 关（新增 24 关），支持触屏和键盘               |
+| 四元素塔防     | `/games/elematter`       | 用碎片建造、升级或回收四元素塔，利用克制守住 40 波（新增 20 波）；支持触控、调速和全屏                    |
 | 贪吃虫         | `/games/eworm`           | 参考 eWorm 实现的 3D 街机游戏，连续转向、冲刺、连击、升级与道具；支持键鼠和触屏                           |
 | 单色赛车       | `/games/monochrome-race` | 四车道像素赛道，左右转向闪避车流；支持键盘、方向按钮、暂停和全屏                                          |
 | Saltline 盐线  | `/games/saltline`        | 雨港中的第一人称任务 / 坚守模式；键鼠、触屏、手柄与保留对局的网页全屏                                     |
@@ -140,6 +140,8 @@
 联机状态栏常驻显示回合、剩余时间、聊天未读和待答复申请，最后 10 秒、5 秒提升提醒强度；超时代操作、申请结果等保留在「最近事件」中，刷新后仍可回看。聊天收到新消息时显示摘要，翻看旧消息不会被强制滚到底部。网页全屏保持按钮和消息的正常尺寸，横屏将聊天放在游戏侧面。
 
 **来自 GitHub 的开源游戏**包含方块编排（Cube Composer）、飞剑追影（Stolen Sword）、冰面泊位（Drift Dock）、四元素塔防（Elematter）、单色赛车（F1 Race Monochrome）和汉兜猜成语（Handle，玩法与成语数据来自 Anthony Fu 的开源项目）。各游戏提供中文玩法说明，冰面泊位、飞剑追影和四元素塔防的游戏内文字也已汉化。原作、音效署名、固定版本及验证方式见 [GitHub 游戏来源](third_party/github-games/README.md)。
+
+方块编排在原有六章各补充五题；冰面泊位在原作后追加「晨光新港」，依次练习挡路、石块、染色与传送门；飞剑追影在水岸与山间之间插入「竹影」「回澜」，复用水岸场景并重新编排敌阵；四元素塔防保留前 20 波，后续加入双元素夹击、组合首领与四元素终战。扩展数据维护在 `src/games/cubeComposerLevels.json`、`src/games/arcade/driftDockLevels.json`、`src/games/stolen-sword/extraStages.js` 与 `src/games/arcade/elematterWaves.json`，上游源码快照保持原样。`node scripts/check-games.mjs` 验证全部编排谜题和新泊位的可解性、三星步数及波次数据；构建后执行 `python3 scripts/check-game-levels.py` 验证新内容、章节衔接与塔防完整通关。
 
 **贪吃虫**参考 [eWorm](https://eworm.com/zh-cn/) 的公开玩法，以本站代码实现规则和程序化 3D 场景。Three.js 随本站构建并按需加载，游玩需要支持 WebGL 2 的浏览器。Three.js 使用 [MIT 许可](public/licenses/three.txt)。本次访问期间保留最佳成绩，游戏数据只在当前页面内维护。回归检查见 `scripts/check-eworm.mjs` 和 `scripts/check-eworm-browser.py`。
 
@@ -213,9 +215,9 @@
 
 ## RDP Access Auth 官网与 Wiki
 
-- 官网：`https://zxabinbina.cc.cd/projects/rdp-access-auth`
-- Wiki：`https://zxabinbina.cc.cd/projects/rdp-access-auth/wiki`
-- 下载：`https://zxabinbina.cc.cd/projects/rdp-access-auth/downloads`
+- 官网：`https://zxabinbina.top/projects/rdp-access-auth`
+- Wiki：`https://zxabinbina.top/projects/rdp-access-auth/wiki`
+- 下载：`https://zxabinbina.top/projects/rdp-access-auth/downloads`
 
 主页的 RDP 项目卡片进入官网。项目导航提供自动读取 GitHub Releases 的下载页；Wiki 提供 RPM / DEB 安装、浏览器或终端部署向导、Turnstile 配置、维护与排错；源码入口保留给开发和构建发行版的维护者。
 
@@ -227,7 +229,7 @@ Wiki 按「开始部署、使用与维护、了解项目」组织内容，提供
 
 ## Gaze 中文官网与发行消息
 
-官网地址为 `https://zxabinbina.cc.cd/projects/gaze`。首页及指南介绍独立版本 `v0.5.1`：补齐认证成功、确认、错误和安装提示的汉化，保持原有排版，上游基础为 `cc74790`。下载入口使用 GitHub 最新发行页；八份压缩包按发行版与架构区分，每份保留七个组件。标准包与 Fedora 44 专用 KRDP 私有修复库的范围分别说明。
+官网地址为 `https://zxabinbina.top/projects/gaze`。首页及指南介绍独立版本 `v0.5.1`：补齐认证成功、确认、错误和安装提示的汉化，保持原有排版，上游基础为 `cc74790`。下载入口使用 GitHub 最新发行页；八份压缩包按发行版与架构区分，每份保留七个组件。标准包与 Fedora 44 专用 KRDP 私有修复库的范围分别说明。
 
 更新发行版时同步 `src/gaze/components/HomePage.vue` 的消息、`src/gaze/content/guide/installation.md` 与 `getting-started.md`，以及 `src/gaze/catalog.ts` 的摘要。`public/projects/gaze/install.sh` 从最新 Release 按系统版本与 CPU 架构选择压缩包，显示组件菜单，以桌面检测结果标注推荐，由用户选择 GUI 与桌面集成；最后一项为「不安装 GUI，仅安装命令行」。验证两层 SHA256 后安装所选包；暂无适配时停止并链接安装指南。不要退回按扩展名扫描旧 Release 的方式，以免混装不同系统的包。安装器同时支持独立版本标签（如 `v0.5.1`）和历史 `-zh` 标签。`--dry-run` 只检查匹配结果，`--profile=cli` 等方案用于明确指定非交互安装组件，`--yes` 不代选。
 
@@ -288,6 +290,8 @@ npx prettier --check README.md AGENTS.md DESIGN.md
 
 Cloudflare Workers 使用根目录 `wrangler.toml`：`dist` 为静态资源，`worker/index.ts` 提供 API 和联机房间，原 `GAME_EXPERIENCE` KV 保留。运行 `npm run deploy` 构建并发布；也可通过 Workers Builds 连接默认分支自动发布。SQLite Durable Objects 支持免费套餐，不需要 R2、银行卡或付费服务。首次从 Pages 切换域名及 Turnstile 配置见 [联机与部署说明](docs/game-rooms.md#正式配置与迁移)，歌词行为见音乐文档。
 
+旧站 `zxabinbina.cc.cd` 的 HTTP 和 HTTPS 请求由独立的重定向 Worker 转至 `zxabinbina.top`，保留路径和查询参数。浏览器打开网页时会见到搬迁提示，刷新或直接访问新站时不再显示。维护重定向可运行 `npx wrangler deploy --config wrangler.redirect.toml`。万象 API 和 Agent Daily 已绑定各自的新域名，旧 API 地址继续服务已配置的客户端。
+
 站点分享配置和 `SITE_URL` 用法见 [docs/sharing.md](docs/sharing.md)。构建自动生成搜索引擎使用的 `sitemap.xml`、`robots.txt`、页面 JSON-LD 结构化数据及 `noindex` 错误页；保持原有 Vue 正文加载与动画。部署后可向搜索引擎站长平台提交 `/sitemap.xml`。
 
 ## 文档
@@ -325,6 +329,6 @@ Freemium、jaywcjlove/tools 与固定 MIT 发布版的 XCPDF V7.3 采用 MIT 许
 
 进入时主页导航自动收起，鼠标移到顶端或键盘焦点进入导航时显示；网易云音乐入口照常显示，进入时不主动暂停，站内切换时保留播放器实例、曲目、进度与播放状态，行为与其他页面一致。宽度不超过 760px 时只显示手机提示页，不加载桌面组件。
 
-公开 Worker 默认 `https://myriad.zxabinbina.cc.cd`，可用 `VITE_MYRIAD_PUBLIC_API` 调整，仅访问免费公开接口。core 0.1.0 与 UI 0.1.1 已公开发布，主页使用正式 npm 版本，执行 npm ci 即可独立安装，不需要相邻 myriad 仓库。开发共享包时可临时换用 file: 引用，并先在 myriad 执行 npm run build:packages；不要将本地路径依赖推送到部署分支。
+公开 Worker 默认 `https://myriad.zxabinbina.top`，可用 `VITE_MYRIAD_PUBLIC_API` 调整，仅访问免费公开接口。core 0.1.0 与 UI 0.1.1 已公开发布，主页使用正式 npm 版本，执行 npm ci 即可独立安装，不需要相邻 myriad 仓库。开发共享包时可临时换用 file: 引用，并先在 myriad 执行 npm run build:packages；不要将本地路径依赖推送到部署分支。
 
 验收：构建后运行 `HOMEPAGE_TEST_URL=http://127.0.0.1:4173 python3 scripts/check-myriad.py`，并运行导航、主题、加载回归。

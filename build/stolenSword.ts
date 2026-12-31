@@ -22,10 +22,21 @@ async function runtimeDocument(watch: (path: string) => void) {
           onLoad(
             {
               filter:
-                /github-games\/stolen-sword\/src\/(state|helper\/(sound|graphic)|stages\/stage[1-4])\.js$/,
+                /github-games\/stolen-sword\/src\/(state|helper\/(sound|graphic)|stages\/(index|stage[1-4]))\.js$/,
             },
             ({ path }) => {
               const source = readFileSync(path, 'utf8')
+              if (path.endsWith('/stages/index.js')) {
+                const stages = JSON.stringify(resolve('src/games/stolen-sword/extraStages.js'))
+                return {
+                  contents: source
+                    .replace(
+                      'export default [',
+                      `import extraStages from ${stages};\nexport default [`,
+                    )
+                    .replace('  stage4', '  ...extraStages,\n  stage4'),
+                }
+              }
               // Keep checkpoints for the lifetime of the frame. Sandbox storage is opaque.
               if (path.endsWith('/state.js')) {
                 return {

@@ -61,7 +61,7 @@ python3 scripts/check-game-rooms-feedback.py
 
 ## 正式配置与迁移
 
-1. 创建免费 Turnstile 小组件，允许 `zxabinbina.cc.cd`；如需从默认 Workers 地址联机，也加入 `homepage.zxabinbina.workers.dev`。
+1. 创建免费 Turnstile 小组件，允许 `zxabinbina.top`；如需从默认 Workers 地址联机，也加入 `homepage.zxabinbina.workers.dev`。
 2. 将公开 Site Key 放入 `wrangler.toml` 的 `[vars]`，变量名 `TURNSTILE_SITE_KEY`。Secret Key 通过 Cloudflare Worker Secrets 或本地隐藏输入配置，不写入仓库：
 
    ```bash
@@ -69,7 +69,7 @@ python3 scripts/check-game-rooms-feedback.py
    ```
 
 3. 配置已保留 `GAME_EXPERIENCE` KV，并登记两个 SQLite Durable Object 类；部署时自动创建房间 namespace。不要改为付费限定的旧式 KV Durable Objects。
-4. 本站现有 DNS 记录受 Pages 管理，Cloudflare 不允许直接覆盖为 Workers 自定义域名，因此使用 `zxabinbina.cc.cd/*` Workers 路由接管所有站内请求。保留现有代理 DNS 和原 Pages 项目作为回退；代码、静态资源和 API 均由 `homepage` Worker 提供。部署时由 `wrangler.toml` 维护该路由：
+4. 主站通过 Workers 自定义域名 `zxabinbina.top` 提供静态资源和 API，域名绑定由 `wrangler.toml` 维护：
 
    ```bash
    npm run deploy
@@ -77,8 +77,8 @@ python3 scripts/check-game-rooms-feedback.py
 
 5. 在 Workers Builds 连接 Git 仓库默认分支，构建命令 `npm run build`、部署命令 `npx wrangler deploy`。歌单同步提交会触发该集成。
 
-主站域名不变。Office 引擎在同一 Workers 项目的独立来源 `homepage.zxabinbina.workers.dev` 中运行；保留 `workers_dev = true`，或指定另一个托管本构建的独立来源。`_headers`、`_redirects` 与 `404.html` 随资源发布；已注册页面保持无末尾斜线，Office 目录的 `index.html` 使用自然末尾斜线。
+Office 引擎在同一 Workers 项目的独立来源 `homepage.zxabinbina.workers.dev` 中运行；保留 `workers_dev = true`，或指定另一个托管本构建的独立来源。`_headers`、`_redirects` 与 `404.html` 随资源发布；已注册页面保持无末尾斜线，Office 目录的 `index.html` 使用自然末尾斜线。
 
 首次上线需检查真实 Turnstile、正式建房 / 入房、两台设备对局和重连。正式密钥尚未提供时，代码与本地测试完成不表示生产域名已经切换。
 
-可用 `HOMEPAGE_TEST_URL=https://zxabinbina.cc.cd python3 scripts/check-live-game-rooms.py` 验证真实 Turnstile、双玩家同步、悔棋、聊天与重连；该检查不会模拟安全验证。若受自动化浏览器检测影响，可在有桌面会话时使用 `HOMEPAGE_NATIVE_BROWSER=1` 启动独立的常规 Chrome，再由测试连接本地调试端口，测试后关闭并清理临时浏览器资料。
+可用 `HOMEPAGE_TEST_URL=https://zxabinbina.top python3 scripts/check-live-game-rooms.py` 验证真实 Turnstile、双玩家同步、悔棋、聊天与重连；该检查不会模拟安全验证。若受自动化浏览器检测影响，可在有桌面会话时使用 `HOMEPAGE_NATIVE_BROWSER=1` 启动独立的常规 Chrome，再由测试连接本地调试端口，测试后关闭并清理临时浏览器资料。

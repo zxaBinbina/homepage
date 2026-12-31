@@ -123,7 +123,7 @@ with sync_playwright() as p:
         # Raw HTML is useful to crawlers without client JavaScript.
         html = context.request.get(base + tool['path']).text()
         assert tool['name'] + ' · 网页工具 · a彬彬a' in html
-        assert f'href="https://zxabinbina.cc.cd{tool["path"]}"' in html
+        assert f'href="https://zxabinbina.top{tool["path"]}"' in html
         print('PASS', tool['id'], flush=True)
 
     open_tool('json-formatter')

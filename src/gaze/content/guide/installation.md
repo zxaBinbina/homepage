@@ -8,7 +8,7 @@
 ## 中文版安装：一键命令（推荐）
 
 ```bash
-curl -fsSL https://zxabinbina.cc.cd/projects/gaze/install.sh | sh
+curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh
 ```
 
 脚本根据系统版本与 CPU 架构匹配下载包，显示当前桌面，再展示安装菜单。**桌面检测只用于在对应选项旁标注「推荐」，最终由你选择**；无法识别桌面时也会展示相同菜单：
@@ -28,13 +28,13 @@ curl -fsSL https://zxabinbina.cc.cd/projects/gaze/install.sh | sh
 桌面变量缺失时，脚本从当前用户的图形登录会话读取桌面信息。普通 `curl … | sh` 调用直接显示菜单，并从终端读取选择，无需先运行其他命令。`--yes` 不会代选桌面；无人值守时通过 `--profile=kde/gnome/cinnamon/hyprlock/omarchy/gui/cli` 明确指定方案，例如仅安装命令行：
 
 ```bash
-curl -fsSL https://zxabinbina.cc.cd/projects/gaze/install.sh | sh -s -- --profile=cli
+curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh -s -- --profile=cli
 ```
 
 可传入 `--no-pam` 跳过 PAM 配置。排查匹配问题时也可使用可选的 `--dry-run`；它只显示检测和匹配结果，不选择组件、不安装软件或改动 PAM：
 
 ```bash
-curl -fsSL https://zxabinbina.cc.cd/projects/gaze/install.sh | sh -s -- --dry-run
+curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh -s -- --dry-run
 ```
 
 ## 中文版手动下载与升级

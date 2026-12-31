@@ -10,7 +10,7 @@ export const siteContent = {
   description:
     '你好，我是 a彬彬a（zxabinbina）。在代码与方块之间，创造一点不一样。探索我的开发项目与 Minecraft 悠哉世界服务器。',
   name: 'a彬彬a · 个人主页',
-  url: 'https://zxabinbina.cc.cd/',
+  url: 'https://zxabinbina.top/',
   image: 'images/share-cover.png',
   imageAlt: 'a彬彬a · 在代码与方块之间，创造一点不一样',
   imageType: 'image/png',

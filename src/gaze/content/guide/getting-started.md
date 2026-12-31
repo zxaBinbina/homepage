@@ -16,7 +16,7 @@
 `v0.5.1` 提供 GUI、CLI 与 PAM 的中文认证提示；认证成功时显示“人脸已验证。”[下载最新版](https://github.com/zxaBinbina/gaze-zh/releases/latest)。一键安装会匹配系统与 CPU 架构，显示安装菜单，并在检测到的桌面对应选项旁标注「推荐」。由你选择 GUI 与桌面集成，最后一项为「不安装 GUI，仅安装命令行」：
 
 ```bash
-curl -fsSL https://zxabinbina.cc.cd/projects/gaze/install.sh | sh
+curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh
 ```
 
 中文版自动安装支持 Fedora 44/45、Ubuntu 24.04 的 x86_64 与 ARM64，以及 Linux Mint 22、openSUSE Tumbleweed 的 x86_64。ARM 与 x86 下载包分别提供，脚本自动匹配。Arch 另提供手动下载压缩包。没有匹配包时会停止并提示参考安装指南，其他版本和架构可选择上游渠道。

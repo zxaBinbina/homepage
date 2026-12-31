@@ -6,8 +6,16 @@ workers_dev = true
 preview_urls = false
 
 [[routes]]
-pattern = "zxabinbina.cc.cd/*"
-zone_id = "b6876b19d9026b21b06f57ae0213f2c0"
+pattern = "zxabinbina.top"
+custom_domain = true
+
+[[routes]]
+pattern = "zxabinbina.us.ci"
+custom_domain = true
+
+[[routes]]
+pattern = "zxabinbina.cc.cd"
+custom_domain = true
 
 [assets]
 directory = "dist"
@@ -17,7 +25,7 @@ html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
 
 [vars]
-SITE_ORIGIN = "https://zxabinbina.cc.cd"
+SITE_ORIGIN = "https://zxabinbina.top"
 TURNSTILE_SITE_KEY = "0x4AAAAAAFLJE6GmOhrQYCZC"
 
 [[kv_namespaces]]

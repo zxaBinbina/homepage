@@ -226,7 +226,7 @@ with sync_playwright() as p:
     clean()
     html = context.request.get(base + '/tools/codex-jsonl-cleaner').text()
     assert 'Codex 对话加密字段清理 · 网页工具 · a彬彬a' in html
-    assert 'https://zxabinbina.cc.cd/tools/codex-jsonl-cleaner' in html
+    assert 'https://zxabinbina.top/tools/codex-jsonl-cleaner' in html
     assert not external, external
 
     # Browser identities include mobile devices that mimic desktop platforms.

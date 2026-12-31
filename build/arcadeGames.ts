@@ -47,8 +47,15 @@ async function arcadeDocument(id: ArcadeGameId, watch: (path: string) => void) {
             onLoad({ filter: /drift-dock\/src\/(main|storage|board|levels)\.js$/ }, ({ path }) => {
               const file = path.split('/').at(-1)!
               const source = read(path)
-              if (file === 'board.js' || file === 'levels.js')
-                return { contents: localizeDriftScript(file, source) }
+              if (file === 'board.js') return { contents: localizeDriftScript(file, source) }
+              if (file === 'levels.js') {
+                const extra = JSON.parse(read(`${adapterRoot}/driftDockLevels.json`))
+                return {
+                  contents:
+                    localizeDriftScript(file, source) +
+                    `\nCHAPTERS.push(${JSON.stringify(extra.chapter)});\nLEVELS.push(...${JSON.stringify(extra.levels)});`,
+                }
+              }
               const contents = path.endsWith('/storage.js')
                 ? source.replace('music: true', 'music: false')
                 : source
@@ -107,9 +114,13 @@ async function arcadeDocument(id: ArcadeGameId, watch: (path: string) => void) {
     body = `<div id="arena">${markup}</div><dialog id="result"><p role="status"></p><button>重新开始</button></dialog>`
     style = read(`${base}/src/css/main.css`) + '\n' + read(`${adapterRoot}/elematter.css`)
     licenses.push(read('public/licenses/jsfxr-apache-2.0.txt'))
-    const scripts = Array.from(source.matchAll(/<script src="([^"]+)">/g), ([, path]) =>
-      read(`${base}/src/${path}`),
-    )
+    const extraWaves = JSON.parse(read(`${adapterRoot}/elematterWaves.json`))
+    const scripts = Array.from(source.matchAll(/<script src="([^"]+)">/g), ([, path]) => {
+      const original = read(`${base}/src/${path}`)
+      return path === 'js/data/waves.js'
+        ? original + `\ng.data.waves.push(...${JSON.stringify(extraWaves)});`
+        : original
+    })
     script =
       scripts
         .join('\n;\n')

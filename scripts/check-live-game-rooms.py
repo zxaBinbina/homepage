@@ -10,7 +10,7 @@ import time
 import urllib.request
 from playwright.sync_api import sync_playwright, expect
 
-base = os.environ.get('HOMEPAGE_TEST_URL', 'https://zxabinbina.cc.cd').rstrip('/')
+base = os.environ.get('HOMEPAGE_TEST_URL', 'https://zxabinbina.top').rstrip('/')
 out = Path('artifacts/rooms/live')
 out.mkdir(parents=True, exist_ok=True)
 

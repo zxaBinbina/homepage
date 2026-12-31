@@ -1,0 +1,10 @@
+name = "homepage-domain-redirect"
+account_id = "8132f8d4a7abd8f167ca128689b18df0"
+main = "worker/domainRedirect.ts"
+compatibility_date = "2026-11-25"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "zxabinbina.cc.cd/*"
+zone_id = "b6876b19d9026b21b06f57ae0213f2c0"
