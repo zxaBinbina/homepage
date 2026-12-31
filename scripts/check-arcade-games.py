@@ -142,6 +142,51 @@ with sync_playwright() as p:
     expect(tower.locator('.d-wave')).to_contain_text('2 /')
     page.keyboard.press('Escape')
     expect(page.get_by_role('button', name='网页全屏', exact=True)).to_be_focused()
+    mode = page.get_by_label('游戏模式', exact=True)
+    expect(mode).to_have_value('campaign')
+    mode.select_option('endless')
+    expect(tower.locator('.d-wave')).to_have_text('0 / ∞')
+    expect(tower.locator('.d-fragments')).to_have_text('500')
+    expect(tower.locator('.t-wrap')).to_have_count(0)
+    tower.locator('.b-play').click()
+    expect(tower.locator('.d-wave')).to_have_text('1 / ∞')
+    tower.locator('.b-send').click()
+    expect(tower.locator('.d-wave')).to_have_text('2 / ∞')
+    expect(tower.locator('.b-send')).to_have_attribute('aria-disabled', 'true')
+    assert tower.locator('.b-send').evaluate('button => { button.click(); return g.play.wave }') == 2
+    # Simulate clearing waves to exercise the real progression without a lengthy playthrough.
+    checkpoints = tower.locator('body').evaluate('''() => {
+        const state = g.play
+        const checkpoints = []
+        for (let i = 0; i < 58; i++) {
+            state.activeWaves.empty()
+            state.enemies.collection.forEach(enemy => enemy.dom.enemy.remove())
+            state.enemies.empty()
+            state.updateWaves()
+            if (state.wave === 41 || state.wave === 60) {
+                const current = state.activeWaves.getAt(0)
+                checkpoints.push({
+                    wave: current.num + 1, next: state.waves.length,
+                    interval: current.tickMax, bosses: current.enemies.collection.filter(e => e.isBoss).length,
+                })
+            }
+            if (state.won || !state.activeWaves.length) break
+        }
+        return checkpoints
+    }''')
+    assert checkpoints == [
+        {'wave': 41, 'next': 1, 'interval': 12, 'bosses': 0},
+        {'wave': 60, 'next': 1, 'interval': 12, 'bosses': 4},
+    ]
+    expect(tower.locator('.d-wave')).to_have_text('60 / ∞')
+    expect(tower.locator('#result')).to_be_hidden()
+    tower.locator('body').evaluate('() => { g.play.lives = 1; g.play.removeLife() }')
+    expect(tower.locator('#result p')).to_have_text('防线失守，坚持到第60波。')
+    tower.get_by_role('button', name='重新开始', exact=True).click()
+    expect(tower.locator('.d-wave')).to_have_text('0 / ∞')
+    expect(mode).to_have_value('endless')
+    mode.select_option('campaign')
+    expect(tower.locator('.d-wave')).to_have_text('0 / 40')
     page.get_by_role('link', name='全部游戏', exact=True).click()
     expect(page.locator('.embedded-stage iframe')).to_have_count(0)
 

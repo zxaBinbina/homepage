@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Pause, Play, RotateCcw } from 'lucide-vue-next'
 import GameFullscreenButton from './GameFullscreenButton.vue'
 import { gameFullscreenKey } from './fullscreen'
@@ -16,6 +16,13 @@ const stage = ref<HTMLElement>()
 const resumeButton = ref<HTMLButtonElement>()
 const status = ref<'idle' | 'loading' | 'playing' | 'paused' | 'error'>('idle')
 const attempt = ref(0)
+const towerMode = ref<'campaign' | 'endless'>('campaign')
+const runtimeUrl = computed(() => {
+  const path = `/game-assets/${props.gameId}/runtime.html`
+  return props.gameId === 'elematter' && towerMode.value === 'endless'
+    ? `${path}?mode=endless`
+    : path
+})
 const channel = `homepage-${props.gameId}`
 let timeout: ReturnType<typeof setTimeout> | undefined
 
@@ -39,6 +46,9 @@ function start() {
   timeout = setTimeout(fail, 12000)
   if (focusStage) stage.value?.focus({ preventScroll: true })
 }
+watch(towerMode, () => {
+  if (attempt.value) start()
+})
 function pause(focus = false) {
   if (status.value !== 'playing' || !game.canPause) return
   command('pause')
@@ -87,6 +97,13 @@ onBeforeUnmount(() => {
 <template>
   <section class="embedded-layout game-surface" :data-game="gameId" :aria-label="name">
     <div class="embedded-toolbar">
+      <div v-if="gameId === 'elematter'" class="game-select">
+        <label for="elematter-mode">游戏模式</label>
+        <select id="elematter-mode" v-model="towerMode">
+          <option value="campaign">战役模式</option>
+          <option value="endless">无尽模式</option>
+        </select>
+      </div>
       <div class="game-restart-actions">
         <button
           v-if="status === 'playing' && game.canPause"
@@ -106,7 +123,7 @@ onBeforeUnmount(() => {
         v-if="attempt && status !== 'error'"
         :key="attempt"
         ref="frame"
-        :src="`/game-assets/${gameId}/runtime.html`"
+        :src="runtimeUrl"
         :title="`${name}游戏画面`"
         sandbox="allow-scripts"
         :inert="status !== 'playing'"

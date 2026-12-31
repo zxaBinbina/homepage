@@ -124,7 +124,43 @@ async function arcadeDocument(id: ArcadeGameId, watch: (path: string) => void) {
     script =
       scripts
         .join('\n;\n')
-        .replace('g.play.step();', 'if (arcadeBridge.paused) return;\n\tg.play.step();')
+        .replace('g.init();', '')
+        .replace(
+          'g.play.step();',
+          'if (arcadeBridge.paused || elematterFinished) return;\n\tg.play.step();',
+        )
+        .replace(
+          'this.wavesTotal = g.data.waves.length;',
+          'this.wavesTotal = endlessMode ? Infinity : g.data.waves.length;',
+        )
+        .replace(
+          'StatePlay.prototype.setupWaves = function() {',
+          'StatePlay.prototype.setupWaves = function(start = 0, end = endlessMode ? 1 : g.data.waves.length) {',
+        )
+        .replace(
+          'var i = 0, ilength = g.data.waves.length; i < ilength; i++',
+          'var i = start; i < end; i++',
+        )
+        .replace(
+          'var wave = g.data.waves[ i ],',
+          'var wave = g.data.waves[i] ?? elematterEndlessWave(i),',
+        )
+        .replaceAll(
+          "+ ' / ' + this.wavesTotal",
+          "+ ' / ' + ( endlessMode ? '∞' : this.wavesTotal )",
+        )
+        .replace(
+          'this.tickMax = 50 - this.num;',
+          'this.tickMax = endlessMode ? Math.max(12, 50 - this.num) : 50 - this.num;',
+        )
+        .replace(
+          'this.speed += this.wave * 0.05;',
+          'this.speed += endlessMode ? Math.min(3, this.wave * 0.05) : this.wave * 0.05;',
+        )
+        .replace(
+          "g.audio.play( 'gameover' );",
+          "g.audio.play( 'gameover' );\n\t\tif (endlessMode) return finishEndless(this.wave);",
+        )
         .replace('while( count-- )', 'for (var i = 0; i < count; i++)')
         .replace("title: 'Earth'", "title: '土塔'")
         .replace("title: 'Water'", "title: '水塔'")

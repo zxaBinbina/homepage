@@ -22,7 +22,7 @@
 
 - 原作 **Elematter**，Jack Rugile，MIT。固定提交 [b7c4c0a](https://github.com/jackrugile/elematter-js13k/tree/b7c4c0a9e06446a9afacbd605ea1efb0ae3433ae)，保留原作地图、塔、前 20 波及元素克制，在其后追加 20 波本站敌阵，共 40 波。随站点提供 [MIT 原文](../../public/licenses/elematter.txt)。
 - `elematter/src/` 保存原作源码。内附的 jsfxr 含 Thomas Vian 的 SfxrParams 与 SfxrSynth，保留原声明并提供 [Apache-2.0 许可](../../public/licenses/jsfxr-apache-2.0.txt)。
-- 站内版在沙盒内运行，面板、炮塔属性和升级 / 回收提示使用中文，窄屏可滚动查看地图。原作的弹出提示改为页内结算，关闭或重开会清除对局。新增波次位于 `src/games/arcade/elematterWaves.json`，构建时接在原作数据后注入；后半程包含双元素夹击与组合首领，第 40 波由四元素首领领队。
+- 站内版在沙盒内运行，面板、炮塔属性和升级 / 回收提示使用中文，窄屏可滚动查看地图。原作的弹出提示改为页内结算，关闭或重开会清除对局。新增波次位于 `src/games/arcade/elematterWaves.json`，构建时接在原作数据后注入；后半程包含双元素夹击与组合首领，第 40 波由四元素首领领队。 无尽模式在第 40 波后继续生成敌阵，按需预备下一波，失守后显示到达波次。
 
 ## 单色赛车
 

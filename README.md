@@ -128,7 +128,7 @@
 | 方块编排       | `/games/cube-composer`   | 编排换色、堆叠与分组指令，复现目标图案；六章 55 关（新增 30 关），支持键盘点选与触屏                      |
 | 飞剑追影       | `/games/stolen-sword`    | 手绘动作闯关，六章旅程含新增「竹影」「回澜」共 12 轮战斗；拖拽冲刺、触屏、暂停和全屏                      |
 | 冰面泊位       | `/games/drift-dock`      | 滑行、染色、借助石块和传送门，把方块送入同色泊位；七章 148 关（新增 24 关），支持触屏和键盘               |
-| 四元素塔防     | `/games/elematter`       | 用碎片建造、升级或回收四元素塔，利用克制守住 40 波（新增 20 波）；支持触控、调速和全屏                    |
+| 四元素塔防     | `/games/elematter`       | 用碎片建造、升级或回收四元素塔，利用元素克制挑战 40 波战役或无尽模式；支持触控、调速和全屏                |
 | 贪吃虫         | `/games/eworm`           | 参考 eWorm 实现的 3D 街机游戏，连续转向、冲刺、连击、升级与道具；支持键鼠和触屏                           |
 | 单色赛车       | `/games/monochrome-race` | 四车道像素赛道，左右转向闪避车流；支持键盘、方向按钮、暂停和全屏                                          |
 | Saltline 盐线  | `/games/saltline`        | 雨港中的第一人称任务 / 坚守模式；键鼠、触屏、手柄与保留对局的网页全屏                                     |
@@ -141,7 +141,7 @@
 
 **来自 GitHub 的开源游戏**包含方块编排（Cube Composer）、飞剑追影（Stolen Sword）、冰面泊位（Drift Dock）、四元素塔防（Elematter）、单色赛车（F1 Race Monochrome）和汉兜猜成语（Handle，玩法与成语数据来自 Anthony Fu 的开源项目）。各游戏提供中文玩法说明，冰面泊位、飞剑追影和四元素塔防的游戏内文字也已汉化。原作、音效署名、固定版本及验证方式见 [GitHub 游戏来源](third_party/github-games/README.md)。
 
-方块编排在原有六章各补充五题；冰面泊位在原作后追加「晨光新港」，依次练习挡路、石块、染色与传送门；飞剑追影在水岸与山间之间插入「竹影」「回澜」，复用水岸场景并重新编排敌阵；四元素塔防保留前 20 波，后续加入双元素夹击、组合首领与四元素终战。扩展数据维护在 `src/games/cubeComposerLevels.json`、`src/games/arcade/driftDockLevels.json`、`src/games/stolen-sword/extraStages.js` 与 `src/games/arcade/elematterWaves.json`，上游源码快照保持原样。`node scripts/check-games.mjs` 验证全部编排谜题和新泊位的可解性、三星步数及波次数据；构建后执行 `python3 scripts/check-game-levels.py` 验证新内容、章节衔接与塔防完整通关。
+方块编排在原有六章各补充五题；冰面泊位在原作后追加「晨光新港」，依次练习挡路、石块、染色与传送门；飞剑追影在水岸与山间之间插入「竹影」「回澜」，复用水岸场景并重新编排敌阵；四元素塔防保留前 20 波，后续加入双元素夹击、组合首领与四元素终战。扩展数据维护在 `src/games/cubeComposerLevels.json`、`src/games/arcade/driftDockLevels.json`、`src/games/stolen-sword/extraStages.js` 与 `src/games/arcade/elematterWaves.json`，上游源码快照保持原样。四元素塔防可在游戏上方切换战役和无尽模式。无尽模式从第 1 波开始，第 40 波后继续生成敌阵并定期加入首领，失守时显示到达的波次。重开沿用当前模式，切换模式会从头开局。`node scripts/check-games.mjs` 验证全部编排谜题和新泊位的可解性、三星步数及波次数据；构建后执行 `python3 scripts/check-game-levels.py` 验证新内容、章节衔接与塔防完整通关。
 
 **贪吃虫**参考 [eWorm](https://eworm.com/zh-cn/) 的公开玩法，以本站代码实现规则和程序化 3D 场景。Three.js 随本站构建并按需加载，游玩需要支持 WebGL 2 的浏览器。Three.js 使用 [MIT 许可](public/licenses/three.txt)。本次访问期间保留最佳成绩，游戏数据只在当前页面内维护。回归检查见 `scripts/check-eworm.mjs` 和 `scripts/check-eworm-browser.py`。
 

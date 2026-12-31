@@ -124,5 +124,10 @@
   "彼岸灯火": "Far Shore Lights",
   "群岛穿行": "Island Passage",
   "环湾渡口": "Bay Ferry",
-  "晨光归港": "Home at Dawn"
+  "晨光归港": "Home at Dawn",
+  "战役模式": "Campaign",
+  "无尽模式": "Endless",
+  "战役模式共 40 波，最终迎战四元素首领。无尽模式从第 1 波开局，第 40 波后持续迎来更强的敌阵，失守时显示到达的波次。": "Campaign ends at wave 40 with four elemental bosses. Endless starts at wave 1 and sends stronger waves after 40. When your defense falls, the result shows the wave you reached.",
+  "可在游戏上方选择模式。切换模式会重新开局。": "Choose a mode above the game. Switching modes starts a new run.",
+  "防线失守，坚持到第ZXAVAR0波。": "Your defense fell at wave ZXAVAR0."
 }
