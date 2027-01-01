@@ -5,6 +5,7 @@
 from pathlib import Path
 import hashlib
 import io
+import errno
 import json
 import os
 import pty
@@ -17,8 +18,8 @@ import tempfile
 import unittest
 
 SOURCE = (Path(__file__).resolve().parents[1] / 'public/projects/gaze/install.sh').read_text()
-COMPONENTS = ['gaze-zh', 'gaze-gui', 'gaze-kde', 'gaze-gnome-extension',
-              'gaze-cinnamon-extension', 'gaze-hyprlock', 'gaze-omarchy']
+COMPONENTS = ['gaze-zh', 'gaze-zh-gui', 'gaze-zh-kde', 'gaze-zh-gnome-extension',
+              'gaze-zh-cinnamon-extension', 'gaze-zh-hyprlock', 'gaze-zh-omarchy']
 TARGETS = ['fedora-44-x86_64', 'fedora-44-aarch64', 'fedora-45-x86_64',
            'fedora-45-aarch64', 'ubuntu-24.04-amd64', 'ubuntu-24.04-arm64',
            'opensuse-tumbleweed-x86_64']
@@ -32,6 +33,14 @@ with (root/'calls.jsonl').open('a') as stream: stream.write(json.dumps([command,
 if command=='uname': print(os.environ['FIXTURE_ARCH'])
 elif command=='id': print('1000')
 elif command=='sudo': pass
+elif command=='sleep': pass
+elif command=='systemctl': print('failed' if os.environ.get('FIXTURE_DAEMON')=='failed' else 'active')
+elif command=='busctl':
+    count_path=root/'bus-checks'
+    count=int(count_path.read_text()) if count_path.exists() else 0
+    count_path.write_text(str(count+1))
+    mode=os.environ.get('FIXTURE_DAEMON','ready')
+    print('b true' if mode=='ready' or (mode=='delayed' and count>0) else 'b false')
 elif command=='loginctl':
     desktop=os.environ.get('FIXTURE_LOGIN_DESKTOP','')
     print(('2' if desktop else '') if args[0]=='show-user' else desktop)
@@ -60,7 +69,7 @@ class Installer(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / 'bin').mkdir()
         (self.root / 'downloads').mkdir()
-        for command in ['curl', 'uname', 'id', 'sudo', 'loginctl']:
+        for command in ['curl', 'uname', 'id', 'sudo', 'loginctl', 'busctl', 'systemctl', 'sleep']:
             path = self.root / 'bin' / command
             path.write_text(HELPER)
             path.chmod(0o755)
@@ -69,14 +78,17 @@ class Installer(unittest.TestCase):
                                .replace('/run/ostree-booted', str(self.root / 'ostree-booted')))
         self.write_release('v0.4.1-zh.2', '0.4.1', '2')
 
-    def write_release(self, tag, version, revision):
+    def write_release(self, tag, version, revision, components=COMPONENTS, extra_core_version=None):
         checksums, assets = [], []
         for target in TARGETS:
             stem = f'gaze-zh-{tag.removeprefix("v")}-{target}'
             suffix = target.rsplit('-', 1)[1]
             names = [f'{name}_{version}-{revision}_{suffix}.deb' if target.startswith('ubuntu')
-                     else f'{name}-{version}-{revision}.{suffix}.rpm' for name in COMPONENTS]
+                     else f'{name}-{version}-{revision}.{suffix}.rpm' for name in components]
             files = {name: b'fixture package' for name in names}
+            if extra_core_version:
+                extra = f'gaze-zh_{extra_core_version}-{revision}_{suffix}.deb' if target.startswith('ubuntu') else f'gaze-zh-{extra_core_version}-{revision}.{suffix}.rpm'
+                files[extra] = b'older core package'
             files['SHA256SUMS'] = ''.join(f'{hashlib.sha256(data).hexdigest()}  {name}\n'
                                          for name, data in files.items()).encode()
             archive = self.root / 'downloads' / f'{stem}.tar.gz'
@@ -90,6 +102,31 @@ class Installer(unittest.TestCase):
         # A compact response containing both architectures exercises JSON URL splitting.
         (self.root / 'api.json').write_text(json.dumps({'assets': assets}))
         (self.root / 'checksums').write_text(''.join(checksums))
+
+    def test_new_installer_accepts_legacy_component_filenames(self):
+        legacy = [name.replace('gaze-zh-', 'gaze-', 1) for name in COMPONENTS]
+        self.write_release('v0.6.2-zh', '0.6.2', '1', components=legacy)
+        result = self.run_installer(args=('--profile=kde',))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        install = next(call for call in self.calls() if call[:2] == ['sudo', 'dnf'])
+        packages = [Path(arg).name for arg in install if arg.endswith('.rpm')]
+        self.assertEqual(packages, ['gaze-zh-0.6.2-1.x86_64.rpm',
+                                    'gaze-gui-0.6.2-1.x86_64.rpm',
+                                    'gaze-kde-0.6.2-1.x86_64.rpm'])
+
+    def test_mixed_legacy_and_new_component_files_are_rejected(self):
+        self.write_release('v0.6.2-zh.2', '0.6.2', '2', components=[*COMPONENTS, 'gaze-kde'])
+        result = self.run_installer(args=('--profile=kde',))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('gaze-zh-kde', result.stderr)
+        self.assertFalse(any(call[0] == 'sudo' for call in self.calls()))
+
+    def test_multiple_core_versions_are_rejected(self):
+        self.write_release('v0.6.2-zh.2', '0.6.2', '2', extra_core_version='0.6.1')
+        result = self.run_installer(args=('--profile=cli',))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('组件 gaze-zh 的安装包缺失或不唯一', result.stderr)
+        self.assertFalse(any(call[0] == 'sudo' for call in self.calls()))
 
     def run_installer(self, distro='fedora', version='44', arch='x86_64', desktop='KDE', args=('--profile=kde',), **extra):
         (self.root / 'os-release').write_text(f'ID={distro}\nVERSION_ID={version}\nPRETTY_NAME="{distro} {version}"\n')
@@ -122,10 +159,14 @@ class Installer(unittest.TestCase):
                 if select.select([fd], [], [], 0.2)[0]:
                     try:
                         chunk = os.read(fd, 65536)
-                    except OSError:
-                        break
+                    except OSError as error:
+                        if error.errno != errno.EIO:
+                            raise
+                        chunk = b''
                     if not chunk:
-                        break
+                        _, status = os.waitpid(pid, 0)
+                        pid = None
+                        return os.waitstatus_to_exitcode(status), output.decode(errors='replace')
                     output += chunk
                     count = output.count('请输入编号（1-7）：'.encode())
                     if count > prompts:
@@ -151,8 +192,8 @@ class Installer(unittest.TestCase):
         self.assertEqual(status, 0, output)
         self.assertIn('KDE 集成 [推荐]', output)
         install = next(call for call in self.calls() if call[:2] == ['sudo', 'dnf'])
-        self.assertTrue(any('gaze-gnome-extension-' in arg for arg in install))
-        self.assertFalse(any('gaze-kde-' in arg for arg in install))
+        self.assertTrue(any('gaze-zh-gnome-extension-' in arg for arg in install))
+        self.assertFalse(any('gaze-zh-kde-' in arg for arg in install))
 
     def test_piped_last_option_installs_only_cli(self):
         status, output = self.run_piped(['7'])
@@ -169,7 +210,7 @@ class Installer(unittest.TestCase):
         self.assertEqual(output.count('请输入 1 到 7 之间的编号。'), 3)
         install = next(call for call in self.calls() if call[:2] == ['sudo', 'dnf'])
         packages = [Path(arg).name for arg in install if arg.endswith('.rpm')]
-        self.assertEqual(packages, ['gaze-zh-0.4.1-2.x86_64.rpm', 'gaze-gui-0.4.1-2.x86_64.rpm'])
+        self.assertEqual(packages, ['gaze-zh-0.4.1-2.x86_64.rpm', 'gaze-zh-gui-0.4.1-2.x86_64.rpm'])
 
     def test_no_terminal_does_not_choose_even_with_yes(self):
         for args in [(), ('--yes',)]:
@@ -206,12 +247,12 @@ class Installer(unittest.TestCase):
                 packages = [arg for arg in install if arg.endswith(('.deb', '.rpm'))]
                 self.assertEqual(len(packages), 3)
                 self.assertTrue(all(target in package for package in packages))
-                self.assertTrue(any('gaze-kde' in package for package in packages))
+                self.assertTrue(any('gaze-zh-kde' in package for package in packages))
                 self.assertFalse((self.root / 'forwarded').exists())
 
     def test_desktop_component_selection(self):
-        for desktop, package in [('KDE', 'gaze-kde'), ('GNOME', 'gaze-gnome-extension'),
-                                 ('X-Cinnamon', 'gaze-cinnamon-extension'), ('i3', '')]:
+        for desktop, package in [('KDE', 'gaze-zh-kde'), ('GNOME', 'gaze-zh-gnome-extension'),
+                                 ('X-Cinnamon', 'gaze-zh-cinnamon-extension'), ('i3', '')]:
             with self.subTest(desktop=desktop):
                 result = self.run_installer(desktop=desktop, args=('--dry-run',))
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -236,7 +277,7 @@ class Installer(unittest.TestCase):
         self.assertIn('7) 不安装 GUI，仅安装命令行', result.stdout)
 
     def test_hyprland_integrations(self):
-        for program, package in [('hyprlock', 'gaze-hyprlock'), ('omarchy', 'gaze-omarchy')]:
+        for program, package in [('hyprlock', 'gaze-zh-hyprlock'), ('omarchy', 'gaze-zh-omarchy')]:
             with self.subTest(program=program):
                 command = self.root / 'bin' / program
                 command.write_text('#!/bin/sh\nexit 0\n')
@@ -326,6 +367,25 @@ class Installer(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('CPU 架构与本机不匹配', result.stderr)
         self.assertFalse(any(call[0] == 'sudo' for call in self.calls()))
+
+    def test_daemon_failure_reports_installed_packages_without_claiming_readiness(self):
+        result = self.run_installer(FIXTURE_DAEMON='failed')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('安装包已安装，但后台服务未启动', result.stderr)
+        self.assertNotIn('安装完成。', result.stdout)
+
+    def test_first_start_waits_for_the_daemon_bus(self):
+        result = self.run_installer(FIXTURE_DAEMON='delayed')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('正在准备人脸识别', result.stdout)
+        self.assertIn('gaze setup', result.stdout)
+        self.assertEqual((self.root / 'bus-checks').read_text(), '2')
+
+    def test_daemon_timeout_keeps_installation_and_reports_recovery(self):
+        result = self.run_installer(FIXTURE_DAEMON='timeout')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('后台服务尚未就绪', result.stderr)
+        self.assertNotIn('安装完成。', result.stdout)
 
     def test_ostree_does_not_use_native_packages(self):
         (self.root / 'ostree-booted').touch()

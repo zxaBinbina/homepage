@@ -3,7 +3,47 @@
 
 # 安装
 
-**Gaze 中文版 v0.5.1**：补齐认证成功、确认、错误及安装提示的中文，保留原有排版，并采用独立版本号。下载附件按发行版与 CPU 架构分为八份压缩包，每份保留七个独立组件。
+**Gaze 中文版 v0.7.0-zh.4** 支持通过 APT 或 DNF 安装和更新。也可以用一键安装菜单选择组件，或手动下载对应系统的压缩包。三种方式任选其一。
+
+## 添加软件源
+
+Ubuntu 24.04 和 Fedora 44/45 支持 x86_64 和 ARM64，Linux Mint 22 支持 x86_64。首次添加需要 `curl`、`gpg`、`gpgv` 和管理员权限。
+
+从本站下载并运行[软件源配置脚本](/projects/gaze/setup.sh)。脚本会核对公钥指纹并验证配置文件签名，**只添加软件源和公钥，不安装软件，也不修改 PAM**。
+
+```bash
+curl -fsS https://zxabinbina.top/projects/gaze/setup.sh -o gaze-zh-setup.sh && sh ./gaze-zh-setup.sh
+```
+
+签名公钥指纹为 `42EB FFF8 6B0D 0E51 E3B8 F1D1 703B 1A76 B7B9 2FD5`。添加一次即可。已手动安装 `gaze-zh` 系列包的用户可直接运行下方更新命令。
+
+以下安装命令包含图形界面。只用命令行时省略 `gaze-zh-gui`。需要桌面集成时，按桌面环境追加对应包名，如 `gaze-zh-kde`、`gaze-zh-gnome-extension` 或 `gaze-zh-cinnamon-extension`。首次安装完成后运行 `gaze setup`。
+
+### Ubuntu 24.04 和 Linux Mint 22
+
+```bash [APT 安装]
+sudo apt update && sudo apt install gaze-zh gaze-zh-gui
+```
+
+```bash [APT 随系统更新]
+sudo apt update && sudo apt upgrade
+```
+
+仅下载主程序包可用 `apt download gaze-zh`。
+
+### Fedora 44 和 45
+
+**GNOME 用户从 0.7.0-1 或更早版本升级时，请先保存工作并注销桌面，再按 Ctrl+Alt+F3 登录文本控制台执行升级。** 旧包的清理脚本可能导致桌面会话退出。
+
+```bash [DNF 安装]
+sudo dnf install gaze-zh gaze-zh-gui
+```
+
+```bash [DNF 更新已安装的中文版组件]
+sudo dnf upgrade --refresh 'gaze-zh*'
+```
+
+仅下载主程序包可用 `dnf download gaze-zh`。
 
 ## 中文版安装：一键命令（推荐）
 
@@ -21,7 +61,7 @@ curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh
 6. 安装 GUI，不安装桌面集成
 7. **不安装 GUI，仅安装命令行**
 
-所有选项都包含 `gaze-zh` 主程序、命令行、守护进程与 PAM 模块。选择最后一项时，只安装核心包，不添加 `gaze-gui` 或桌面集成包。输入编号后，脚本校验压缩包与组件，再安装所选软件包。已有的 GUI 不会因选择命令行方案而被卸载。
+所有选项都包含 `gaze-zh` 主程序、命令行、守护进程与 PAM 模块。选择最后一项时，只安装核心包，不添加 `gaze-zh-gui` 或桌面集成包。输入编号后，脚本校验压缩包与组件，再安装所选软件包。已有的 GUI 不会因选择命令行方案而被卸载。
 
 当前支持 **Fedora 44/45、Ubuntu 24.04 的 x86_64 与 ARM64 系统**，以及 Linux Mint 22、openSUSE Tumbleweed 的 x86_64 系统。ARM64 / AArch64 与 x86_64 / amd64 分开打包，脚本依据本机架构选择。Fedora 44 x86_64 对应 `fedora-44-x86_64`，不会使用 Fedora 45 的包。Arch 的中文版提供手动下载包；其他系统请参考下方上游渠道。没有匹配包时，脚本停止并提供安装指南链接。
 
@@ -63,10 +103,10 @@ sha256sum -c SHA256SUMS
 压缩包内的 `README.md` 提供具体命令。以 Fedora 44 x86_64 的压缩包为例，安装或升级主程序与图形界面：
 
 ```bash
-sudo dnf install ./gaze-zh-0.5.1-1.x86_64.rpm ./gaze-gui-0.5.1-1.x86_64.rpm
+sudo dnf install ./gaze-zh-0.7.0-4.x86_64.rpm ./gaze-zh-gui-0.7.0-4.x86_64.rpm
 ```
 
-若使用 KDE Plasma，再安装同一压缩包中的 `gaze-kde`；GNOME、Cinnamon、Hyprlock、Omarchy 各自选择对应组件。不要一次安装全部桌面组件。核心包与 GUI、桌面集成的文件不重复，合并下载附件后仍可按需安装与卸载。
+若使用 KDE Plasma，再安装同一压缩包中的 `gaze-zh-kde`；GNOME、Cinnamon、Hyprlock、Omarchy 各自选择对应组件。不要一次安装全部桌面组件。核心包与 GUI、桌面集成的文件不重复，合并下载附件后仍可按需安装与卸载。
 
 ### KRDP 修复范围
 

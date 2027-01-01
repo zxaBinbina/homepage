@@ -119,15 +119,38 @@ select_components() {
         exec 3>&-
     fi
     components="gaze-zh"
-    [ "$profile" = cli ] || components="$components gaze-gui"
+    [ "$profile" = cli ] || components="$components gaze-zh-gui"
     case "$profile" in
-        kde) components="$components gaze-kde" ;;
-        gnome) components="$components gaze-gnome-extension" ;;
-        cinnamon) components="$components gaze-cinnamon-extension" ;;
-        hyprlock) components="$components gaze-hyprlock" ;;
-        omarchy) components="$components gaze-omarchy" ;;
+        kde) components="$components gaze-zh-kde" ;;
+        gnome) components="$components gaze-zh-gnome-extension" ;;
+        cinnamon) components="$components gaze-zh-cinnamon-extension" ;;
+        hyprlock) components="$components gaze-zh-hyprlock" ;;
+        omarchy) components="$components gaze-zh-omarchy" ;;
     esac
     say "已选择组件：$components"
+}
+
+wait_for_daemon_bus() {
+    command -v systemctl >/dev/null 2>&1 || return 0
+    command -v busctl >/dev/null 2>&1 || return 0
+    waited=0
+    while [ "$waited" -le 180 ]; do
+        if busctl --system call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus \
+            NameHasOwner s com.gundulabs.Gaze 2>/dev/null | grep -q true; then
+            return 0
+        fi
+        case "$(systemctl is-active gazed 2>/dev/null || true)" in
+            failed|inactive)
+                say "安装包已安装，但后台服务未启动。请运行 gaze doctor 并查看 journalctl -u gazed -n 50 后再录入。" >&2
+                return 1 ;;
+        esac
+        [ "$waited" -lt 180 ] || break
+        [ "$waited" -ne 0 ] || say "正在准备人脸识别（首次启动可能下载模型，最多等待 3 分钟）…"
+        sleep 3
+        waited=$((waited + 3))
+    done
+    say "安装包已安装，但后台服务尚未就绪。请运行 gaze doctor 并查看 journalctl -u gazed -n 50 后再录入。" >&2
+    return 1
 }
 
 main() {
@@ -231,14 +254,20 @@ main() {
     set --
     for component in $components; do
         count=0
-        for file in "$package_dir/$component"[-_][0-9]*."$extension"; do
-            [ -f "$file" ] || continue
-            case "${file##*/}" in
-                *"$package_suffix") ;;
-                *) die "组件 $component 的 CPU 架构与本机不匹配。" ;;
-            esac
-            set -- "$@" "$file"
-            count=$((count + 1))
+        # Older releases still use the original component filenames.
+        legacy=$(printf '%s\n' "$component" | sed 's/^gaze-zh-/gaze-/')
+        prefixes="$component"
+        [ "$legacy" = "$component" ] || prefixes="$prefixes $legacy"
+        for prefix in $prefixes; do
+            for file in "$package_dir/$prefix"[-_][0-9]*."$extension"; do
+                [ -f "$file" ] || continue
+                case "${file##*/}" in
+                    *"$package_suffix") ;;
+                    *) die "组件 $component 的 CPU 架构与本机不匹配。" ;;
+                esac
+                set -- "$@" "$file"
+                count=$((count + 1))
+            done
         done
         [ "$count" -eq 1 ] || die "组件 $component 的安装包缺失或不唯一。"
     done
@@ -252,7 +281,11 @@ main() {
         ubuntu-*) $SUDO apt-get install -y "$@" ;;
         opensuse-*) $SUDO zypper --non-interactive install "$@" ;;
     esac
-    say "安装完成。录入人脸：gaze add-face default；测试认证：gaze auth"
+    wait_for_daemon_bus || return 1
+    say "安装完成。请运行 gaze setup，按向导检查摄像头、录入人脸、测试识别并检查桌面集成。"
+    if [ "$profile" != cli ]; then
+        say "也可运行 gaze-gui，在图形界面中设置摄像头、录入并测试人脸。"
+    fi
     say "桌面扩展的启用步骤：https://zxabinbina.top/projects/gaze/guide/installation"
 }
 

@@ -18,14 +18,14 @@ export const gazeGuides: GazeGuide[] = [
     id: 'getting-started',
     title: '快速上手',
     group: 'start',
-    description: '十分钟内把 Gaze 跑起来：安装、录入人脸，并在终端测试认证。',
+    description: '通过软件源或一键菜单安装 Gaze，录入人脸并在终端测试认证。',
   },
   {
     id: 'installation',
     title: '安装',
     group: 'start',
     description:
-      '中文版下载与升级、中文安装菜单和桌面推荐、纯命令行安装，以及上游软件源、Arch、Flatpak 等安装方式。',
+      '添加 Gaze 中文版软件源，用 APT 或 DNF 下载、安装和更新组件，或选择一键安装和手动下载。',
   },
   {
     id: 'nixos',

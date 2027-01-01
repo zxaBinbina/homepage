@@ -13,7 +13,9 @@
 
 ## 第 1 步：安装 Gaze
 
-`v0.5.1` 提供 GUI、CLI 与 PAM 的中文认证提示；认证成功时显示“人脸已验证。”[下载最新版](https://github.com/zxaBinbina/gaze-zh/releases/latest)。一键安装会匹配系统与 CPU 架构，显示安装菜单，并在检测到的桌面对应选项旁标注「推荐」。由你选择 GUI 与桌面集成，最后一项为「不安装 GUI，仅安装命令行」：
+使用 Ubuntu 24.04、Linux Mint 22 或 Fedora 44/45 时，建议先[添加中文版软件源](/projects/gaze/guide/installation#添加软件源)，再用 APT 或 DNF 安装和更新 Gaze。安装后继续第 2 步。
+
+也可以直接用下面的一键安装命令。安装器会匹配系统和 CPU 架构，在菜单中标出推荐的桌面组件。只需要命令行时选择最后一项。
 
 ```bash
 curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh

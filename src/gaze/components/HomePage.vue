@@ -104,37 +104,49 @@ const forks = [
             >GitHub ↗</a
           >
         </div>
-        <p class="gaze-caption">支持 Debian / Ubuntu / Fedora / openSUSE / Arch / Manjaro</p>
+        <p class="gaze-caption">中文版支持 Ubuntu / Linux Mint / Fedora / openSUSE / Arch</p>
       </div>
       <ScanDemo class="gaze-hero-demo" />
     </section>
-    <section class="gaze-section shell gaze-reveal">
+    <section id="install" class="gaze-section shell gaze-reveal">
       <div class="gaze-note gaze-release-note">
-        <b>v0.5.1 · 完整界面汉化</b>
-        <p>
-          认证成功、确认、错误与安装提示均补齐中文，保留原有排版。中文版采用独立版本号，持续同步上游。
-          八种系统与架构组合分别下载，每份保留七个组件，支持仅安装命令行。
-        </p>
+        <b>v0.7.0-zh.4 · 支持 APT 和 DNF 更新</b>
+        <p>已手动安装中文版的用户也可以添加软件源，以后随系统更新已安装的组件。</p>
         <a
           class="gaze-text-link"
           href="https://github.com/zxaBinbina/gaze-zh/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
-          >下载最新版 ↗</a
+          >手动下载最新版 ↗</a
         >
       </div>
-      <p class="gaze-eyebrow">INSTALL / 一键安装</p>
-      <h2>一条命令，装好一切。</h2>
+      <p class="gaze-eyebrow">INSTALL / 安装</p>
+      <h2>安装 Gaze 中文版</h2>
+      <CodeBlock
+        code="curl -fsS https://zxabinbina.top/projects/gaze/setup.sh -o gaze-zh-setup.sh &amp;&amp; sh ./gaze-zh-setup.sh"
+        language="bash"
+        label="添加软件源 · APT / DNF"
+        copy-label="复制添加软件源命令"
+      />
+      <p class="gaze-caption">
+        适用于 Ubuntu 24.04、Linux Mint 22 和 Fedora
+        44/45。脚本只添加软件源和签名公钥，不安装软件或修改 PAM。
+        <a
+          class="gaze-text-link"
+          href="/projects/gaze/guide/installation#添加软件源"
+          style="margin-top: 0"
+          >查看安装与更新命令 →</a
+        >
+      </p>
       <CodeBlock
         code="curl -fsSL https://zxabinbina.top/projects/gaze/install.sh | sh"
         language="bash"
+        label="一键安装 · 自选组件"
         copy-label="复制一键安装命令"
       />
       <p class="gaze-caption">
-        自动选择 Fedora 44/45、Ubuntu 24.04 的 x86_64 或 ARM64 中文版，以及 Linux Mint 22、openSUSE
-        Tumbleweed 的 x86_64
-        包。显示桌面检测结果，并在对应安装选项旁标注「推荐」，由你选择组件；最后一项为「不安装
-        GUI，仅安装命令行」。Arch 提供手动下载包，其他系统可参考上游渠道。详见
+        也可以直接从菜单选择命令行、图形界面和桌面集成，无需先添加软件源。此方式还支持 openSUSE
+        Tumbleweed。Arch Linux 请手动下载。
         <a class="gaze-text-link" href="/projects/gaze/guide/installation" style="margin-top: 0"
           >安装指南 →</a
         >
