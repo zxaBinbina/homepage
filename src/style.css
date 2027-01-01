@@ -6502,6 +6502,13 @@ h1 > span {
     linear-gradient(0deg, #142621 0%, transparent 54%),
     #142621 var(--embedded-art) center / cover;
 }
+.embedded-layout[data-game='fireboy-watergirl-4'] {
+  --embedded-art: url('/images/games/fireboy-watergirl-4-cover.webp');
+}
+.embedded-layout[data-game='fireboy-watergirl-4'] .embedded-stage {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
 .embedded-layout[data-game='stolen-sword'] {
   --embedded-art: url('/images/games/stolen-sword-cover.webp');
 }

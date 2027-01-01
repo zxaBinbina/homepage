@@ -76,7 +76,7 @@ for file in root.rglob('*.html'):
     else:
         canonical_urls.append(expected)
 assert base in canonical_urls, 'Missing homepage'
-for game in ('billiards', 'cube-composer', 'stolen-sword', 'drift-dock', 'elematter', 'monochrome-race', 'eworm'):
+for game in ('billiards', 'cube-composer', 'stolen-sword', 'drift-dock', 'elematter', 'monochrome-race', 'eworm', 'fireboy-watergirl-4'):
     assert urljoin(base, f'games/{game}') in canonical_urls, f'Missing {game} canonical URL'
     assert urljoin(base, f'games/{game}') in urls, f'Missing {game} sitemap URL'
 tools = json.loads(subprocess.check_output(['node', 'scripts/list-tools.mjs']))

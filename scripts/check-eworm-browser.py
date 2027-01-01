@@ -28,7 +28,7 @@ with sync_playwright() as p:
             if urlsplit(request.url).scheme in ('http', 'https') and urlsplit(request.url).netloc != loopback else None)
     page.goto(base + '/game')
     filters = page.get_by_role('radiogroup', name='游戏分类')
-    expect(page.locator('#game-results .game-card')).to_have_count(23)
+    expect(page.locator('#game-results .game-card')).to_have_count(26)
     animation_probe = page.locator('#game-results').evaluate('''(grid) => {
         const selection = document.querySelector('.game-filters button:nth-of-type(4)')
         return new Promise(resolve => {

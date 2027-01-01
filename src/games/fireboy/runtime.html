@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; worker-src blob:; img-src data: blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>森林冰火人4 · 水晶庙</title>
+    <style>
+      body {
+        margin: 0;
+        background: black;
+      }
+      ruffle-player {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      window.RufflePlayer = { config: { polyfills: false } }
+    </script>
+    <script src="./ruffle.js"></script>
+    <script>
+      const channel = 'homepage-fireboy-watergirl-4'
+      function notify(type) {
+        parent.postMessage({ channel, type }, location.origin)
+      }
+      async function start() {
+        const player = window.RufflePlayer.newest().createPlayer()
+        document.body.append(player)
+        const api = player.ruffle()
+        const response = await fetch('./game.swf', { credentials: 'omit' })
+        if (!response.ok) throw new Error('Game unavailable')
+        await api.load({
+          data: await response.arrayBuffer(),
+          autoplay: 'on',
+          unmuteOverlay: 'hidden',
+          contextMenu: 'off',
+          allowScriptAccess: false,
+          openUrlMode: 'deny',
+          // The intro uses Loader.load. CSP confines requests to the local host.
+          allowNetworking: 'internal',
+          preferredRenderer: 'wgpu-webgl',
+          letterbox: 'on',
+        })
+        window.addEventListener('message', (event) => {
+          if (
+            event.source !== parent ||
+            event.origin !== location.origin ||
+            event.data?.channel !== channel
+          )
+            return
+          if (event.data.type === 'pause') api.suspend()
+          if (event.data.type === 'resume') {
+            api.resume()
+            player.focus()
+          }
+        })
+        window.addEventListener(
+          'keydown',
+          (event) => {
+            if (event.key !== 'Escape') return
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            if (!event.repeat) notify('escape')
+          },
+          true,
+        )
+        notify('ready')
+      }
+      start().catch(() => notify('error'))
+    </script>
+  </body>
+</html>

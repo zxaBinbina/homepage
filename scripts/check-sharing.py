@@ -50,6 +50,7 @@ pages = {
     '冰面泊位 · 小游戏 · a彬彬a': 'games/drift-dock',
     '四元素塔防 · 小游戏 · a彬彬a': 'games/elematter',
     '单色赛车 · 小游戏 · a彬彬a': 'games/monochrome-race',
+    '森林冰火人4 · 小游戏 · a彬彬a': 'games/fireboy-watergirl-4',
     '贪吃虫 · 小游戏 · a彬彬a': 'games/eworm',
     '网页工具 · a彬彬a': 'tool',
     '项目目录 · a彬彬a': 'project',

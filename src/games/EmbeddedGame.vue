@@ -15,6 +15,7 @@ const frame = ref<HTMLIFrameElement>()
 const stage = ref<HTMLElement>()
 const resumeButton = ref<HTMLButtonElement>()
 const status = ref<'idle' | 'loading' | 'playing' | 'paused' | 'error'>('idle')
+const unsupported = ref(false)
 const attempt = ref(0)
 const towerMode = ref<'campaign' | 'endless'>('campaign')
 const runtimeUrl = computed(() => {
@@ -41,9 +42,15 @@ function fail() {
 function start() {
   const focusStage = stage.value?.contains(document.activeElement)
   clearTimeout(timeout)
+  if (props.gameId === 'fireboy-watergirl-4') {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    unsupported.value = !gl || !window.WebAssembly
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    if (unsupported.value) return fail()
+  }
   status.value = 'loading'
   attempt.value++
-  timeout = setTimeout(fail, 12000)
+  timeout = setTimeout(fail, props.gameId === 'fireboy-watergirl-4' ? 60000 : 12000)
   if (focusStage) stage.value?.focus({ preventScroll: true })
 }
 watch(towerMode, () => {
@@ -143,7 +150,10 @@ onBeforeUnmount(() => {
             </button>
           </template>
           <template v-else>
-            <p v-if="status === 'error'" role="alert">游戏暂时未能载入。</p>
+            <p v-if="unsupported" role="alert">
+              请使用支持 WebGL 2 和 WebAssembly 的浏览器，并开启硬件加速。
+            </p>
+            <p v-else-if="status === 'error'" role="alert">游戏暂时未能载入。</p>
             <button class="game-button" @click="start">
               <Play :size="16" aria-hidden="true" />{{
                 status === 'error' ? '重新载入' : '载入游戏'
@@ -153,7 +163,11 @@ onBeforeUnmount(() => {
         </div>
       </Transition>
     </div>
-    <p class="games-source">
+    <p v-if="!('repository' in game)" class="games-source">
+      <span>{{ game.original }}</span>
+      <a href="/game-assets/fireboy-watergirl-4/LICENSE_MIT.txt">Ruffle · MIT 许可</a>
+    </p>
+    <p v-else class="games-source">
       原作
       <a :href="game.repository" target="_blank" rel="noopener noreferrer">{{ game.original }}</a>
       <a :href="`/licenses/${gameId}.txt`">MIT 许可</a>

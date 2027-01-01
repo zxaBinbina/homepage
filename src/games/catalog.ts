@@ -187,6 +187,13 @@ export const gameCatalog = {
     category: '经典纸牌',
     description: '叫上朋友来一局 UNO。同色同数即可出牌，万能牌定颜色，率先出完手牌获胜。',
   },
+  'fireboy-watergirl-4': {
+    group: 'action',
+    name: '森林冰火人4',
+    label: 'THE CRYSTAL TEMPLE',
+    category: '双人解谜',
+    description: '和朋友共用一副键盘，穿过水晶传送门，替彼此打开机关，一起走出水晶庙。',
+  },
 } as const satisfies Record<
   string,
   { group: GameCategory; name: string; label: string; category: string; description: string }

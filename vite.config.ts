@@ -11,6 +11,7 @@ import { toolAssets } from './build/toolAssets'
 import { xcpdfAssets } from './build/xcpdf'
 import { saltlineAssets } from './build/saltline'
 import { stolenSwordAssets } from './build/stolenSword'
+import { fireboyAssets, fireboyHeaders } from './build/fireboy'
 import { arcadeGameAssets } from './build/arcadeGames'
 import { officeViewerAssets } from './build/officeViewer'
 import { siteContent } from './site.config'
@@ -117,7 +118,8 @@ export default defineConfig(({ mode, command }) => {
       saltlineAssets(),
       stolenSwordAssets(),
       arcadeGameAssets(),
-      officeViewerAssets(env.SITE_URL || siteContent.url),
+      fireboyAssets(env.SITE_URL || siteContent.url),
+      officeViewerAssets(env.SITE_URL || siteContent.url, fireboyHeaders),
       localization(),
       vue(),
     ],

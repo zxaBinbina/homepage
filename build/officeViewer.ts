@@ -27,7 +27,7 @@ const mime: Record<string, string> = {
   '.gz': 'application/gzip',
 }
 
-export function officeViewerAssets(siteUrl: string): Plugin {
+export function officeViewerAssets(siteUrl: string, extraHeaders = ''): Plugin {
   const manifest = JSON.parse(readFileSync(join(vendor, 'manifest.json'), 'utf8')) as {
     runtime: { file: string; sha256: string }[]
   }
@@ -165,7 +165,7 @@ export function officeViewerAssets(siteUrl: string): Plugin {
       localViewer(server.httpServer)
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: '_headers', source: headers })
+      this.emitFile({ type: 'asset', fileName: '_headers', source: headers + extraHeaders })
     },
     writeBundle(options) {
       const output = resolve(options.dir || 'dist', prefix.slice(1))

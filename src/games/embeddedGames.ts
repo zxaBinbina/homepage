@@ -17,6 +17,10 @@ export const embeddedGames = {
     extraLicense: '/licenses/jsfxr-apache-2.0.txt',
     canPause: true,
   },
+  'fireboy-watergirl-4': {
+    original: 'Fireboy and Watergirl 4: The Crystal Temple',
+    canPause: true,
+  },
 }
 
 export type EmbeddedGameId = keyof typeof embeddedGames

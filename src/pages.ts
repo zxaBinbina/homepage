@@ -48,6 +48,7 @@ const staticPages = {
   eworm: '/games/eworm',
   handle: '/games/handle',
   uno: '/games/uno',
+  'fireboy-watergirl-4': '/games/fireboy-watergirl-4',
   ...toolPages,
   rdp: '/projects/rdp-access-auth',
   wiki: '/projects/rdp-access-auth/wiki',

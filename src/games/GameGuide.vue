@@ -29,6 +29,7 @@ const titles = {
   eworm: '吃得越多，转弯越要留余地。',
   handle: '拼出今天的成语。',
   uno: '颜色对上就能出。',
+  'fireboy-watergirl-4': '两个人，两扇门。',
 }
 </script>
 
@@ -115,6 +116,17 @@ const titles = {
               : '每步限时和悔棋规则由房主设置。超时由电脑代操作一步，再交还真人。'
           }}中途重开需要其他真人全部同意，申请期间仍计时，继续操作会撤销申请。
         </p>
+      </div>
+    </template>
+    <template v-else-if="id === 'fireboy-watergirl-4'">
+      <ol>
+        <li>冰娃用 A、D 左右移动，W 跳跃。火娃用 ←、→ 左右移动，↑ 跳跃。</li>
+        <li>冰娃能过水，火娃能过岩浆。两人都要避开绿液，分别到达蓝门和红门。</li>
+        <li>水晶门成对出现。看清门框两侧的黑白标记，就能判断从哪边出来。</li>
+      </ol>
+      <div class="game-guide-tips">
+        <p>需要键盘和支持 WebGL 2 的浏览器，无需安装 Flash。可以独自操作，也可以两人同玩。</p>
+        <p>点击画面里的「开始游戏」，片头过后再点一次。选关时，先试试下方的「操作指南」。</p>
       </div>
     </template>
     <template v-else-if="id === 'handle'">

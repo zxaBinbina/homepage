@@ -56,6 +56,7 @@ const components = {
   eworm: () => import('./games/GamePage.vue'),
   handle: () => import('./games/GamePage.vue'),
   uno: () => import('./games/GamePage.vue'),
+  'fireboy-watergirl-4': () => import('./games/GamePage.vue'),
   rdp: () => import('./rdp/App.vue'),
   wiki: () => import('./rdp/App.vue'),
   downloads: () => import('./rdp/App.vue'),
