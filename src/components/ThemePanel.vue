@@ -31,16 +31,19 @@ const modes = computed(
 const palettes = computed(
   () =>
     [
-      { value: 'fufu-blue', label: t('芙芙蓝', 'Furina Blue') },
-      { value: 'hutao-red', label: t('胡桃红', 'Hu Tao Red') },
-      { value: 'nahida-green', label: t('草神绿', 'Nahida Green') },
+      {
+        value: 'fufu-blue',
+        label: t('芙芙蓝', 'Furina Blue'),
+        icon: '/images/palettes/furina.png',
+      },
+      { value: 'hutao-red', label: t('胡桃红', 'Hu Tao Red'), icon: '/images/palettes/hutao.png' },
+      {
+        value: 'nahida-green',
+        label: t('草神绿', 'Nahida Green'),
+        icon: '/images/palettes/nahida.png',
+      },
     ] as const,
 )
-const swatchClasses: Record<ColorPalette, string> = {
-  'fufu-blue': 'palette-swatch--blue',
-  'hutao-red': 'palette-swatch--red',
-  'nahida-green': 'palette-swatch--green',
-}
 
 function chooseMode(next: ThemeMode) {
   setThemeMode(next)
@@ -153,10 +156,13 @@ onBeforeUnmount(() => {
           @select="choosePalette"
         >
           <template #option="{ option }">
-            <span
-              class="palette-swatch"
-              :class="swatchClasses[option.value as ColorPalette]"
-              aria-hidden="true"
+            <img
+              class="palette-character"
+              :src="option.icon"
+              width="32"
+              height="32"
+              alt=""
+              draggable="false"
             />
             <span>{{ option.label }}</span>
           </template>

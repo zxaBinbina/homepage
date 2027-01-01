@@ -2,7 +2,11 @@
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import {
   ArrowUpRight,
-  ArrowDown,
+  ArrowRight,
+  MapPin,
+  MoonStar,
+  Sun,
+  Terminal,
   Github,
   MonitorPlay,
   Code2,
@@ -21,8 +25,20 @@ import { useLanguage } from './composables/useLanguage'
 
 const { language, t } = useLanguage()
 const asset = (name: string) => `/images/${name}`
-const copied = ref(false)
+const photoState = ref<'day' | 'loading' | 'night' | 'failed'>('day')
+const nightPhoto = ref<HTMLImageElement>()
+const nightView = computed(() => photoState.value === 'night')
+function switchPhoto() {
+  photoState.value = nightView.value || photoState.value === 'loading' ? 'day' : 'loading'
+}
+function finishNightPhoto(event: Event, state: 'night' | 'failed') {
+  if (event.currentTarget === nightPhoto.value && photoState.value === 'loading') {
+    photoState.value = state
+  }
+}
+
 const copyState = ref<'success' | 'error' | null>(null)
+const copied = computed(() => copyState.value === 'success')
 const copyMessage = computed(() =>
   copyState.value === 'success'
     ? t('服务器地址已复制', 'Server address copied')
@@ -35,14 +51,12 @@ let timer: ReturnType<typeof setTimeout> | undefined
 async function copyAddress() {
   try {
     await navigator.clipboard.writeText(profile.address)
-    copied.value = true
     copyState.value = 'success'
   } catch {
     copyState.value = 'error'
   }
   clearTimeout(timer)
   timer = setTimeout(() => {
-    copied.value = false
     copyState.value = null
   }, 3500)
 }
@@ -73,90 +87,111 @@ onBeforeUnmount(() => {
 <template>
   <main id="main" :lang="language" class="home-main">
     <section id="home" class="hero">
-      <div class="hero-glow"></div>
-      <div class="shell hero-top">
-        <div class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span aria-hidden="true">HELLO, WORLD. I'M Z X A B I N B I N A</span>
-          <span class="sr-only">HELLO, WORLD. I'M ZXABINBINA</span>
-        </div>
-        <div class="hero-title">
-          <h1>
-            {{ t('在代码与方块之间，', 'Between code and blocks,') }}<br /><span>{{
-              t('创造一点不一样。', 'create something different.')
-            }}</span>
-          </h1>
-          <SiteSticker mood="welcome" variant="home" class="hero-sticker" loading="eager" />
-        </div>
-        <p class="hero-description">
-          {{ t('你好，我是', "Hi, I'm") }} <strong>{{ t('a彬彬a', 'zxabinbina') }}</strong
-          >{{
-            t(
-              '。一名开发者，也是方块世界的构筑者。',
-              ' — a developer and a builder of block worlds.',
-            )
-          }}<br class="desktop-break" />{{
-            t(
-              '写代码，做有趣的东西，把热爱慢慢变成现实。',
-              'I write code, make things for fun, and bring what I love to life.',
-            )
-          }}
-        </p>
-        <div class="hero-buttons">
-          <a class="button primary button-glow" href="/project">{{
-            t('看看我的作品', 'Explore my work')
-          }}</a
-          ><a class="button secondary" href="#world"
-            ><Blocks :size="18" /> {{ t('来悠哉世界坐坐', 'Visit Youzai World') }}</a
-          >
-        </div>
-        <div class="hero-notes">
-          <span><Code2 :size="14" /> Developer</span><i></i
-          ><span><Blocks :size="14" /> Minecraft enthusiast</span><i></i
-          ><span>{{ t('始终保持好奇', 'Always curious') }}</span>
-        </div>
-        <!-- UI-FIX P3-4 · 移动端隐藏「打个招呼」后，首屏保留一个直接联系入口。 -->
-        <a class="hero-email" :href="`mailto:${profile.email}`"
-          >{{ t('写封邮件给我', 'Send me an email') }} <ArrowUpRight :size="14" aria-hidden="true"
-        /></a>
-      </div>
-      <div class="shell landscape-wrap">
-        <div class="landscape">
-          <img
-            :src="asset('world.webp')"
-            :srcset="`${asset('world-small.webp')} 960w, ${asset('world.webp')} 2048w`"
-            sizes="(max-width: 800px) 100vw, 1200px"
-            :alt="
-              t(
-                '蓝天下，Minecraft 世界中的胡桃和芙宁娜方块雕像',
-                'Minecraft block sculptures of Hu Tao and Furina under a blue sky',
-              )
-            "
-            width="2048"
-            height="1086"
-            fetchpriority="high"
-          />
-          <div class="landscape-shade"></div>
-          <div class="image-label">
-            <span class="mini-cross" aria-hidden="true">+</span> A LITTLE WORLD, BUILT WITH LOVE
+      <div class="shell hero-layout">
+        <div class="hero-top">
+          <div class="eyebrow" lang="en">
+            <Terminal :size="19" aria-hidden="true" /> Hello, World!
           </div>
-          <div class="landscape-bottom">
-            <div>
-              <span class="overline">{{
-                t('不止是方块，更是热爱', 'Built with blocks, filled with love')
+          <div class="hero-title">
+            <h1>
+              {{ t('在代码与方块之间，', 'Between code and blocks,') }}<br /><span>{{
+                t('创造一点不一样。', 'create something different.')
               }}</span>
-              <p>{{ t('每一个世界，都从一个想法开始。', 'Every world begins with an idea.') }}</p>
-            </div>
-            <a
-              href="#world"
-              class="round-link"
-              :aria-label="t('了解悠哉世界', 'Discover Youzai World')"
-              ><ArrowDown :size="24" aria-hidden="true"
-            /></a>
+            </h1>
           </div>
+          <p class="hero-description">
+            <span class="greeting"
+              >{{ t('你好，我是', "Hi, I'm") }} <strong>{{ t('a彬彬a', 'zxabinbina') }}</strong
+              >{{ t('。', '.') }}</span
+            >
+            {{
+              t('一名开发者，也是方块世界的构筑者。', 'A developer and a builder of block worlds.')
+            }}<br class="desktop-break" />{{
+              t(
+                '做开源工具，和朋友一起建造悠哉世界。',
+                ' I make open-source tools and build Youzai World with friends.',
+              )
+            }}
+          </p>
+          <div class="hero-buttons">
+            <a class="button primary button-glow" href="/project">
+              {{ t('看看我的作品', 'Explore my work') }}
+              <ArrowRight :size="18" aria-hidden="true" />
+            </a>
+            <a class="button secondary" href="#world">
+              <Blocks :size="18" aria-hidden="true" />
+              {{ t('来悠哉世界坐坐', 'Visit Youzai World') }}
+            </a>
+          </div>
+          <a class="hero-email" :href="`mailto:${profile.email}`">
+            {{ t('写封邮件给我', 'Send me an email') }}
+            <ArrowUpRight :size="14" aria-hidden="true" />
+          </a>
         </div>
-        <div class="image-caption">
-          <span>MY WORLD, ONE BLOCK AT A TIME.</span><span>00 / PERSONAL SPACE</span>
+        <div class="landscape-wrap">
+          <figure class="landscape">
+            <div class="landscape-photo">
+              <img
+                :src="asset('world.webp')"
+                :srcset="`${asset('world-small.webp')} 960w, ${asset('world.webp')} 2048w`"
+                sizes="(max-width: 600px) 90vw, (max-width: 900px) 530px, (max-width: 1240px) 44vw, 510px"
+                :alt="
+                  t(
+                    '蓝天下，Minecraft 世界中的胡桃和芙宁娜方块雕像',
+                    'Minecraft block sculptures of Hu Tao and Furina under a blue sky',
+                  )
+                "
+                :aria-hidden="nightView"
+                width="2048"
+                height="1086"
+                fetchpriority="high"
+              />
+              <img
+                v-if="photoState === 'loading' || nightView"
+                v-show="nightView"
+                ref="nightPhoto"
+                class="landscape-night"
+                :src="asset('show_1.webp')"
+                :alt="
+                  t(
+                    '夜色中俯瞰悠哉世界的樱花山和方块雕像',
+                    'Cherry grove and block sculptures in Youzai World at night',
+                  )
+                "
+                width="1200"
+                height="776"
+                @load="finishNightPhoto($event, 'night')"
+                @error="finishNightPhoto($event, 'failed')"
+              />
+            </div>
+            <figcaption>
+              <a
+                href="#world"
+                class="photo-location"
+                :aria-label="t('了解悠哉世界', 'Discover Youzai World')"
+              >
+                <MapPin :size="17" aria-hidden="true" />
+                {{ t('悠哉世界', 'Youzai World') }}
+                <span>{{
+                  nightView ? t('樱花山夜景', 'Cherry grove') : t('方块雕像', 'Block sculptures')
+                }}</span>
+              </a>
+              <button type="button" class="photo-switch" @click="switchPhoto">
+                <Sun v-if="nightView" :size="16" aria-hidden="true" />
+                <MoonStar v-else :size="16" aria-hidden="true" />
+                <span aria-live="polite">
+                  <template v-if="photoState === 'loading'">{{ t('取消加载', 'Cancel') }}</template>
+                  <template v-else-if="photoState === 'failed'">{{
+                    t('重试夜景', 'Retry')
+                  }}</template>
+                  <template v-else>{{
+                    nightView ? t('看白天', 'Day view') : t('看夜景', 'Night view')
+                  }}</template>
+                </span>
+              </button>
+            </figcaption>
+          </figure>
+          <SiteSticker mood="welcome" variant="home" class="hero-sticker" loading="eager" />
         </div>
       </div>
     </section>
@@ -203,31 +238,30 @@ onBeforeUnmount(() => {
           >
         </div>
         <div class="about-aside">
-          <span class="overline">WHAT I ENJOY</span>
-          <div>
-            <Code2 />
+          <a href="#projects">
+            <Code2 aria-hidden="true" />
             <p>
               {{ t('把想法写成代码', 'Turn ideas into code')
               }}<small>{{ t('Web · 工具 · 开源', 'Web · Tools · Open source') }}</small>
             </p>
-            <span>01</span>
-          </div>
-          <div>
-            <Mountain />
+            <ArrowRight :size="18" aria-hidden="true" />
+          </a>
+          <a href="#world">
+            <Mountain aria-hidden="true" />
             <p>
               {{ t('把方块搭成世界', 'Build worlds from blocks')
               }}<small>{{ t('Minecraft · 模组 · 社区', 'Minecraft · Mods · Community') }}</small>
             </p>
-            <span>02</span>
-          </div>
-          <div>
-            <Sparkles />
+            <ArrowRight :size="18" aria-hidden="true" />
+          </a>
+          <a href="/tool">
+            <Sparkles aria-hidden="true" />
             <p>
               {{ t('把日常变得更好', 'Make everyday life better')
-              }}<small>{{ t('探索 · 打磨 · 持续创造', 'Explore · Refine · Keep creating') }}</small>
+              }}<small>{{ t('网页工具 · 随用随开', 'Everyday web tools') }}</small>
             </p>
-            <span>03</span>
-          </div>
+            <ArrowRight :size="18" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
@@ -253,7 +287,7 @@ onBeforeUnmount(() => {
             <SiteSticker mood="create" variant="home" />
           </div>
           <a class="text-link" href="/project"
-            >{{ t('查看全部项目', 'View all projects') }} <ArrowUpRight :size="16"
+            >{{ t('查看全部项目', 'View all projects') }} <ArrowRight :size="16" aria-hidden="true"
           /></a>
         </div>
         <div class="project-grid">
@@ -303,7 +337,7 @@ onBeforeUnmount(() => {
           "
           loading="lazy"
           width="1200"
-          height="675"
+          height="776"
         />
         <div class="world-overlay"></div>
         <div class="world-card-content">
@@ -322,7 +356,7 @@ onBeforeUnmount(() => {
             }}<br />{{
               t(
                 '我在这里写代码，也和你一起创造故事。',
-                'I write code here, and we create stories together.',
+                ' I write code here, and we create stories together.',
               )
             }}
           </p>
@@ -338,7 +372,7 @@ onBeforeUnmount(() => {
               }}</span></a
             ><button class="address-button" @click="copyAddress">
               <span
-                ><small>{{ t('服务器地址', 'Server address') }}</small
+                ><small>{{ t('复制服务器地址', 'Copy server address') }}</small
                 >{{ profile.address }}</span
               ><Transition name="icon-swap" mode="out-in"
                 ><Check v-if="copied" key="check" :size="18" /><Copy v-else key="copy" :size="18"
@@ -415,9 +449,8 @@ onBeforeUnmount(() => {
             </p>
           </div>
         </div>
-        <!-- 伙伴与 AI 助手合并为同一组等宽卡片：只有一项伙伴时，两栏布局会左重右轻。 -->
         <ul class="company-grid">
-          <li v-for="partner in partners" :key="partner.id" class="reveal">
+          <li v-for="partner in partners" :key="partner.id" class="friend-entry reveal">
             <a
               class="companion-card"
               :href="partner.url"
@@ -442,7 +475,7 @@ onBeforeUnmount(() => {
                   loading="lazy"
                 />
                 <div>
-                  <h4>{{ partner.name }}</h4>
+                  <h3>{{ partner.name }}</h3>
                   <span class="companion-domain">{{ partner.domain }}</span>
                 </div>
               </div>
@@ -459,10 +492,10 @@ onBeforeUnmount(() => {
             v-for="(assistant, index) in aiAssistants"
             :key="assistant.id"
             class="reveal"
-            :style="{ '--reveal-delay': `${((index + 1) % 3) * 90}ms` }"
+            :style="{ '--reveal-delay': `${(index % 2) * 90}ms` }"
           >
             <a
-              class="companion-card"
+              class="companion-card assistant-card"
               :href="assistant.url"
               target="_blank"
               rel="noopener noreferrer"
@@ -474,21 +507,16 @@ onBeforeUnmount(() => {
               "
               :aria-describedby="`assistant-${assistant.id}-description`"
             >
-              <span class="company-kicker">{{ t('AI 助手', 'AI assistant') }}</span>
-              <div class="companion-profile">
-                <span class="assistant-icon" aria-hidden="true">
-                  <img :src="asset(assistant.image)" alt="" width="32" height="32" loading="lazy" />
-                </span>
-                <div>
-                  <h4>{{ assistant.name }}</h4>
-                </div>
+              <span class="assistant-icon" aria-hidden="true">
+                <img :src="asset(assistant.image)" alt="" width="32" height="32" loading="lazy" />
+              </span>
+              <div>
+                <h3>{{ assistant.name }}</h3>
+                <p :id="`assistant-${assistant.id}-description`">
+                  {{ t(assistant.description, assistant.englishDescription) }}
+                </p>
               </div>
-              <p :id="`assistant-${assistant.id}-description`">
-                {{ t(assistant.description, assistant.englishDescription) }}
-              </p>
-              <span class="companion-link"
-                >{{ t('打开官网', 'Visit website') }}<ArrowUpRight :size="18" aria-hidden="true"
-              /></span>
+              <ArrowUpRight :size="18" aria-hidden="true" />
             </a>
           </li>
         </ul>

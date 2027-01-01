@@ -47,7 +47,21 @@ with sync_playwright() as p:
             set_theme_mode(page, 'light' if theme == 'dark' else 'dark')
             page.reload(wait_until='networkidle')
             assert page.locator('html').get_attribute('data-theme') != theme
+    # The English links used to push the theme control off-screen on narrow phones.
+    page.set_viewport_size({'width': 320, 'height': 844})
+    page.evaluate("localStorage.setItem('homepage-language', 'en')")
+    page.reload(wait_until='networkidle')
+    page.get_by_role('button', name='Theme settings', exact=True).click()
+    panel = page.locator('.theme-panel-popover')
+    panel.wait_for()
+    box = panel.bounding_box()
+    assert box['x'] >= 15 and box['x'] + box['width'] <= 305, box
+    page.evaluate("localStorage.removeItem('homepage-language')")
+    page.set_viewport_size({'width': 1440, 'height': 960})
     page.goto(base)
+    # RDP is listed in the project directory, outside the homepage selection.
+    page.locator('#projects .section-heading a[href="/project"]').click()
+    page.wait_for_url('**/project')
     card = page.locator('a.project-card[href="/projects/rdp-access-auth"]')
     card.wait_for(state='attached')
     assert card.count() == 1 and card.get_attribute('target') is None
